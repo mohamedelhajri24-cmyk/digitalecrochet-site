@@ -63,3 +63,39 @@ h3{color:var(--burg2)}
 .social.light a:hover{background:var(--gold);color:var(--burg2)}
 .foot-bottom{border-top:1px solid rgba(243,227,189,.3);text-align:center;padding:16px;font-size:.9rem;color:#e6d3ae}
 @media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}.site-header{justify-content:center;text-align:center}}
+
+/* Social icons: footer only, burgundy/gold identity */
+.social-icons{display:flex;gap:12px;margin-top:14px}
+.social-icons a{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;background:rgba(243,227,189,.08);margin:0}
+.social-icons svg{width:20px;height:20px;fill:var(--goldsoft)}
+.social-icons a:hover{background:var(--gold)}
+.social-icons a:hover svg{fill:var(--burg2)}
+/* Our videos, framed like images */
+.video-sec{text-align:center;margin-top:44px}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;max-width:680px;margin:18px auto 0}
+.video-frame{max-width:340px;margin:0 auto;width:100%}
+.video-frame video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border-radius:18px;border:1px solid #eadfc8;background:#000}
+.video-frame figcaption{padding:10px 4px 2px;color:var(--burg);font-style:italic}
+/* Compact mobile: small header, tiny topbar, focused hero, no overflow */
+img,video{max-width:100%}
+@media(max-width:640px){
+ .topbar{font-size:.68rem;padding:4px 10px;letter-spacing:.02em}
+ .site-header{padding:8px 14px;gap:8px;flex-wrap:nowrap;justify-content:space-between}
+ .brand{font-size:1.05rem;gap:8px}
+ .brand-mark{width:32px;height:32px;font-size:.95rem}
+ .brand small{display:none}
+ .site-header nav{gap:12px;flex-wrap:nowrap}
+ .site-header nav a{font-size:.82rem;white-space:nowrap}
+ .site-header nav a[href$="privacy/"],.site-header nav a[href$="#patterns"]{display:none}
+ main{padding:20px 16px 48px}
+ h1{font-size:2.15rem}
+ .lead{font-size:1rem}
+ .hero{gap:20px;padding-top:4px}
+ .hero-frame img{max-height:420px}
+ .btn.big{padding:13px 24px;font-size:1rem}
+ .grid,.gallery,.steps,.two{grid-template-columns:1fr}
+ .video-grid{grid-template-columns:1fr 1fr;gap:14px}
+ .video-frame{padding:6px;border-radius:20px}
+ .foot-grid{grid-template-columns:1fr;padding:32px 20px 18px;gap:22px}
+ .why{padding:4px 20px 18px}
+}
