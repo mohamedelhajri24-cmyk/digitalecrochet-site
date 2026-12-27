@@ -1,0 +1,4 @@
+# DigitalCrochet design system (Phase 1)
+Brand: burgundy #5b1220, wine #7a1e2e, gold #c9962e, cream #f3e9d7, ivory #fbf6ec, deep forest #173f2c as secondary accent. Editorial serif display (Georgia) + clean sans body. Warm ivory ground, refined gold borders, generous whitespace, no childish template, no generic AI look.
+Homepage direction: layered editorial hero (headline column + large framed workspace photograph), featured pattern grid, gift campaign band, magazine category index, featured article, latest articles, newsletter honesty section, premium forest footer with TikTok/Pinterest only at the bottom. Compact mobile header.
+Image workflow (mandatory): one image = one channel = one purpose; written plan before generation; never reuse product marketing images as blog covers; quality gate rejects ugly/AI-looking/mismatched images. Distinct sets: homepage editorial, campaign, blog featured, category, product.

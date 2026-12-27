@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';import {getCollection,render} from 'astro:content';import {u} from '../../data/site';
+export async function getStaticPaths(){const ps=await getCollection('products');return ps.map(p=>({params:{slug:p.id},props:{p}}))}
+const {p}=Astro.props;const {Content}=await render(p);const all=await getCollection('products');const related=all.filter(x=>x.id!==p.id).slice(0,3);
+const schema={'@context':'https://schema.org','@type':'Product',name:p.data.title,description:p.data.description,offers:{'@type':'Offer',price:p.data.price,priceCurrency:'USD',availability:'https://schema.org/InStock',url:p.data.gumroad}};
+---
+<Base title={`${p.data.title} — DigitalCrochet`} description={p.data.description} ogImage={p.data.image} schema={schema}>
+<section class="max-w-6xl mx-auto px-4 pt-10 grid md:grid-cols-2 gap-10"><img src={u(p.data.image)} alt={p.data.title} class="rounded-[2rem] aspect-square object-cover w-full border-4 border-gold/40"/><div><p class="text-xs uppercase tracking-widest text-forest font-bold">{p.data.category}</p><h1 class="font-display text-4xl text-burgundy mt-2">{p.data.title}</h1><p class="mt-4 text-lg">{p.data.description}</p><p class="font-display text-3xl mt-5">${p.data.price.toFixed(2)} <span class="text-sm">USD · instant PDF download</span></p><dl class="mt-6 space-y-2 text-sm"><div><dt class="font-bold inline">Skill level: </dt><dd class="inline">{p.data.level}</dd></div><div><dt class="font-bold inline">Format: </dt><dd class="inline">PDF, {p.data.pages}</dd></div><div><dt class="font-bold inline">Materials: </dt><dd class="inline">{p.data.materials}</dd></div></dl><a href={p.data.gumroad} class="inline-block mt-7 bg-burgundy text-ivory px-8 py-3.5 rounded-full font-bold">Buy now — Gumroad checkout</a><p class="text-sm mt-3">Code FIRST5 saves 20% until January 1, 2027.</p></div></section>
+<section class="max-w-3xl mx-auto px-4 mt-12 prose"><Content/></section>
+<section class="max-w-6xl mx-auto px-4 mt-14"><h2 class="font-display text-2xl text-burgundy">Related patterns</h2><div class="flex flex-wrap gap-3 mt-4">{related.map(r=><a class="border rounded-full px-4 py-2 text-sm" href={u(`/shop/${r.id}/`)}>{r.data.title}</a>)}</div></section>
+</Base>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mohamedelhajri24-cmyk.github.io/digitalecrochet-site/sitemap-index.xml

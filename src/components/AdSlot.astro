@@ -1,0 +1,5 @@
+---
+import {ads} from '../data/site';
+const {placement}=Astro.props as {placement:keyof typeof ads};
+---
+{ads[placement] && <aside class="ad-slot" data-placement={placement} aria-label="Advertisement"></aside>}

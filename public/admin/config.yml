@@ -1,0 +1,42 @@
+# Decap CMS — DO NOT enable until a secure GitHub OAuth backend is configured.
+# Never put GitHub tokens or OAuth secrets in frontend code.
+# Recommended: DecapBridge or a self-hosted OAuth proxy, then set backend below.
+backend:
+  name: github
+  repo: mohamedelhajri24-cmyk/digitalecrochet-site
+  branch: main
+  # base_url: https://your-oauth-proxy.example.com  # set after secure setup
+media_folder: public/images/blog
+public_folder: /images/blog
+collections:
+  - name: blog
+    label: Blog articles
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Description, name: description, widget: text}
+      - {label: Category, name: category, widget: string}
+      - {label: Cover, name: cover, widget: image, required: false}
+      - {label: Date, name: date, widget: datetime}
+      - {label: Featured, name: featured, widget: boolean, default: false}
+      - {label: Related product slug, name: product, widget: string, required: false}
+      - {label: Tags, name: tags, widget: list, default: []}
+      - {label: Body, name: body, widget: markdown}
+  - name: products
+    label: Products
+    folder: src/content/products
+    create: true
+    fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Description, name: description, widget: text}
+      - {label: Price USD, name: price, widget: number, value_type: float}
+      - {label: Category, name: category, widget: string}
+      - {label: Image, name: image, widget: image}
+      - {label: Gumroad checkout URL, name: gumroad, widget: string}
+      - {label: Level, name: level, widget: string, default: Beginner}
+      - {label: Pages, name: pages, widget: string}
+      - {label: Materials, name: materials, widget: string}
+      - {label: Featured, name: featured, widget: boolean, default: false}
+      - {label: Body, name: body, widget: markdown}
