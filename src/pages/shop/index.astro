@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';import {getCollection} from 'astro:content';import {u} from '../../data/site';
+import {benefitBySlug} from '../../data/benefits';
 const products=(await getCollection('products')).sort((a,b)=>a.data.sort-b.data.sort);
 // Every live product shows in the live grid (no slicing, no category gate):
 // 6 individual patterns + the sports bundle. Coming-soon is status==='coming' only.
@@ -42,7 +43,8 @@ const sale=p=>p.data.price?(p.data.price*0.8).toFixed(2):null;
 <h3 class="font-display text-sm sm:text-lg mt-1 leading-snug"><a class="hover:text-red" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
 {bundle&&<p class="text-[11px] mt-1 font-bold text-reddeep">4 PDFs · 72 pages</p>}
 <p class="mt-2 mb-3 flex flex-wrap items-center gap-x-2 gap-y-1"><span class="font-bold text-reddeep">${sale(p)}</span> <span class="line-through text-ink/60 text-sm">${p.data.price.toFixed(2)}</span> <span class="badge bg-reddeep text-white !text-[10px]">−20% FIRST5</span></p>
-<div class="flex gap-2 mt-auto"><a href={u(`/shop/${p.id}/`)} class="btn btn-primary flex-1 !min-h-11 !px-2 !text-xs" aria-label={`View pattern: ${p.data.title}`}>View</a><button type="button" class="btn btn-outline add-cart-btn flex-1 !min-h-11 !px-2 !text-xs" data-add-cart data-id={p.id} data-title={p.data.title} data-price={p.data.price.toFixed(2)} data-sale={sale(p)} data-image={u(p.data.image)} data-gumroad={p.data.gumroad} aria-label={`Add ${p.data.title} to cart`}>Add to cart</button></div>
+<p class="card-benefit">{benefitBySlug[p.id]}</p>
+<div class="flex gap-2 mt-auto pt-3"><a href={u(`/shop/${p.id}/`)} class="btn btn-primary flex-1 !min-h-11 !px-2 !text-xs" aria-label={`View pattern: ${p.data.title}`}>View</a><button type="button" class="btn btn-outline add-cart-btn flex-1 !min-h-11 !px-2 !text-xs" data-add-cart data-id={p.id} data-title={p.data.title} data-price={p.data.price.toFixed(2)} data-sale={sale(p)} data-image={u(p.data.image)} data-gumroad={p.data.gumroad} aria-label={`Add ${p.data.title} to cart`}>Add to cart</button></div>
 </div></article>})}
 </div>
 </section>
@@ -58,6 +60,7 @@ const sale=p=>p.data.price?(p.data.price*0.8).toFixed(2):null;
 <p class="text-[10px] uppercase tracking-widest text-brown font-bold">{p.data.category}</p>
 <h3 class="font-display text-sm sm:text-base mt-1 leading-snug"><a class="hover:text-red" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
 <p class="mt-2 mb-3"><span class="badge bg-ink text-cream !text-[10px]">COMING SOON</span></p>
+<p class="card-benefit">{benefitBySlug[p.id]}</p>
 <a href={u(`/shop/${p.id}/`)} class="btn btn-outline w-full !min-h-11 !px-3.5 !text-xs mt-auto" aria-label={`Preview ${p.data.title}`}>Preview</a>
 </div></article>)}
 </div></section>
