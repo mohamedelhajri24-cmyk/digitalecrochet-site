@@ -1,6 +1,6 @@
 ---
 title: "Crochet Volleyball Keychain"
-description: "A volleyball keychain PDF pattern built from three interlocking striped panels."
+description: "Crochet volleyball keychain pattern: a 12-page beginner PDF built from three interlocking striped panels, for players and team gifts."
 price: 5.99
 category: "Sports Gifts"
 image: "/assets/site-2026-12-30/volleyball-studio.svg"
@@ -14,20 +14,42 @@ status: "live"
 sort: 5
 ---
 
-## What is included
+## Three striped panels, one unmistakable volleyball
 
-- Instant-download PDF pattern in English
-- Step-by-step photos for the sensitive stages
-- Round-by-round stitch counts and checkpoints
-- Materials list, finishing and secure attachment guidance
-- Difficult terms explained at the end
+A volleyball is recognised by its sweeping striped panels, and this charm is built the honest way: three interlocking striped panels form the ball itself, so the pattern wraps the whole sphere instead of sitting on one flat side. It is made for volleyball players, beach-volleyball fans and team gifts — clip it to a kit bag or keys, or make one in team colours for every player.
 
-This is a digital PDF pattern, not a finished physical item. Patterns are checked by stitch-count maths and specialist sources; physical sample testing is disclosed honestly inside each PDF where it has not yet happened.
+## Who it is for
+
+The level is **beginner**, in a focused **12-page** PDF. Of the ball charms, this is the one that teaches colourwork discipline: you change colours in a planned rhythm and watch the panels curve around the ball. If plain rounds bore you, start here.
+
+## How it is made — the overview
+
+You crochet the sphere in rounds while working the striped panel pattern into the fabric, stuff it firmly before closing so the panels stay smooth and rounded, then attach the ring or clasp with several secure passes. The PDF carries the exact colour order, counts and photo checkpoints; this page only sketches the idea.
+
+## What is inside the 12-page PDF
+
+- Instant-download PDF pattern in English (12 pages)
+- Terminology explained in plain English
+- Round-by-round stitch counts with the panel colour sequence
+- Photo checkpoints so you can verify the panels are curving correctly
+- Materials list, stuffing, finishing and secure attachment guidance
+
+## Materials you need
+
+Cotton yarn in white plus two stripe colours (classic blue and yellow, or your team's colours), a crochet hook matched to your yarn, fibre stuffing, a keyring or clasp, a yarn needle and stitch markers. Keep the three yarns the same weight so the panels stay even.
+
+This is a digital PDF pattern, not a finished item: nothing is posted to you, and there is no shipping charge. Checkout happens on Gumroad, and the PDF is ready to download as soon as payment is confirmed. Taxes may apply at checkout depending on where you live.
+
+The pattern is checked by stitch-count maths and specialist sources. It has not been physically sample-tested yet, and the PDF says so honestly rather than claiming a test that did not happen.
 
 ## Frequently asked questions
 
-### Is this suitable for a beginner?
-Yes. The pattern assumes basic stitches and explains each stage in order, with checkpoints so you can catch a mistake early.
+### Can I use my team's colours instead?
+Yes. The panel structure stays the same whatever colours you choose, so swapping the stripe colours for team colours is the easiest personalisation in the shop. Keep one light colour in the mix so the panels still read clearly.
 
-### How do I receive it?
-Checkout is completed on Gumroad and the PDF is delivered as an instant download.
+### How do I receive it, and what does it cost?
+The pattern is $5.99 on Gumroad. With the code **FIRST5** you save 20% and pay $4.79, until 1 January 2027. Enter the code at Gumroad checkout; the PDF then downloads instantly to your phone, tablet or computer.
+
+## Keep exploring
+
+Volleyball is one of the four patterns in the [Sports Crochet Bundle](../sports-crochet-bundle/). The [volleyball keychain article](../../blog/crochet-volleyball-keychain-pattern/) explains the panel idea in more depth, and the [crochet tennis ball keychain](../crochet-tennis-ball-keychain/) is a good next make with a different kind of curve.

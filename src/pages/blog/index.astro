@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';import AdSlot from '../../components/AdSlot.astro';import {getCollection} from 'astro:content';import {u,categories} from '../../data/site';
 const posts=(await getCollection('blog')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());const featured=posts.find(p=>p.data.featured)||posts[0];
 ---
-<Base title="Crochet Blog — Tutorials, Gifts & Beginner Patterns | DigitalCrochet" description="Editorial crochet articles: beginner tutorials, gift guides, techniques and bag charm patterns.">
+<Base title="Crochet Blog — Tutorials, Gifts & Beginner Patterns | DigitalCrochet" description="Editorial crochet articles: beginner tutorials, gift guides, techniques and bag charm patterns." ogImage="/assets/strawberry-hero.jpg">
 <section class="max-w-6xl mx-auto px-4 pt-10"><h1 class="font-display text-4xl text-burgundy">The DigitalCrochet magazine</h1><div class="flex flex-wrap gap-2 mt-6">{categories.map(c=><a class="border border-burgundy/30 rounded-full px-3 py-1.5 text-xs" href={u(`/blog/category/${c.toLowerCase().replaceAll(' ','-')}/`)}>{c}</a>)}</div>
 <article class="mt-10 grid md:grid-cols-2 gap-8 items-center bg-cream rounded-[2rem] p-6 sm:p-10"><img src={u('/assets/hands-craft.svg')} alt="Hands crocheting a strawberry bag charm" class="rounded-3xl aspect-[4/3] object-cover w-full"/><div><p class="text-xs uppercase tracking-widest text-reddeep font-bold">Featured · {featured.data.category}</p><h2 class="font-display text-3xl mt-2"><a href={u(`/blog/${featured.id}/`)}>{featured.data.title}</a></h2><p class="mt-3">{featured.data.description}</p></div></article>
 <AdSlot placement="blogListing"/>

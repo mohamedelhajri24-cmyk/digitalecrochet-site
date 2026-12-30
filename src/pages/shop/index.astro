@@ -1,87 +1,145 @@
 ---
 import Base from '../../layouts/Base.astro';import {getCollection} from 'astro:content';import {u} from '../../data/site';
 const products=(await getCollection('products')).sort((a,b)=>a.data.sort-b.data.sort);
+// Every live product shows in the live grid (no slicing, no category gate):
+// 6 individual patterns + the sports bundle. Coming-soon is status==='coming' only.
 const live=products.filter(p=>p.data.status==='live');
-const coming=products.filter(p=>p.data.status!=='live');
-const cats=[...new Set(products.map(p=>p.data.category))];
-const filters=[['all','All'],['live','Available now'],['bundle','Bundles'],['coming','Coming soon'],...cats.map(c=>[c,c])];
+const coming=products.filter(p=>p.data.status==='coming');
+// Category chips from categories actually present; "Pattern Bundles" is covered
+// by the dedicated Bundles chip, so it is not duplicated as a category chip.
+const cats=[...new Set(products.map(p=>p.data.category))].filter(c=>c!=='Pattern Bundles');
+const filters=[['all','All patterns'],['live','Available now'],['bundle','Bundles'],['coming','Coming soon'],...cats.map(c=>[c,c])];
+const sale=p=>p.data.price?(p.data.price*0.8).toFixed(2):null;
 ---
-<Base title="Shop Crochet PDF Patterns — Keychains & Bag Charms | DigitalCrochet" description="Beginner-friendly crochet PDF patterns for instant download via Gumroad. Digital PDF patterns only, not finished items. 20% off with code FIRST5 until January 1, 2027." ogImage="/assets/site-2026-12-30/strawberry-studio.svg">
-<section class="max-w-6xl mx-auto px-4 pt-10 sm:pt-14 pb-4">
+<Base title="Shop Crochet PDF Patterns — Keychains & Bag Charms | DigitalCrochet" description="Beginner-friendly crochet PDF patterns for instant download via Gumroad. Digital PDF patterns only, not finished items. 20% off with code FIRST5 until January 1, 2027." ogImage="/assets/strawberry-hero.jpg">
+<section class="w-full max-w-6xl mx-auto px-4 pt-10 sm:pt-14 pb-4">
 <p class="uppercase tracking-[.25em] text-xs text-red font-bold">Instant-download PDF patterns</p>
 <h1 class="font-display text-4xl sm:text-5xl text-ink mt-2">Shop patterns</h1>
-<p class="mt-3 text-base sm:text-lg text-ink/80 max-w-2xl">These are <strong>PDF patterns — the step-by-step method to crochet each piece yourself</strong>, taught stitch by stitch. Not finished products: you make it with your own hands, and nothing physical ships.</p>
+<p class="mt-3 text-base sm:text-lg text-ink/80 max-w-2xl">These are <strong>PDF patterns — the step-by-step method to crochet each piece yourself</strong>, taught stitch by stitch. Not finished products: you make it with your own hands, and nothing physical ships. Checkout and instant download happen on Gumroad.</p>
+<p class="mt-3 text-sm font-semibold text-reddeep">Prices below show 20% off with code FIRST5, until January 1, 2027.</p>
 
 <div class="mt-7 flex flex-col gap-3">
 <label id="search" class="text-sm font-semibold scroll-mt-24">Search patterns
-<input id="q" type="search" class="mt-1.5 w-full sm:w-96 border-2 border-sand focus:border-reddeep outline-none rounded-full px-4 py-2 bg-white text-sm" placeholder="basketball, strawberry, gift…"/></label>
-<div class="flex flex-wrap gap-2" role="group" aria-label="Filter patterns">
-{filters.map(([v,label],i)=><button type="button" data-filter={v} aria-pressed={i===0?'true':'false'} class={`filter-btn btn !min-h-8 !px-3 !py-1 !text-xs ${i===0?'btn-primary':'btn-outline'}`}>{label}</button>)}
+<input id="q" type="search" autocomplete="off" class="mt-1.5 w-full sm:w-96 min-h-11 border-2 border-sand focus:border-reddeep outline-none rounded-full px-4 py-2 bg-white text-sm" placeholder="basketball, strawberry, gift…"/></label>
+<div class="flex flex-wrap gap-2" role="group" aria-label="Filter patterns by availability and category">
+{filters.map(([v,label],i)=><button type="button" data-filter={v} aria-pressed={i===0?'true':'false'} class="filter-chip">{label}</button>)}
 </div>
-<div class="flex flex-wrap gap-3">
-<label class="text-sm font-semibold">Price <select id="price-filter" class="ml-1 border-2 border-sand rounded-full px-3 py-1.5 bg-white text-sm font-normal"><option value="all">All prices</option><option value="under5">Under $5 (with FIRST5)</option><option value="5to10">$5 – $10 (with FIRST5)</option><option value="coming">Coming soon</option></select></label>
-<label class="text-sm font-semibold">Sort <select id="sort" class="ml-1 border-2 border-sand rounded-full px-3 py-1.5 bg-white text-sm font-normal"><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name A–Z</option></select></label>
+<div class="flex flex-wrap gap-x-5 gap-y-3">
+<label class="text-sm font-semibold">Price <select id="price-filter" class="ml-1 min-h-11 border-2 border-sand rounded-full px-3 py-1.5 bg-white text-sm font-normal"><option value="all">All prices</option><option value="under5">Under $5 with FIRST5</option><option value="5to10">$5 – $10 with FIRST5</option><option value="coming">Coming soon (no price yet)</option></select></label>
+<label class="text-sm font-semibold">Sort <select id="sort" class="ml-1 min-h-11 border-2 border-sand rounded-full px-3 py-1.5 bg-white text-sm font-normal"><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name A–Z</option></select></label>
 </div>
-<p id="count" class="text-xs text-ink/70" aria-live="polite"></p>
+<p id="count" class="text-xs text-ink/70" aria-live="polite">Shown {products.length} patterns — {live.length} available now, {coming.length} coming soon</p>
 </div>
 
-<h2 class="font-display text-2xl sm:text-3xl mt-10">Available now</h2>
-<div id="grid-live" class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-5">
-{live.map(p=>{const bundle=p.data.category==='Pattern Bundles';return <article data-search={`${p.data.title} ${p.data.category}`.toLowerCase()} data-status="live" data-bundle={bundle?'1':'0'} data-cat={p.data.category} data-price={p.data.price?(p.data.price*0.8).toFixed(2):''} data-name={p.data.title.toLowerCase()} data-sort={p.data.sort} class="bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
-<a href={u(`/shop/${p.id}/`)} class="block">
-<img src={u(p.data.image)} alt={p.data.title} width="900" height="1125" class="w-full aspect-[4/5] object-cover" loading="lazy"/></a>
-<div class="p-3.5 sm:p-4">
+<section id="live-section" aria-labelledby="live-heading">
+<h2 id="live-heading" class="font-display text-2xl sm:text-3xl mt-10">Available now <span class="text-base text-brown font-sans font-semibold">({live.length})</span></h2>
+<div id="grid-live" class="shop-grid shop-grid-live mt-5">
+{live.map(p=>{const bundle=p.data.category==='Pattern Bundles';return <article data-search={`${p.data.title} ${p.data.category} ${p.data.description} ${p.data.level}`.toLowerCase()} data-status="live" data-bundle={bundle?'1':'0'} data-cat={p.data.category} data-price={sale(p)??''} data-name={p.data.title.toLowerCase()} data-sort={p.data.sort} data-featured={p.data.featured?'1':'0'} class="shop-card bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
+<a href={u(`/shop/${p.id}/`)} class="block" aria-label={`View ${p.data.title} PDF pattern`}>
+<img src={u(p.data.image)} alt={`${p.data.title} — finished make`} width="900" height="1125" class="w-full aspect-[4/5] object-cover" loading="lazy" decoding="async"/></a>
+<div class="p-3.5 sm:p-4 flex flex-col flex-1">
 <p class="text-[10px] uppercase tracking-widest text-brown font-bold">{p.data.category}</p>
 <h3 class="font-display text-sm sm:text-lg mt-1 leading-snug"><a class="hover:text-red" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
-{bundle&&<p class="text-[11px] sm:text-xs mt-1.5 font-semibold text-reddeep">4 patterns together — $9.99 instead of $23.96 bought separately</p>}
-<p class="mt-2 flex flex-wrap items-center gap-2"><span class="font-bold text-reddeep">${(p.data.price*0.8).toFixed(2)}</span> <span class="line-through text-ink/60 text-sm">${p.data.price.toFixed(2)}</span> <span class="badge bg-reddeep text-white !text-[10px]">−20%</span></p>
-<a href={u(`/shop/${p.id}/`)} class="btn btn-primary !min-h-8 !px-3.5 !py-1 !text-xs mt-3">View pattern</a>
+<p class="text-[11px] font-semibold text-brown mt-1">{p.data.level} · {bundle?'4 PDFs · 72 pages total':p.data.pages} · Digital PDF</p>
+{bundle&&<p class="text-[11px] sm:text-xs mt-1.5 font-semibold text-reddeep">Football, Tennis, Volleyball &amp; Basketball — $9.99 instead of $23.96 bought separately</p>}
+<p class="mt-2 mb-3 flex flex-wrap items-center gap-x-2 gap-y-1"><span class="font-bold text-reddeep">${sale(p)}</span> <span class="line-through text-ink/60 text-sm">${p.data.price.toFixed(2)}</span> <span class="badge bg-reddeep text-white !text-[10px]">−20% FIRST5</span></p>
+<a href={u(`/shop/${p.id}/`)} class="btn btn-primary w-full !min-h-11 !px-3.5 !text-xs mt-auto" aria-label={`View pattern: ${p.data.title}`}>View pattern</a>
 </div></article>})}
 </div>
+</section>
 
-<section id="coming-section" class="mt-14 bg-cream/60 border border-sand rounded-3xl p-4 sm:p-6">
-<h2 class="font-display text-2xl text-ink/80">Coming soon</h2>
-<p class="text-sm text-ink/70 mt-1">In final review — preview the pattern, not on sale yet.</p>
-<div id="grid-coming" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-5 opacity-90">
-{coming.map(p=><article data-search={`${p.data.title} ${p.data.category}`.toLowerCase()} data-status="coming" data-bundle="0" data-cat={p.data.category} data-price="" data-name={p.data.title.toLowerCase()} data-sort={p.data.sort} class="bg-white/80 rounded-3xl overflow-hidden border border-sand">
-<a href={u(`/shop/${p.id}/`)} class="block">
-<img src={u(p.data.image)} alt={p.data.title} width="900" height="1125" class="w-full aspect-[4/5] object-cover" loading="lazy"/></a>
-<div class="p-3.5">
+<section id="coming-section" class="mt-14 bg-cream/60 border border-sand rounded-3xl p-4 sm:p-6" aria-labelledby="coming-heading">
+<h2 id="coming-heading" class="font-display text-2xl text-ink/80">Coming soon <span class="text-base text-brown font-sans font-semibold">({coming.length})</span></h2>
+<p class="text-sm text-ink/70 mt-1">In final review — preview the pattern, not on sale yet. No price and no checkout until each one launches.</p>
+<div id="grid-coming" class="shop-grid shop-grid-coming mt-5 opacity-95">
+{coming.map(p=><article data-search={`${p.data.title} ${p.data.category} ${p.data.description} ${p.data.level}`.toLowerCase()} data-status="coming" data-bundle="0" data-cat={p.data.category} data-price="" data-name={p.data.title.toLowerCase()} data-sort={p.data.sort} data-featured={p.data.featured?'1':'0'} class="shop-card bg-white/80 rounded-3xl overflow-hidden border border-sand">
+<a href={u(`/shop/${p.id}/`)} class="block" aria-label={`Preview ${p.data.title} (coming soon)`}>
+<img src={u(p.data.image)} alt={`${p.data.title} — finished make`} width="900" height="1125" class="w-full aspect-[4/5] object-cover" loading="lazy" decoding="async"/></a>
+<div class="p-3.5 flex flex-col flex-1">
 <p class="text-[10px] uppercase tracking-widest text-brown font-bold">{p.data.category}</p>
 <h3 class="font-display text-sm sm:text-base mt-1 leading-snug"><a class="hover:text-red" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
-<p class="mt-2"><span class="badge bg-ink text-cream !text-[10px]">COMING SOON</span></p><p class="text-xs font-semibold text-brown mt-2">Not on sale yet</p>
-<a href={u(`/shop/${p.id}/`)} class="btn btn-outline !min-h-8 !px-3.5 !py-1 !text-xs mt-3">Preview</a>
+<p class="text-[11px] font-semibold text-brown mt-1">{p.data.level} · {p.data.pages} · Digital PDF</p>
+<p class="mt-2"><span class="badge bg-ink text-cream !text-[10px]">COMING SOON</span></p><p class="text-xs font-semibold text-brown mt-2 mb-3">Not on sale yet</p>
+<a href={u(`/shop/${p.id}/`)} class="btn btn-outline w-full !min-h-11 !px-3.5 !text-xs mt-auto" aria-label={`Preview ${p.data.title}`}>Preview</a>
 </div></article>)}
 </div></section>
-<p id="empty" class="hidden mt-8 text-sm text-ink/70">No patterns match — try another search or filter.</p>
+<div id="empty" class="hidden mt-8">
+<p class="text-sm text-ink/70">No patterns match that search and filter combination.</p>
+<button type="button" id="reset" class="btn btn-primary !min-h-11 !text-xs mt-3">Clear search &amp; filters</button>
+</div>
 </section>
+<style>
+  /* Full-width responsive grid: cards always span their column at every width
+     (360 / 390 / 500 = 2 equal columns, 768 = 3 live, 1280 = 3 live / 4 coming). */
+  .shop-grid{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .shop-card{display:flex;flex-direction:column;width:100%;min-width:0}
+  .shop-card img{display:block;width:100%}
+  @media(min-width:640px){.shop-grid{gap:1.5rem}}
+  @media(min-width:768px){.shop-grid-live{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(min-width:1024px){.shop-grid-coming{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  /* Filter chips: cream/white at rest, filled brand red + check + weight when selected. */
+  .filter-chip{display:inline-flex;align-items:center;gap:.3rem;min-height:2.75rem;padding:.45rem .95rem;border-radius:999px;border:1.5px solid var(--color-sand);background:#fff;color:var(--color-ink);font-size:.8125rem;font-weight:500;line-height:1.2;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+  .filter-chip:hover{border-color:var(--color-reddeep);color:var(--color-reddeep)}
+  .filter-chip[aria-pressed="true"]{background:var(--color-red);border-color:var(--color-red);color:#fff;font-weight:700;box-shadow:0 6px 16px rgba(217,4,41,.25)}
+  .filter-chip[aria-pressed="true"]::before{content:"✓";font-weight:800}
+  .filter-chip:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--color-redbright);outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){.filter-chip{transition:none}}
+</style>
 <script>
 const q=document.getElementById('q') as HTMLInputElement;
-const btns=[...document.querySelectorAll('.filter-btn')] as HTMLButtonElement[];
+const btns=[...document.querySelectorAll('.filter-btn,.filter-chip')] as HTMLButtonElement[];
 const cards=[...document.querySelectorAll('article[data-search]')] as HTMLElement[];
 const count=document.getElementById('count');const empty=document.getElementById('empty');
+const liveSection=document.getElementById('live-section');
 const comingSection=document.getElementById('coming-section');
-let filter='all';let priceFilter='all';const priceSel=document.getElementById('price-filter') as HTMLSelectElement;const sortSel=document.getElementById('sort') as HTMLSelectElement;
+let filter='all';let priceFilter='all';
+const priceSel=document.getElementById('price-filter') as HTMLSelectElement;
+const sortSel=document.getElementById('sort') as HTMLSelectElement;
 function apply(){
-  const v=q.value.trim().toLowerCase();let shown=0,shownComing=0;
+  const v=q.value.trim().toLowerCase();let shown=0,shownLive=0,shownComing=0;
   cards.forEach(c=>{
     const okSearch=!v||(c.dataset.search||'').includes(v);
-    const pr=c.dataset.price?parseFloat(c.dataset.price):null;const okPrice=priceFilter==='all'||(priceFilter==='under5'&&pr!==null&&pr<5)||(priceFilter==='5to10'&&pr!==null&&pr>=5&&pr<=10)||(priceFilter==='coming'&&pr===null);const okFilter=okPrice&&(filter==='all'||(filter==='live'&&c.dataset.status==='live')||(filter==='coming'&&c.dataset.status==='coming')||(filter==='bundle'&&c.dataset.bundle==='1')||c.dataset.cat===filter);
-    const show=okSearch&&okFilter;c.style.display=show?'':'none';
-    if(show){shown++;if(c.dataset.status==='coming')shownComing++;}
+    const pr=c.dataset.price?parseFloat(c.dataset.price):null;
+    const okPrice=priceFilter==='all'||(priceFilter==='under5'&&pr!==null&&pr<5)||(priceFilter==='5to10'&&pr!==null&&pr>=5&&pr<=10)||(priceFilter==='coming'&&pr===null);
+    const okFilter=filter==='all'||(filter==='live'&&c.dataset.status==='live')||(filter==='coming'&&c.dataset.status==='coming')||(filter==='bundle'&&c.dataset.bundle==='1')||c.dataset.cat===filter;
+    const show=okSearch&&okPrice&&okFilter;
+    c.style.display=show?'':'none';
+    if(show){shown++;if(c.dataset.status==='coming')shownComing++;else shownLive++;}
   });
+  if(liveSection)liveSection.style.display=shownLive?'':'none';
   if(comingSection)comingSection.style.display=shownComing?'':'none';
-  if(count)count.textContent=shown===1?'1 pattern':'Shown '+shown+' patterns';
+  if(count)count.textContent=shown===0?'No patterns shown':`Shown ${shown} pattern${shown===1?'':'s'} — ${shownLive} available now, ${shownComing} coming soon`;
   if(empty)empty.classList.toggle('hidden',shown>0);
+}
+function sortGrids(){
+  const v=sortSel.value;
+  ['grid-live','grid-coming'].forEach(id=>{
+    const g=document.getElementById(id);if(!g)return;
+    const items=[...g.children] as HTMLElement[];
+    items.sort((a,b)=>{
+      const pa=a.dataset.price?parseFloat(a.dataset.price):null,pb=b.dataset.price?parseFloat(b.dataset.price):null;
+      if(v==='price-asc')return (pa??999)-(pb??999);
+      if(v==='price-desc')return (pb??-1)-(pa??-1);
+      if(v==='name')return (a.dataset.name||'').localeCompare(b.dataset.name||'');
+      // Featured: featured patterns first, then the curated sort order.
+      return ((b.dataset.featured==='1'?1:0)-(a.dataset.featured==='1'?1:0))||((+(a.dataset.sort||99))-(+(b.dataset.sort||99)));
+    });
+    items.forEach(i=>g.appendChild(i));
+  });
 }
 q?.addEventListener('input',apply);
 priceSel?.addEventListener('change',()=>{priceFilter=priceSel.value;apply();});
-sortSel?.addEventListener('change',()=>{const v=sortSel.value;['grid-live','grid-coming'].forEach(id=>{const g=document.getElementById(id);if(!g)return;const items=[...g.children] as HTMLElement[];items.sort((a,b)=>{const pa=a.dataset.price?parseFloat(a.dataset.price):999,pb=b.dataset.price?parseFloat(b.dataset.price):999;if(v==='price-asc')return pa-pb;if(v==='price-desc')return pb-pa;if(v==='name')return (a.dataset.name||'').localeCompare(b.dataset.name||'');return (+(a.dataset.sort||99))-(+(b.dataset.sort||99));});items.forEach(i=>g.appendChild(i));});});
+sortSel?.addEventListener('change',()=>{sortGrids();apply();});
 btns.forEach(b=>b.addEventListener('click',()=>{
   filter=b.dataset.filter||'all';
-  btns.forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',String(on));x.classList.toggle('btn-primary',on);x.classList.toggle('btn-outline',!on);});
+  btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   apply();
 }));
+document.getElementById('reset')?.addEventListener('click',()=>{
+  q.value='';filter='all';priceFilter='all';priceSel.value='all';sortSel.value='featured';
+  btns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.filter==='all')));
+  sortGrids();apply();q.focus();
+});
 apply();
 </script>
 </Base>

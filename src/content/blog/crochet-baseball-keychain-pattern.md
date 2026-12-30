@@ -1,6 +1,6 @@
 ---
 title: "Crochet Baseball Keychain Pattern and Seam Tips"
-description: "White sphere, red seam, secure ring: an overview of the baseball charm project."
+description: "Crochet baseball keychain seam tips: shaping the white sphere, embroidering the red curved seams evenly, and finishing for a gift."
 category: "Crochet Patterns"
 date: 2026-12-27
 author: "DigitalCrochet"
@@ -10,29 +10,37 @@ product: "crochet-baseball-keychain"
 tags: ["crochet pattern","beginner","bag charm"]
 ---
 
-A small charm is the perfect first finish: quick to make, easy to gift, and useful every day on a bag or set of keys. This free overview explains the project before you start. The complete round-by-round counts and step photos live in the paid PDF, so this article stays a planning guide rather than a copy of the pattern.
+A baseball charm is a study in contrast: a clean white sphere and two red stitched curves. Get the curves right and the charm is unmistakable; rush them and it looks like a plain white ball with scratches. This guide explains where the care goes, so you can decide if this is your kind of make. (It is sold on its own, by the way — the baseball is not part of the four-pattern sports bundle.)
+
+This article is a planning guide, not the pattern itself: the exact round-by-round counts and step photos live in the paid PDF, so nothing here copies the instructions you would buy.
 
 ## What you need
 
-- Cotton yarn in the project colours
+- Cotton yarn in white, plus red yarn for the seams
 - A crochet hook matched to your yarn
-- Fibre stuffing and a yarn needle
+- Fibre stuffing and a yarn needle with an eye wide enough for your yarn
 - A keyring or bag clasp
 - Stitch markers
 
+Choose a smooth white cotton. On a fluffy yarn the red stitches sink and blur; on smooth cotton every stitch of the seam shows, which is exactly the effect you want.
+
 ## How the project comes together
 
-### Shape first
-The body is worked in rounds with increases, plain rounds and decreases. Counting every round matters more than speed: one missed increase shows up as a wobble later.
+### The white sphere
+The ball is crocheted in rounds — increases, plain rounds, decreases — and stuffed firmly before closing. White shows every irregularity, so count each round, mark the first stitch, and roll the stuffed ball in your palms to check for flat spots before you embroider anything.
 
-### Detail second
-Surface detail, panels or seams are added once the shape is stable and stuffed firmly.
+### The red seams
+The two curved seams are embroidered onto the finished ball with their characteristic short, angled stitches. Placement is everything: the curves should sit opposite each other and mirror, like a real ball. The PDF gives photo checkpoints for placement before you commit, because unpicking embroidery from a stuffed sphere is nobody's idea of fun. Keep your stitch length and tension even; consistency reads as craftsmanship.
 
-### Attachment last
-The ring or clasp is anchored with several passes and a gentle pull test, because a charm that falls off a bag is a charm nobody gifts twice.
+### The attachment
+Anchor the ring or clasp at the top with several passes, positioned so it does not fight the seam curves, and pull-test the finished charm.
 
-## Beginner tips
+## Beginner tips for this make
 
-- Use a stitch marker on the first stitch of every round.
-- Stuff earlier than you think, a little at a time.
-- Photograph your work at each checkpoint and compare shapes.
+- Embroider with the ball fully stuffed and closed, so the curves follow the true surface.
+- Check both curves from the side before finishing the second seam.
+- If you love this finishing stage, the basketball's seams will suit you too.
+
+## Make it
+
+The full pattern is the [Crochet Baseball Keychain](../../shop/crochet-baseball-keychain/) — a 12-page beginner PDF, $5.99 on Gumroad, or $4.79 with the code FIRST5 (20% off) until 1 January 2027, as an instant download. Browse the [shop](../../shop/) for the other ball charms, and read next about the [crochet strawberry bag charm](../crochet-strawberry-bag-charm-pattern/) for another red-and-white make with a very different shape.

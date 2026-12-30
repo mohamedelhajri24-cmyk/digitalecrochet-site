@@ -6,24 +6,61 @@
  /* legacy aliases remapped to the red identity so older pages re-skin too */
  --color-burgundy:#c40f27; --color-wine:#e8112d; --color-gold:#c39a72; --color-forest:#4a2c17;
 }
+:root{
+ /* Design tokens (2026-12-30): spacing, type, shape, elevation, motion.
+    Brand colours stay exactly as docs/BRAND-GUIDELINES.md defines them. */
+ --brown-deep:#6e4226;            /* small secondary text: ~8:1 on ivory (AA/AAA) */
+ --space-section:clamp(4rem,9vw,6.5rem);
+ --space-block:clamp(2rem,5vw,3rem);
+ --text-eyebrow:.75rem;           /* 12px, never smaller for labels */
+ --text-small:.875rem;            /* 14px floor for secondary copy */
+ --text-body:1.0625rem;
+ --leading-body:1.75;
+ --radius-card:1.5rem;
+ --shadow-card:0 2px 10px rgba(56,34,15,.07);
+ --shadow-card-hover:0 16px 36px rgba(56,34,15,.16);
+ --tap:2.75rem;                   /* 44px minimum tap target */
+ --ease-out:cubic-bezier(.22,.61,.36,1);
+}
 html{scroll-behavior:smooth}
-body{background:var(--color-ivory);color:var(--color-ink);font-family:"Inter",ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:var(--color-ivory);color:var(--color-ink);font-family:"Inter",ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:var(--text-body);line-height:var(--leading-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .font-display{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-optical-sizing:auto}
 img{object-fit:cover}
+::selection{background:var(--color-red);color:#fff}
 .arch{border-radius:999px 999px 1.25rem 1.25rem}
 .prose p{margin:1em 0;line-height:1.8}
 .prose h2{font-family:"Fraunces",Georgia,serif;font-size:1.7rem;margin:1.4em 0 .5em;color:var(--color-reddeep)}
 .prose h3{font-weight:700;margin:1.2em 0 .4em}
 .prose ul{list-style:disc;padding-left:1.4em;line-height:1.8}
 
-/* compact controls (2026-12-30): smaller buttons/icons.
-   Measured WCAG contrast: white on --color-red #d90429 = 5.25:1 and white on
-   --color-reddeep #a60320 = 7.91:1 (both >= 4.5:1). White on --color-redbright
-   #ff1e2d is only 3.84:1, so redbright is never used behind/under small text;
-   text-bearing red surfaces use red or reddeep. */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:2.25rem;padding:.42rem .9rem;border-radius:999px;font-size:.8125rem;font-weight:600;line-height:1.2;transition:background .2s,color .2s,border-color .2s,transform .2s}
+/* Focus: always visible, never colour-alone. Bright red is a graphic
+   indicator here (allowed), offset so it clears the element. */
+:focus-visible{outline:3px solid var(--color-redbright);outline-offset:2px;border-radius:.25rem}
+.btn:focus-visible{outline-offset:3px}
+
+/* Skip link */
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:60;background:var(--color-reddeep);color:#fff;font-weight:700;font-size:.875rem;padding:.7rem 1.1rem;border-radius:999px;transition:top .2s var(--ease-out)}
+.skip-link:focus{top:1rem;color:#fff}
+
+/* Type helpers — secondary text is 14px+ in brown-deep/ink, never pale. */
+.eyebrow{font-size:var(--text-eyebrow);font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--color-reddeep)}
+.section-title{font-family:"Fraunces",Georgia,serif;font-size:clamp(1.875rem,4.5vw,2.5rem);line-height:1.12;color:var(--color-ink);margin-top:.5rem}
+.lead{color:rgba(56,34,15,.88);line-height:1.75}
+.text-secondary{color:var(--brown-deep);font-size:var(--text-small);line-height:1.65}
+.home-section{max-width:72rem;margin-inline:auto;padding-inline:1rem;margin-top:var(--space-section)}
+@media(min-width:640px){.home-section{padding-inline:1.5rem}}
+
+/* Stitch motif: running-stitch dashed divider + yarn-thread band.
+   Decorative only, never behind text. */
+.stitch-divider{border:0;border-top:2px dashed var(--color-brownlight);opacity:.75;margin:0}
+.stitch-band{background-image:repeating-linear-gradient(90deg,var(--color-brownlight) 0 10px,transparent 10px 20px);background-size:100% 2px;background-repeat:no-repeat;background-position:bottom}
+
+/* Buttons: FILLED red family only, no outline-only buttons anywhere.
+   Measured contrast: white on #d90429 = 5.25:1, white on #a60320 = 7.91:1.
+   #ff1e2d (3.84:1) is never behind small text. Min height = 44px tap target. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:var(--tap);padding:.65rem 1.25rem;border-radius:999px;font-size:.9375rem;font-weight:600;line-height:1.2;text-align:center;transition:background .2s,color .2s,border-color .2s,transform .2s var(--ease-out),box-shadow .2s}
 .btn:hover{transform:translateY(-1px)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--color-redbright);outline-offset:2px}
+.btn:active{transform:translateY(0)}
 .btn-primary{background:var(--color-red);color:#fff;box-shadow:0 8px 20px rgba(217,4,41,.25)}
 .btn-primary:hover{background:var(--color-reddeep);color:#fff}
 .btn-outline{background:var(--color-reddeep);color:#fff;border:1.5px solid var(--color-reddeep);box-shadow:0 6px 16px rgba(166,3,32,.20)}
@@ -31,19 +68,58 @@ img{object-fit:cover}
 .btn-light{background:var(--color-red);color:#fff}
 .btn-light:hover{background:#7f0218;color:#fff}
 .btn-dark{background:var(--color-reddeep);color:#fff}
-.btn-dark:hover{background:var(--color-reddeep);color:#fff}
-.icon-sm{width:12px;height:12px;flex:none}
-.badge{display:inline-flex;align-items:center;gap:.25rem;font-size:.65rem;font-weight:700;letter-spacing:.04em;padding:.22rem .5rem;border-radius:999px}
+.btn-dark:hover{background:#7f0218;color:#fff}
+.icon-sm{width:14px;height:14px;flex:none}
+.badge{display:inline-flex;align-items:center;gap:.25rem;font-size:.75rem;font-weight:700;letter-spacing:.04em;padding:.3rem .65rem;border-radius:999px}
+
+/* Header / footer navigation: 44px targets, readable 15px labels. */
+.nav-link{display:inline-flex;align-items:center;min-height:var(--tap);padding:.5rem .65rem;font-size:.9375rem;font-weight:600;color:var(--color-ink);border-radius:999px}
+.nav-link:hover{color:var(--color-reddeep)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);flex:none;border-radius:999px;color:var(--color-reddeep);background:var(--color-cream)}
+.icon-btn:hover{background:var(--color-sand);color:var(--color-reddeep)}
+.menu-panel{position:absolute;right:0;top:calc(100% + .5rem);width:15rem;background:#fff;border:1px solid var(--color-sand);border-top:3px dashed var(--color-brownlight);border-radius:1.25rem;box-shadow:0 20px 44px rgba(56,34,15,.20);padding:.5rem;z-index:50}
+.menu-link{display:flex;align-items:center;min-height:var(--tap);padding:.55rem .8rem;border-radius:.85rem;font-size:.9375rem;font-weight:600;color:var(--color-ink)}
+.menu-link:hover{background:var(--color-cream);color:var(--color-reddeep)}
+details>summary{list-style:none}
+details>summary::-webkit-details-marker{display:none}
+.footer-link{display:flex;align-items:center;min-height:var(--tap);padding:.35rem 0;color:var(--color-cream)}
+.footer-link:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+
+/* Cards: warm surface, soft shadow, gentle lift + image settle on hover.
+   ProductMeta (shared component) is bumped to readable size/contrast here. */
+.product-card{background:#fff;border:1px solid var(--color-sand);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-card);transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out)}
+.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-card-hover)}
+.product-card img{transition:transform .5s var(--ease-out)}
+.product-card:hover img{transform:scale(1.03)}
+.product-meta p{font-size:.8125rem!important;line-height:1.55!important;color:var(--brown-deep)!important}
+.category-card img{transition:transform .5s var(--ease-out)}
+.category-card:hover img{transform:scale(1.05)}
+.img-warm{background:var(--color-sand)}
 
 /* Full-bleed hero: ONLY the 3 rotating images, clean edge to edge.
-   No glass card, no veil, no text/buttons/thumbnails over the images. */
-.hero-fullbleed{position:relative;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;isolation:isolate;min-height:clamp(20rem,56vw,36rem);background:var(--color-cream)}
-.hero-slide{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+   No glass card, no veil, no text/buttons/thumbnails over the images.
+   Crop: tall 4/5 on phones (two of the three slides are portrait, so
+   subjects survive), widening through tablet to a capped cinematic band.
+   Per-slide object-position keeps each subject in frame at every crop.
+   Loading: warm stitched skeleton in brand colours (never a blank beige
+   strip); the first slide is preloaded + eager, the rest low priority. */
+.hero-fullbleed{position:relative;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;isolation:isolate;aspect-ratio:4/5;max-height:34rem;background:linear-gradient(160deg,var(--color-cream),var(--color-sand) 55%,#e6d2b4)}
+.hero-fullbleed::before{content:"";position:absolute;inset:0;z-index:0;background:
+ repeating-linear-gradient(115deg,rgba(195,154,114,.20) 0 2px,transparent 2px 26px),
+ repeating-linear-gradient(-65deg,rgba(166,3,32,.07) 0 2px,transparent 2px 34px)}
+@media(min-width:640px){.hero-fullbleed{aspect-ratio:16/10;max-height:36rem}}
+@media(min-width:1024px){.hero-fullbleed{aspect-ratio:21/9;max-height:38rem}}
+.hero-slide{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity 1.1s ease;pointer-events:none;background:var(--color-sand)}
 .hero-slide.is-active{opacity:1}
-.hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-@media (prefers-reduced-motion:reduce){
-  .hero-slide{transition:none}
-  }
+.hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;background:var(--color-sand)}
+.hero-slide.pos-brand img{object-position:50% 42%}
+.hero-slide.pos-strawberry img{object-position:50% 32%}
+.hero-slide.pos-bundle img{object-position:50% 30%}
+@media(max-width:639px){
+ .hero-slide.pos-brand img{object-position:50% 45%}
+ .hero-slide.pos-strawberry img{object-position:50% 28%}
+ .hero-slide.pos-bundle img{object-position:50% 26%}
+}
 
 /* Product landing: compact 3-image carousel, filled red buttons, no text over images */
 .gallery-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -51,28 +127,32 @@ img{object-fit:cover}
 .gallery-slide{flex:0 0 100%;scroll-snap-align:start}
 .gallery-slide img{width:100%;height:clamp(215px,56vw,330px);object-fit:cover;display:block}
 @media(min-width:1024px){.gallery-slide img{height:540px}}
-.gallery-arrow{position:absolute;top:42%;z-index:5;width:2.1rem;height:2.1rem;border-radius:999px;background:rgba(255,250,241,.94);color:var(--color-reddeep);border:1px solid var(--color-sand);box-shadow:0 6px 18px rgba(56,34,15,.18);font-weight:800;line-height:1}
-.gallery-arrow:focus-visible,.gallery-thumb:focus-visible,.gallery-dot:focus-visible,.mini-thumb:focus-visible{outline:3px solid var(--color-redbright);outline-offset:2px}
-.gallery-thumb{border-radius:.9rem;overflow:hidden;border:2px solid transparent;opacity:.72;padding:0;background:#fff}
+.gallery-arrow{position:absolute;top:42%;z-index:5;width:var(--tap);height:var(--tap);border-radius:999px;background:rgba(255,250,241,.94);color:var(--color-reddeep);border:1px solid var(--color-sand);box-shadow:0 6px 18px rgba(56,34,15,.18);font-weight:800;line-height:1}
+.gallery-thumb{border-radius:.9rem;overflow:hidden;border:2px solid transparent;opacity:.72;padding:0;background:#fff;min-height:var(--tap)}
 .gallery-thumb[aria-current="true"]{border-color:var(--color-reddeep);opacity:1}
 .gallery-thumb img{width:100%;height:3.4rem;object-fit:cover;display:block}
-.gallery-dot{width:.55rem;height:.55rem;border-radius:999px;background:var(--color-brownlight);padding:0}
+.gallery-dot{position:relative;width:.55rem;height:.55rem;border-radius:999px;background:var(--color-brownlight);padding:0}
+.gallery-dot::after{content:"";position:absolute;inset:-1.15rem}
 .gallery-dot[aria-current="true"]{background:var(--color-reddeep);transform:scale(1.25)}
-.mini-thumb{border-radius:.55rem;overflow:hidden;border:2px solid transparent;opacity:.7;padding:0;background:#fff}
+.mini-thumb{border-radius:.55rem;overflow:hidden;border:2px solid transparent;opacity:.7;padding:0;background:#fff;min-height:var(--tap)}
 .mini-thumb[aria-current="true"]{border-color:var(--color-reddeep);opacity:1}
 .mini-thumb img{width:100%;height:2rem;object-fit:cover;display:block}
 .sticky-buy{transform:translateY(110%);opacity:0;pointer-events:none;transition:transform .35s ease,opacity .35s ease}
 .sticky-buy.is-visible{transform:translateY(0);opacity:1;pointer-events:auto}
 .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Section reveal REMOVED (2026-12-30): the old fade left text pale while
+   sections waited on IntersectionObserver. Content is simply present;
+   micro-interactions live on cards/buttons instead. Class kept harmless
+   for any markup that still carries it. */
+.reveal{opacity:1;transform:none}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .hero-slide{transition:none}
+  .btn:hover,.product-card:hover,.product-card:hover img,.category-card:hover img{transform:none}
   .gallery-track{scroll-behavior:auto}
   .sticky-buy{transition:none}
-  .btn:hover{transform:none}
 }
-
-/* Section reveal (subtle, mobile-safe) */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-.reveal.is-in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 html,body{overflow-x:hidden}

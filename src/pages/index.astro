@@ -7,45 +7,77 @@ import Faq from '../components/Faq.astro';
 import {faqs} from '../data/faq';
 const products=await getCollection('products');
 const byId=(id:string)=>products.find(p=>p.id===id)!;
-const featuredFive=['crochet-strawberry-bag-charm','crochet-basketball-keychain','football-crochet-keychains','crochet-tennis-ball-keychain','crochet-baseball-keychain'].map(byId);
+/* Featured = every live, featured single pattern, in shop order.
+   Data-driven on purpose: the old hard-coded five-ID list silently dropped
+   the live Volleyball pattern (sort 5). The bundle gets its own spotlight. */
+const featured=products
+  .filter(p=>p.data.status==='live'&&p.data.featured&&p.data.category!=='Pattern Bundles')
+  .sort((a,b)=>a.data.sort-b.data.sort);
 const coming=products.filter(x=>x.data.status==='coming').sort((a,b)=>a.data.sort-b.data.sort);
 const bundle=byId('sports-crochet-bundle');
 const posts=(await getCollection('blog')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
-const featured=posts.find(p=>p.data.featured)||posts[0];
+const featuredPost=posts.find(p=>p.data.featured)||posts[0];
+const morePosts=posts.filter(p=>p.id!==featuredPost.id).slice(0,3);
+const heroImages=[
+ {src:'/assets/site-2026-12-30/hero-brand.svg',pos:'pos-brand',w:1280,h:800},
+ {src:'/assets/site-2026-12-30/strawberry-lifestyle.svg',pos:'pos-strawberry',w:720,h:1024},
+ {src:'/assets/site-2026-12-30/sports-bundle-studio.svg',pos:'pos-bundle',w:880,h:1100},
+];
 const cats=[
- {name:'Bag Charms & Keychains',note:'Live now',img:'/assets/site-2026-12-30/strawberry-lifestyle.svg',href:'/shop/crochet-strawberry-bag-charm/',alt:'Crochet strawberry bag charm on a tote bag'},
- {name:'Sports Gifts',note:'Live now',img:'/assets/site-2026-12-30/basketball-lifestyle.svg',href:'/shop/crochet-basketball-keychain/',alt:'Crochet basketball keychain gift for a fan'},
+ {name:'Bag Charms & Keychains',note:'Available now',img:'/assets/site-2026-12-30/strawberry-lifestyle.svg',href:'/shop/crochet-strawberry-bag-charm/',alt:'Crochet strawberry bag charm on a tote bag'},
+ {name:'Sports Gifts',note:'Available now',img:'/assets/site-2026-12-30/basketball-lifestyle.svg',href:'/shop/crochet-basketball-keychain/',alt:'Crochet basketball keychain gift for a fan'},
  {name:'Beginner First Makes',note:'Start here',img:'/assets/site-2026-12-30/tennis-lifestyle.svg',href:'/blog/category/crochet-for-beginners/',alt:'Crochet tennis ball keychain beside a racket'},
  {name:'Pattern Bundles',note:'4 patterns in 1',img:'/assets/site-2026-12-30/sports-bundle-lifestyle.svg',href:'/shop/sports-crochet-bundle/',alt:'Crochet sports keychain patterns together'},
  {name:'Home & Kitchen',note:'Coming soon',img:'/assets/site-2026-12-30/flower-coaster-basket-lifestyle.svg',href:'/shop/crochet-flower-coaster-basket/',alt:'Crochet flower coaster basket set for the home'},
  {name:'Cozy Reading & Bags',note:'Coming soon',img:'/assets/site-2026-12-30/book-sleeve-lifestyle.svg',href:'/shop/crochet-book-kindle-sleeve/',alt:'Crochet book sleeve beside a book and tea'},
 ];
-const schema=[{'@context':'https://schema.org','@type':'WebSite',name:'DigitalCrochet',url:'https://mohamedelhajri24-cmyk.github.io/digitalecrochet-site/'},{'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))}];
+const inspiration=[
+ {n:'strawberry-lifestyle',alt:'Crochet strawberry bag charm worn on a bag'},
+ {n:'basketball-lifestyle',alt:'Crochet basketball keychain as a sports gift'},
+ {n:'tennis-lifestyle',alt:'Crochet tennis ball keychain beside a racket'},
+ {n:'flower-coaster-basket-lifestyle',alt:'Crochet flower coaster basket set at home'},
+ {n:'book-sleeve-lifestyle',alt:'Crochet book sleeve beside a book and tea'},
+ {n:'hanging-wall-basket-lifestyle',alt:'Crochet hanging wall basket with roses'},
+];
+const schema=[{'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))}];
+const sale=(price:number)=>(price*0.8).toFixed(2);
 ---
-<Base title="DigitalCrochet — Handmade Crochet PDF Patterns, Keychains & Bag Charms" description="Elevate your world with handmade crochet: beginner-friendly PDF patterns for sports keychains and strawberry bag charms, with step-by-step photos and instant download." ogImage="/assets/site-2026-12-30/hero-brand.svg" schema={schema}>
+<Base title="DigitalCrochet — Handmade Crochet PDF Patterns, Keychains & Bag Charms"
+  description="Beginner-friendly crochet PDF patterns for sports keychains and strawberry bag charms, with step-by-step photos, exact stitch counts and instant download via Gumroad."
+  ogImage="/assets/strawberry-hero.jpg"
+  ogImageAlt="DigitalCrochet crochet keychains and bag charms with red yarn"
+  preloadImages={heroImages.map((h,i)=>({href:h.src,fetchpriority:i===0?'high':'low'}))}
+  schema={schema}>
 
 <!-- HERO: ONLY the 3 distinctive full-bleed rotating images, clean.
      No glass card, no veil, no text/buttons/badge/thumbnails over them. -->
 <section class="hero-fullbleed" data-hero aria-label="DigitalCrochet crochet makes">
 <div class="absolute inset-0" aria-hidden="true">
-<div class="hero-slide is-active" data-hero-slide><img src={u('/assets/site-2026-12-30/hero-brand.svg')} alt="" width="1280" height="800" loading="eager" fetchpriority="high" decoding="async"/></div>
-<div class="hero-slide" data-hero-slide><img src={u('/assets/site-2026-12-30/strawberry-lifestyle.svg')} alt="" width="720" height="1024" loading="eager" decoding="async"/></div>
-<div class="hero-slide" data-hero-slide><img src={u('/assets/site-2026-12-30/sports-bundle-studio.svg')} alt="" width="880" height="1100" loading="eager" decoding="async"/></div>
+{heroImages.map((h,i)=><div class={`hero-slide ${h.pos}${i===0?' is-active':''}`} data-hero-slide><img src={u(h.src)} alt="" width={h.w} height={h.h} loading={i===0?'eager':'lazy'} fetchpriority={i===0?'high':'low'} decoding="async"/></div>)}
 </div>
 </section>
-<!-- Writings BELOW the hero images, never over them -->
-<section class="max-w-6xl mx-auto px-4 pt-10 sm:pt-14">
-<p class="uppercase tracking-[.25em] text-[11px] sm:text-xs text-reddeep font-bold">DigitalCrochet · Make it yourself</p>
+
+<!-- Headline + CTAs BELOW the hero images, never over them -->
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14">
+<p class="eyebrow">DigitalCrochet · Make it yourself</p>
 <h1 class="font-display text-4xl sm:text-6xl text-ink mt-3 leading-[1.05] max-w-3xl">Crochet <em class="text-reddeep italic">patterns</em> — the method to make each piece yourself.</h1>
-<p class="mt-4 text-base sm:text-lg leading-relaxed text-ink/85 max-w-3xl">We sell <strong>step-by-step PDF patterns</strong>, not finished crochet products. Download the pattern instantly, follow the photos and stitch counts, and crochet the keychain, bag charm or home piece with your own hands. Nothing physical ships.</p>
-<div class="flex flex-wrap gap-3 mt-6"><a href={u('/shop/')} class="btn btn-primary">Shop PDF patterns</a><a href="#categories" class="btn btn-outline">Explore collections</a></div>
-<ul class="flex flex-wrap gap-x-5 gap-y-2 mt-5 text-sm font-semibold text-ink/85"><li>✓ Instant PDF download</li><li>✓ Beginner friendly</li><li>✓ Step-by-step photos</li></ul>
+<p class="lead mt-5 text-base sm:text-lg max-w-3xl">We sell <strong>step-by-step PDF patterns</strong>, not finished crochet products. Download the pattern instantly, follow the photos and stitch counts, and crochet the keychain, bag charm or home piece with your own hands. Nothing physical ships.</p>
+<div class="flex flex-wrap items-center gap-3 mt-7">
+<a href={u('/shop/')} class="btn btn-primary">Shop PDF patterns</a>
+<a href={u('/shop/#search')} class="btn btn-outline">Search patterns</a>
+<a href="#categories" class="inline-flex items-center min-h-11 px-2 font-semibold text-reddeep underline underline-offset-4">Explore collections</a>
+</div>
+<ul class="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-sm font-semibold text-ink/90">
+<li>✓ Instant PDF download via Gumroad</li>
+<li>✓ Beginner friendly</li>
+<li>✓ Step-by-step photos</li>
+</ul>
 </section>
 <script>
 (function(){
   var hero=document.querySelector('[data-hero]'); if(!hero) return;
   var slides=Array.prototype.slice.call(hero.querySelectorAll('[data-hero-slide]'));
-  var i=0, timer=null;
+  var i=0, timer=null, visible=true;
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   function show(n){
     i=(n+slides.length)%slides.length;
@@ -54,7 +86,7 @@ const schema=[{'@context':'https://schema.org','@type':'WebSite',name:'DigitalCr
   function stop(){ if(timer){clearInterval(timer); timer=null;} }
   function start(){
     stop();
-    if(reduced.matches || document.hidden) return;
+    if(reduced.matches || document.hidden || !visible) return;
     timer=setInterval(function(){show(i+1);},5000);
   }
   hero.addEventListener('mouseenter',stop);
@@ -62,138 +94,158 @@ const schema=[{'@context':'https://schema.org','@type':'WebSite',name:'DigitalCr
   hero.addEventListener('focusin',stop);
   hero.addEventListener('focusout',start);
   document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){visible=en[0].isIntersecting;visible?start():stop();}).observe(hero);
+  }
   if(reduced.addEventListener) reduced.addEventListener('change',start);
   start();
 })();
 </script>
 
-<div class="bg-reddeep text-white overflow-hidden py-2.5" aria-hidden="true">
-<p class="whitespace-nowrap text-xs font-semibold tracking-wide text-center">INSTANT PDF DOWNLOAD &nbsp;·&nbsp; BEGINNER FRIENDLY &nbsp;·&nbsp; STEP-BY-STEP PHOTOS &nbsp;·&nbsp; CODE FIRST5 = 20% OFF &nbsp;·&nbsp; MADE TO BE GIFTED</p>
+<div class="bg-reddeep text-white mt-12 py-3 px-4">
+<ul class="flex flex-wrap justify-center gap-x-4 gap-y-1 text-[13px] font-semibold tracking-wide text-center">
+<li>INSTANT PDF DOWNLOAD</li><li aria-hidden="true">·</li>
+<li>BEGINNER FRIENDLY</li><li aria-hidden="true">·</li>
+<li>STEP-BY-STEP PHOTOS</li><li aria-hidden="true">·</li>
+<li>CODE FIRST5 = 20% OFF</li><li aria-hidden="true">·</li>
+<li>MADE TO BE GIFTED</li>
+</ul>
 </div>
 
-<!-- FEATURED FIVE (live patterns only) -->
-<section class="max-w-6xl mx-auto px-4 mt-16 sm:mt-20">
-<p class="text-center uppercase tracking-[.25em] text-xs text-red font-bold">Five silhouettes, five makes</p>
-<h2 class="font-display text-3xl sm:text-4xl text-center text-ink mt-2">Start with these five</h2>
-<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5 mt-10">
-{featuredFive.map(p=><article class="bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
-<a href={u(`/shop/${p.id}/`)}><img src={u(p.data.image)} alt={p.data.title} width="900" height="1125" class="w-full aspect-[4/5] object-cover" loading="lazy"/></a>
-<div class="p-4 sm:p-5">
-<p class="text-[11px] uppercase tracking-widest text-brown font-bold">{p.data.category}</p>
-<h3 class="font-display text-base sm:text-lg mt-1 leading-snug"><a class="hover:text-red" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
-{p.data.status==='live'&&p.data.price?<p class="mt-2"><span class="font-bold text-reddeep text-base">${(p.data.price*0.8).toFixed(2)}</span> <span class="text-xs text-ink/70 line-through">${p.data.price.toFixed(2)}</span> <span class="text-[11px] text-ink/70">instant PDF</span></p>:<p class="mt-2"><span class="badge bg-ink text-cream">COMING SOON</span></p>}
-<ProductMeta level={p.data.level} pages={p.data.pages} materials={p.data.materials}/>
-<a href={u(`/shop/${p.id}/`)} class="inline-block mt-3 text-[13px] font-semibold text-reddeep underline underline-offset-4">View the pattern →</a>
+<!-- FEATURED: every live single pattern (Volleyball included), real prices -->
+<section class="home-section" aria-labelledby="featured-heading">
+<p class="eyebrow text-center">Available now · Instant PDF</p>
+<h2 id="featured-heading" class="section-title text-center">Start with a pattern you can finish</h2>
+<div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-10">
+{featured.map(p=><article class="product-card flex flex-col">
+<a href={u(`/shop/${p.id}/`)} aria-label={`View the ${p.data.title} PDF pattern`}><img src={u(p.data.image)} alt={`${p.data.title} crochet make`} width="900" height="1125" class="img-warm w-full aspect-[4/5] object-cover" loading="lazy" decoding="async"/></a>
+<div class="p-4 sm:p-5 flex flex-col grow">
+<p class="text-xs uppercase tracking-widest font-bold" style="color:#6e4226">{p.data.category}</p>
+<h3 class="font-display text-lg sm:text-xl mt-1.5 leading-snug"><a class="hover:text-reddeep" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
+{p.data.price&&<p class="mt-2.5 flex flex-wrap items-baseline gap-x-2">
+<span class="font-bold text-reddeep text-lg">${sale(p.data.price)}</span>
+<span class="text-sm text-ink/75 line-through">${p.data.price.toFixed(2)}</span>
+<span class="text-[13px] font-semibold" style="color:#6e4226">with code FIRST5 · instant PDF</span></p>}
+<div class="product-meta"><ProductMeta level={p.data.level} pages={p.data.pages} materials={p.data.materials}/></div>
+<a href={u(`/shop/${p.id}/`)} class="btn btn-primary mt-4 w-full sm:w-auto sm:self-start">View pattern</a>
 </div></article>)}
 </div>
-<p class="text-center mt-8"><a href={u('/shop/')} class="inline-block btn btn-outline">See all patterns</a></p>
+<p class="text-center mt-10"><a href={u('/shop/')} class="btn btn-outline">See all patterns</a></p>
 </section>
 
-
-<!-- COMING SOON -->
-<section class="max-w-6xl mx-auto px-4 mt-16 sm:mt-20">
-<p class="uppercase tracking-[.25em] text-xs text-reddeep font-bold">In final review</p>
-<h2 class="font-display text-3xl sm:text-4xl text-ink mt-2">New home &amp; cozy makes, coming soon</h2>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-8">
-{coming.map(p=><article class="bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-lg transition">
-<a href={u(`/shop/${p.id}/`)} class="block">
-<img src={u(p.data.image)} alt={p.data.title} width="720" height="1024" class="w-full aspect-[4/5] object-cover" loading="lazy"/></a>
-<div class="p-4"><p class="text-[11px] uppercase tracking-widest text-brown font-bold">{p.data.category}</p>
-<h3 class="font-display text-base mt-1 leading-snug"><a class="hover:text-reddeep" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3><p class="mt-2"><span class="badge bg-ink text-cream">COMING SOON</span></p>
-<ProductMeta level={p.data.level} pages={p.data.pages} materials={p.data.materials}/>
-<a href={u(`/shop/${p.id}/`)} class="inline-block mt-2.5 text-[13px] font-semibold text-reddeep underline underline-offset-4">Preview the pattern →</a></div></article>)}
-</div></section>
-
 <!-- CATEGORIES (arch) -->
-<section id="categories" class="max-w-6xl mx-auto px-4 mt-20 sm:mt-24 scroll-mt-24">
-<p class="text-center uppercase tracking-[.25em] text-xs text-red font-bold">Find your next make</p>
-<h2 class="font-display text-3xl sm:text-4xl text-center text-ink mt-2">Shop by Category</h2>
-<div class="grid grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-5 mt-10">
-{cats.map(c=><a href={u(c.href)} class="group text-center">
+<section id="categories" class="home-section scroll-mt-28" aria-labelledby="categories-heading">
+<p class="eyebrow text-center">Find your next make</p>
+<h2 id="categories-heading" class="section-title text-center">Shop by Category</h2>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 mt-10">
+{cats.map(c=><a href={u(c.href)} class="category-card group text-center rounded-3xl">
 <span class="block overflow-hidden arch border-4 border-white shadow-md group-hover:border-red/40 transition">
-<img src={u(c.img)} alt={c.alt} width="600" height="800" class="w-full aspect-[3/4] object-cover group-hover:scale-105 transition duration-500" loading="lazy"/></span>
-<span class="block mt-3 font-display text-sm sm:text-base group-hover:text-reddeep">{c.name}</span><span class="block mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-brown">{c.note}</span></a>)}
+<img src={u(c.img)} alt={c.alt} width="600" height="800" class="img-warm w-full aspect-[3/4] object-cover" loading="lazy" decoding="async"/></span>
+<span class="block mt-3 font-display text-base leading-snug group-hover:text-reddeep">{c.name}</span>
+<span class="block mt-1 text-xs font-bold uppercase tracking-wider" style="color:#6e4226">{c.note}</span></a>)}
 </div>
 </section>
 
-<!-- CRAFT / HANDS -->
-<section class="max-w-6xl mx-auto px-4 mt-20 sm:mt-24">
+<!-- BUNDLE SPOTLIGHT -->
+<section class="home-section" aria-labelledby="bundle-heading">
+<div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center bg-cream rounded-[2rem] p-5 sm:p-8 lg:p-10">
+<img src={u('/assets/site-2026-12-30/sports-bundle-studio.svg')} alt="Four crochet sports keychain patterns together: football, tennis, volleyball and basketball" width="880" height="1100" class="img-warm rounded-[1.5rem] w-full aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5] object-cover shadow-lg" loading="lazy" decoding="async"/>
+<div>
+<p class="eyebrow">Bundle &amp; save</p>
+<h2 id="bundle-heading" class="section-title">Made to be gifted — bundle &amp; save</h2>
+<p class="lead mt-4">A charm for a coach, a player or a friend. The Sports Crochet Bundle gathers four sports keychain PDF patterns — football, tennis, volleyball and basketball — in one instant download. Digital patterns only; nothing ships.</p>
+<p class="mt-6 flex flex-wrap items-baseline gap-x-3">
+<span class="font-display text-4xl text-reddeep font-bold">${sale(bundle.data.price)}</span>
+<span class="text-ink/75 line-through">${bundle.data.price.toFixed(2)}</span>
+<span class="text-sm font-semibold" style="color:#6e4226">with code FIRST5 · 4 PDF patterns · ${ (5.99*4).toFixed(2) } bought separately</span></p>
+<a href={u('/shop/sports-crochet-bundle/')} class="btn btn-primary mt-6">See the sports bundle</a>
+</div>
+</div>
+</section>
+
+<!-- HOW BUYING / DOWNLOADING WORKS -->
+<section class="home-section" aria-labelledby="how-heading">
+<p class="eyebrow text-center">Instant download, explained</p>
+<h2 id="how-heading" class="section-title text-center">How buying a pattern works</h2>
+<div class="grid sm:grid-cols-3 gap-4 sm:gap-5 mt-10">
+<article class="bg-white border border-sand rounded-3xl p-6 shadow-sm"><p class="font-display text-4xl text-reddeep font-bold" aria-hidden="true">1</p><h3 class="font-display text-xl mt-2">Choose your pattern</h3><p class="text-secondary mt-2">Pick a PDF pattern or bundle. Every page lists the level, page count and materials before you buy, so there are no surprises.</p></article>
+<article class="bg-white border border-sand rounded-3xl p-6 shadow-sm"><p class="font-display text-4xl text-reddeep font-bold" aria-hidden="true">2</p><h3 class="font-display text-xl mt-2">Check out on Gumroad</h3><p class="text-secondary mt-2">The Buy button opens secure Gumroad checkout. No account is created on this site, and payment is never taken here.</p></article>
+<article class="bg-white border border-sand rounded-3xl p-6 shadow-sm"><p class="font-display text-4xl text-reddeep font-bold" aria-hidden="true">3</p><h3 class="font-display text-xl mt-2">Download &amp; crochet</h3><p class="text-secondary mt-2">Your PDF downloads instantly, and your Gumroad receipt keeps access to it. Open it on a phone, tablet or computer — nothing physical ships.</p></article>
+</div>
+<ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-8 text-sm font-semibold text-ink/90">
+<li>✓ No shipping, no waiting</li>
+<li>✓ Beginner stitch-by-stitch photos</li>
+<li>✓ Exact stitch counts</li>
+<li>✓ Make it again for gifts</li>
+</ul>
+</section>
+
+<!-- PATTERN QUALITY / WHAT'S INSIDE -->
+<section class="home-section" aria-labelledby="inside-heading">
 <div class="grid lg:grid-cols-2 overflow-hidden rounded-[2rem] bg-cream">
-<img src={u('/assets/site-2026-12-30/hanging-wall-basket-lifestyle.svg')} alt="Crochet hanging wall basket with roses on a calm cream wall" width="1200" height="900" class="w-full h-full min-h-72 aspect-[4/3] lg:aspect-auto object-cover" loading="lazy"/>
+<img src={u('/assets/site-2026-12-30/hanging-wall-basket-lifestyle.svg')} alt="Crochet hanging wall basket with roses on a calm cream wall" width="720" height="1024" class="img-warm w-full h-full min-h-72 aspect-[4/3] lg:aspect-auto object-cover" loading="lazy" decoding="async"/>
 <div class="p-8 sm:p-12 flex flex-col justify-center">
-<p class="uppercase tracking-[.25em] text-xs text-reddeep font-bold">The craft</p>
-<h2 class="font-display text-3xl sm:text-4xl text-ink mt-3">Meet the Hands Behind Every Stitch</h2>
-<p class="mt-4 leading-relaxed text-ink/80">No faces, no fuss — just yarn, a hook and two hands that have made every mistake so you don't have to. Each DigitalCrochet pattern is written the way we wish patterns were written for us: from the first slip knot, round by round, with a photo checkpoint wherever beginners usually get stuck.</p>
-<ul class="mt-5 space-y-2 text-ink/85">
-<li><strong class="text-reddeep">Exact counts</strong> — every round adds up, checked before publishing.</li>
+<p class="eyebrow">Inside every PDF</p>
+<h2 id="inside-heading" class="section-title">Written the way beginners actually learn</h2>
+<p class="lead mt-4">No faces, no fuss — just yarn, a hook and clear teaching. Each DigitalCrochet pattern starts from the first slip knot and explains every term in plain English, with a photo checkpoint wherever beginners usually get stuck.</p>
+<ul class="mt-6 space-y-3 text-ink/90">
+<li><strong class="text-reddeep">Terms explained</strong> — every abbreviation is defined before you need it.</li>
+<li><strong class="text-reddeep">Exact counts</strong> — every round shows its stitch count, so you can check your work.</li>
 <li><strong class="text-reddeep">Photo checkpoints</strong> — see the exact stage the text describes.</li>
 <li><strong class="text-reddeep">Secure finishing</strong> — attachments that stay on the bag.</li>
 </ul>
-<a href={u('/about/')} class="mt-7 self-start btn btn-dark">Our story</a>
-</div></div>
-</section>
-
-<!-- BUNDLE -->
-<section class="max-w-6xl mx-auto px-4 mt-16 sm:mt-20 grid lg:grid-cols-2 gap-8 items-center">
-<img src={u('/assets/site-2026-12-30/sports-bundle-studio.svg')} alt="Four crochet sports keychain patterns together: football, tennis, volleyball and basketball" width="1200" height="675" class="rounded-[2rem] w-full aspect-[16/9] object-cover shadow-lg" loading="lazy"/>
-<div>
-<p class="uppercase tracking-[.25em] text-xs text-reddeep font-bold">Bundle &amp; save</p>
-<h2 class="font-display text-3xl sm:text-4xl text-ink mt-2">Made to be gifted — bundle &amp; save</h2>
-<p class="mt-4 leading-relaxed text-ink/80">A charm for a coach, a player, a friend. The Sports Crochet Bundle gathers four sports keychain PDF patterns — football, tennis, volleyball and basketball — in one instant download. Digital patterns only; nothing ships.</p>
-<p class="mt-5"><span class="font-display text-3xl text-red font-bold">${bundle.data.price.toFixed(2)}</span> <span class="text-sm text-ink/70">· 4 PDF patterns · code FIRST5 saves 20% more</span></p>
-<a href={u('/shop/sports-crochet-bundle/')} class="inline-block mt-5 btn btn-primary shadow-lg shadow-red/25">See the sports bundle</a>
+<a href={u('/about/')} class="btn btn-dark mt-8 self-start">Our story</a>
+</div>
 </div>
 </section>
 
-<!-- BLOG -->
-<section class="max-w-6xl mx-auto px-4 mt-20 sm:mt-24">
-<p class="uppercase tracking-[.25em] text-xs text-red font-bold">From the magazine</p>
-<h2 class="font-display text-3xl sm:text-4xl text-ink mt-2">Crochet, explained kindly</h2>
-<article class="mt-8 bg-white rounded-[2rem] border border-sand overflow-hidden grid md:grid-cols-2 items-center shadow-sm">
-<img src={u('/assets/brand-2026-12-30/blog-hands-editorial.svg')} alt="Hands crocheting with red yarn beside a flower coaster" width="1200" height="900" class="w-full h-full aspect-[4/3] md:aspect-auto md:min-h-80 object-cover" loading="lazy"/>
-<div class="p-8 sm:p-10"><p class="text-xs uppercase tracking-widest text-red font-bold">Featured article</p>
-<h3 class="font-display text-2xl sm:text-3xl mt-2"><a class="hover:text-red" href={u(`/blog/${featured.id}/`)}>{featured.data.title}</a></h3>
-<p class="mt-3 text-ink/80 leading-relaxed">{featured.data.description}</p>
-<a href={u(`/blog/${featured.id}/`)} class="inline-block mt-5 font-semibold text-red underline underline-offset-4">Read the article →</a></div></article>
+<!-- COMING SOON: honest preview, no price, no buy button -->
+<section class="home-section" aria-labelledby="coming-heading">
+<p class="eyebrow">In final review · Not on sale yet</p>
+<h2 id="coming-heading" class="section-title">New home &amp; cozy makes, coming soon</h2>
+<p class="lead mt-3 max-w-2xl">These patterns are still being finished and checked. Preview them now; they will only go on sale when the PDF is ready.</p>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-8">
+{coming.map(p=><article class="product-card flex flex-col">
+<a href={u(`/shop/${p.id}/`)} aria-label={`Preview the ${p.data.title} pattern`}><img src={u(p.data.image)} alt={`${p.data.title} crochet make`} width="720" height="1024" class="img-warm w-full aspect-[4/5] object-cover" loading="lazy" decoding="async"/></a>
+<div class="p-4 sm:p-5 flex flex-col grow">
+<p class="text-xs uppercase tracking-widest font-bold" style="color:#6e4226">{p.data.category}</p>
+<h3 class="font-display text-lg mt-1.5 leading-snug"><a class="hover:text-reddeep" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
+<p class="mt-2.5"><span class="badge bg-ink text-cream">COMING SOON</span></p>
+<div class="product-meta"><ProductMeta level={p.data.level} pages={p.data.pages} materials={p.data.materials}/></div>
+<a href={u(`/shop/${p.id}/`)} class="btn btn-outline mt-4 w-full sm:w-auto sm:self-start">Preview pattern</a>
+</div></article>)}
+</div>
+</section>
+
+<!-- BLOG / INSPIRATION -->
+<section class="home-section" aria-labelledby="blog-heading">
+<p class="eyebrow">From the magazine</p>
+<h2 id="blog-heading" class="section-title">Crochet, explained kindly</h2>
+<article class="product-card mt-8 grid md:grid-cols-2 items-center">
+<img src={u('/assets/brand-2026-12-30/blog-hands-editorial.svg')} alt="Hands crocheting with red yarn beside a flower coaster" width="1200" height="900" class="img-warm w-full h-full aspect-[4/3] md:aspect-auto md:min-h-80 object-cover" loading="lazy" decoding="async"/>
+<div class="p-8 sm:p-10">
+<p class="eyebrow">Featured article</p>
+<h3 class="font-display text-2xl sm:text-3xl mt-2 leading-snug"><a class="hover:text-reddeep" href={u(`/blog/${featuredPost.id}/`)}>{featuredPost.data.title}</a></h3>
+<p class="lead mt-3">{featuredPost.data.description}</p>
+<a href={u(`/blog/${featuredPost.id}/`)} class="btn btn-primary mt-6">Read the article</a>
+</div>
+</article>
 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-{posts.slice(0,6).map(p=><article class="border-t-4 border-red/70 pt-4">
-<p class="text-xs uppercase tracking-widest text-brown font-bold">{p.data.category}</p>
-<h3 class="font-display text-xl mt-1 leading-snug"><a class="hover:text-red" href={u(`/blog/${p.id}/`)}>{p.data.title}</a></h3>
-<p class="text-sm mt-2 text-ink/75 leading-relaxed">{p.data.description}</p></article>)}
+{morePosts.map(p=><article class="border-t-[3px] border-dashed border-brownlight pt-5">
+<p class="text-xs uppercase tracking-widest font-bold" style="color:#6e4226">{p.data.category}</p>
+<h3 class="font-display text-xl mt-1.5 leading-snug"><a class="hover:text-reddeep" href={u(`/blog/${p.id}/`)}>{p.data.title}</a></h3>
+<p class="text-secondary mt-2">{p.data.description}</p>
+<a href={u(`/blog/${p.id}/`)} class="inline-flex items-center min-h-11 font-semibold text-reddeep underline underline-offset-4">Read more</a>
+</article>)}
 </div>
-</section>
-
-<!-- HOW IT WORKS + DIGITAL BENEFITS -->
-<section class="max-w-6xl mx-auto px-4 mt-20 sm:mt-24">
-<p class="text-center uppercase tracking-[.25em] text-xs text-red font-bold">Instant download, explained</p>
-<h2 class="font-display text-3xl sm:text-4xl text-center text-ink mt-2">How buying a pattern works</h2>
-<div class="grid sm:grid-cols-3 gap-4 sm:gap-5 mt-10">
-<article class="bg-white border border-sand rounded-3xl p-6"><p class="font-display text-3xl text-reddeep font-bold">1</p><h3 class="font-display text-lg mt-2">Choose your pattern</h3><p class="text-sm text-ink/75 leading-relaxed mt-1.5">Pick a PDF pattern or bundle. Every page lists level, pages and materials before you buy.</p></article>
-<article class="bg-white border border-sand rounded-3xl p-6"><p class="font-display text-3xl text-reddeep font-bold">2</p><h3 class="font-display text-lg mt-2">Check out on Gumroad</h3><p class="text-sm text-ink/75 leading-relaxed mt-1.5">The Buy button opens secure Gumroad checkout. No account is created on this site, and payment is never taken here.</p></article>
-<article class="bg-white border border-sand rounded-3xl p-6"><p class="font-display text-3xl text-reddeep font-bold">3</p><h3 class="font-display text-lg mt-2">Download &amp; crochet</h3><p class="text-sm text-ink/75 leading-relaxed mt-1.5">Your PDF downloads instantly and by email receipt. Open it on phone, tablet or computer — nothing physical ships.</p></article>
-</div>
-<ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-8 text-sm font-semibold text-ink/85"><li>✓ No shipping, no waiting</li><li>✓ Beginner stitch-by-stitch photos</li><li>✓ Exact stitch counts</li><li>✓ Make it as many times as you like for gifts</li></ul>
-</section>
-
-<!-- INSPIRATION GALLERY: existing images only, no text over images -->
-<section class="max-w-6xl mx-auto px-4 mt-20 sm:mt-24">
-<p class="text-center uppercase tracking-[.25em] text-xs text-red font-bold">Made to be gifted</p>
-<h2 class="font-display text-3xl sm:text-4xl text-center text-ink mt-2">Crochet inspiration</h2>
-<img src={u('/assets/brand-2026-12-30/inspiration-flatlay.svg')} alt="Crochet bag charms, keychains, red yarn and hook on cream linen" width="1280" height="720" class="w-full aspect-[16/9] object-cover rounded-[2rem] mt-10" loading="lazy"/>
+<img src={u('/assets/brand-2026-12-30/inspiration-flatlay.svg')} alt="Crochet bag charms, keychains, red yarn and a hook on cream linen" width="1280" height="720" class="img-warm w-full aspect-[16/9] object-cover rounded-[2rem] mt-12" loading="lazy" decoding="async"/>
 <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 mt-5">
-{['strawberry-lifestyle','basketball-lifestyle','tennis-lifestyle','flower-coaster-basket-lifestyle','book-sleeve-lifestyle','hanging-wall-basket-lifestyle'].map(n=><img src={u(`/assets/site-2026-12-30/${n}.svg`)} alt="DigitalCrochet crochet make inspiration" width="720" height="900" class="w-full aspect-[4/5] object-cover rounded-3xl" loading="lazy"/>)}
+{inspiration.map(i=><img src={u(`/assets/site-2026-12-30/${i.n}.svg`)} alt={i.alt} width="720" height="1024" class="img-warm w-full aspect-[4/5] object-cover rounded-3xl" loading="lazy" decoding="async"/>)}
 </div>
-<p class="text-center mt-8"><a href={u('/shop/')} class="btn btn-primary">Shop PDF patterns</a></p>
+<p class="text-center mt-10"><a href={u('/shop/')} class="btn btn-primary">Shop PDF patterns</a></p>
 </section>
 
+<!-- FAQ TEASER -->
 <Faq/>
-
-<!-- PINTEREST CTA -->
-<section class="max-w-6xl mx-auto px-4 mt-20">
-<div class="bg-reddeep text-white rounded-[2rem] p-8 sm:p-12 text-center shadow-xl shadow-red/20">
-<h2 class="font-display text-3xl sm:text-4xl">The next pattern, first.</h2>
-<p class="mt-3 max-w-xl mx-auto text-white/90">Follow DigitalCrochet on Pinterest for new patterns, gift ideas and beginner tips — pinned before anywhere else.</p>
-<a href="https://www.pinterest.com/digitalecroche/" rel="me noopener" class="inline-block mt-6 btn btn-light">Follow @digitalecroche on Pinterest</a>
-</div>
-</section>
+<p class="text-center mt-8 px-4"><a href={u('/faq/')} class="btn btn-outline">Read all buying questions</a></p>
 </Base>

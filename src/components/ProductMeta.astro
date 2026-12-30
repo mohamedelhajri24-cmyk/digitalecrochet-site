@@ -1,5 +1,20 @@
 ---
-const { level, pages, materials } = Astro.props;
+// Default (card) rendering is unchanged for existing usages (home cards).
+// variant="detail" renders the product-landing fact grid:
+// skill level, pages, language, format and materials.
+const { level, pages, materials, language = 'English', format = 'Digital PDF · instant download via Gumroad', variant = 'card' } = Astro.props;
 ---
-<p class="mt-2 text-[11px] font-semibold text-brown">{level} · {pages} · Digital PDF</p>
-<p class="mt-1 text-[11px] leading-snug text-brown"><span class="font-semibold">Materials:</span> {materials}</p>
+{variant === 'detail' ? (
+  <dl class="mt-5 grid grid-cols-2 gap-3 text-sm">
+    <div class="bg-ivory border border-sand rounded-2xl p-3.5"><dt class="font-bold text-brown text-[11px] uppercase tracking-wider">Skill level</dt><dd class="mt-1">{level}</dd></div>
+    <div class="bg-ivory border border-sand rounded-2xl p-3.5"><dt class="font-bold text-brown text-[11px] uppercase tracking-wider">Pages</dt><dd class="mt-1">{pages}</dd></div>
+    <div class="bg-ivory border border-sand rounded-2xl p-3.5"><dt class="font-bold text-brown text-[11px] uppercase tracking-wider">Language</dt><dd class="mt-1">{language}</dd></div>
+    <div class="bg-ivory border border-sand rounded-2xl p-3.5"><dt class="font-bold text-brown text-[11px] uppercase tracking-wider">Format</dt><dd class="mt-1">{format}</dd></div>
+    <div class="bg-ivory border border-sand rounded-2xl p-3.5 col-span-2"><dt class="font-bold text-brown text-[11px] uppercase tracking-wider">Materials you need</dt><dd class="mt-1">{materials}</dd></div>
+  </dl>
+) : (
+  <>
+    <p class="mt-2 text-[11px] font-semibold text-brown">{level} · {pages} · Digital PDF</p>
+    <p class="mt-1 text-[11px] leading-snug text-brown"><span class="font-semibold">Materials:</span> {materials}</p>
+  </>
+)}

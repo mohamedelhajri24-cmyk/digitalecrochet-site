@@ -1,47 +1,128 @@
 ---
 import '../styles/global.css';
 import {u} from '../data/site';
-const {title,description,canonical,ogImage='/assets/site-2026-12-30/hero-brand.svg',schema,ogType='website'}=Astro.props;
-const site=Astro.site?.toString().replace(/\/$/,'')||'';
-const org={'@context':'https://schema.org','@type':'Organization',name:'DigitalCrochet',url:site+u('/'),sameAs:['https://www.pinterest.com/digitalecroche/']};
-const schemas=[org,...(schema?(Array.isArray(schema)?schema:[schema]):[])];
+/* Props: title, description, canonical, ogImage (path or absolute URL),
+   ogImageAlt, ogType, schema (extra JSON-LD), preloadImages
+   (array of paths or {href, fetchpriority} — e.g. the homepage hero). */
+const {title,description,canonical,ogImage='/assets/strawberry-hero.jpg',ogImageAlt='DigitalCrochet beginner crochet PDF patterns',schema,ogType='website',preloadImages=[]}=Astro.props;
+const SITE_BASE='https://mohamedelhajri24-cmyk.github.io/digitalecrochet-site';
+const origin=(Astro.site?.toString().replace(/\/$/,''))||'https://mohamedelhajri24-cmyk.github.io';
+const abs=(p:string)=>/^https?:\/\//.test(p)?p:origin+u(p.startsWith('/')?p:'/'+p);
+const pageUrl=canonical||Astro.url.href;
+const ogUrl=ogImage?abs(ogImage):'';
+const preloads=(preloadImages as any[]).map(p=>typeof p==='string'?{href:p,fetchpriority:'high'}:p);
+/* Organization + WebSite on every page, correct data only (Pinterest is the
+   one social profile). Page-supplied Organization/WebSite nodes are dropped
+   so they never duplicate these. */
+const org={'@context':'https://schema.org','@type':'Organization','@id':SITE_BASE+'/#organization',name:'DigitalCrochet',url:SITE_BASE+'/',logo:abs('/assets/brand/logo-icon.svg'),sameAs:['https://www.pinterest.com/digitalecroche/']};
+const website={'@context':'https://schema.org','@type':'WebSite','@id':SITE_BASE+'/#website',name:'DigitalCrochet',url:SITE_BASE+'/',publisher:{'@id':SITE_BASE+'/#organization'}};
+const extra=(schema?(Array.isArray(schema)?schema:[schema]):[]).filter((s:any)=>!['Organization','WebSite'].includes(s?.['@type']));
+const schemas=[org,website,...extra];
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>{title}</title><meta name="description" content={description}/>
-<link rel="canonical" href={canonical||Astro.url.href}/>
-<meta name="theme-color" content="#e8112d"/>
-<meta property="og:site_name" content="DigitalCrochet"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content={ogType}/>
-{ogImage&&<meta property="og:image" content={site+u(ogImage)}/>}
-<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;0,9..144,750;1,9..144,550&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title}</title>
+<meta name="description" content={description}/>
+<link rel="canonical" href={pageUrl}/>
+<meta name="theme-color" content="#d90429"/>
+<meta property="og:site_name" content="DigitalCrochet"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:title" content={title}/>
+<meta property="og:description" content={description}/>
+<meta property="og:type" content={ogType}/>
+<meta property="og:url" content={pageUrl}/>
+{ogUrl&&<meta property="og:image" content={ogUrl}/>}
+{ogUrl&&<meta property="og:image:alt" content={ogImageAlt}/>}
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content={title}/>
+<meta name="twitter:description" content={description}/>
+{ogUrl&&<meta name="twitter:image" content={ogUrl}/>}
+{ogUrl&&<meta name="twitter:image:alt" content={ogImageAlt}/>}
+{preloads.map(p=><link rel="preload" as="image" href={u(p.href)} fetchpriority={p.fetchpriority||'high'}/>)}
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;0,9..144,750;1,9..144,550&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <link rel="icon" href={u('/favicon.svg')}/>
 {schemas.map(s=><script type="application/ld+json" set:html={JSON.stringify(s)}></script>)}
 </head>
 <body>
-<div class="bg-cream text-brown text-center text-[11px] py-1.5 px-3 font-medium border-b border-sand">Use code <strong class="bg-white text-reddeep border border-reddeep/30 px-2 py-0.5 rounded-full">FIRST5</strong> for 20% off every pattern until January 1, 2027</div>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bg-cream text-center text-[13px] leading-relaxed py-2 px-3 font-medium border-b border-sand" style="color:#6e4226">Use code <strong class="bg-reddeep text-white px-2.5 py-0.5 rounded-full font-bold">FIRST5</strong> for 20% off every pattern until January 1, 2027</div>
 <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur border-b border-brownlight/40">
-<nav class="max-w-6xl mx-auto flex items-center justify-between px-4 py-2" aria-label="Main">
-<a href={u('/')} aria-label="DigitalCrochet home"><img src={u('/assets/brand/logo-horizontal.svg')} alt="DigitalCrochet" width="565" height="140" class="h-8 sm:h-9 w-auto"/></a>
-<div class="flex items-center gap-3 sm:gap-5 text-xs font-medium">
-<a class="hover:text-red" href={u('/shop/#search')}>Search</a><a class="hover:text-red" href={u('/blog/')}>Blog</a>
-<a class="hover:text-red hidden sm:inline" href={u('/about/')}>About</a><a class="hover:text-red hidden sm:inline" href={u('/contact/')}>Contact</a>
-<a href={u('/shop/')} class="btn btn-primary !min-h-8 !px-3 !py-1 !text-xs">Shop patterns</a>
-<details class="sm:hidden relative"><summary class="btn btn-outline !min-h-8 !px-3 !py-1 !text-xs cursor-pointer list-none">Menu</summary><div class="absolute right-0 mt-2 w-44 bg-white border border-sand rounded-2xl shadow-xl p-3 space-y-2 text-sm z-50"><a class="block" href={u('/shop/')}>Shop</a><a class="block" href={u('/blog/')}>Blog</a><a class="block" href={u('/about/')}>About</a><a class="block" href={u('/contact/')}>Contact</a><a class="block" href={u('/faq/')}>FAQ</a></div></details>
-</div></nav></header>
-<main><slot/></main>
-<footer id="site-footer" class="bg-ink text-cream mt-24">
-<div class="max-w-6xl mx-auto px-4 py-10 grid sm:grid-cols-3 gap-8">
-<div><p class="font-display text-xl">Digital<span class="text-[#ff6b78]">Crochet</span></p>
-<p class="text-sm mt-3 opacity-80 leading-relaxed">Beginner-friendly mini crochet PDF patterns — sports keychains and bag charms, taught stitch by stitch and made to be finished and gifted.</p></div>
-<nav class="text-sm space-y-2.5" aria-label="Footer">
-<a class="block hover:text-white" href={u('/shop/')}>Shop patterns</a><a class="block hover:text-white" href={u('/blog/')}>Blog</a>
-<a class="block hover:text-white" href={u('/about/')}>About</a><a class="block hover:text-white" href={u('/contact/')}>Contact</a>
-<a class="block hover:text-white" href={u('/faq/')}>FAQ</a><a class="block hover:text-white" href={u('/digital-product-policy/')}>Digital product policy</a><a class="block hover:text-white" href={u('/refund-policy/')}>Refund policy</a><a class="block hover:text-white" href={u('/privacy-policy/')}>Privacy policy</a><a class="block hover:text-white" href={u('/terms/')}>Terms</a><a class="block hover:text-white" href={u('/cookie-policy/')}>Cookie policy</a></nav>
-<div class="text-sm"><p class="font-semibold mb-3">Follow the makes</p>
-<a aria-label="Pinterest @digitalecroche" href="https://www.pinterest.com/digitalecroche/" rel="me noopener" class="btn btn-primary !min-h-8 !px-3.5 !py-1.5 !text-xs">
-<svg width="12" height="12" class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.2 2.6 7.8 6.3 9.3-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.5 1.9 1.9 0 3.3-2 3.3-4.8 0-2.5-1.8-4.3-4.4-4.3-3 0-4.7 2.2-4.7 4.5 0 .9.3 1.9.8 2.4.1.1.1.2.1.3l-.3 1.1c0 .2-.2.2-.4.1-1.2-.6-2-2.3-2-3.8 0-3.1 2.2-5.9 6.5-5.9 3.4 0 6 2.4 6 5.7 0 3.4-2.1 6.1-5.1 6.1-1 0-1.9-.5-2.3-1.1l-.6 2.4c-.2.9-.8 2-1.2 2.6.9.3 1.9.4 2.9.4 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
-Pinterest · @digitalecroche</a>
-<p class="mt-4 opacity-80">New patterns and gift ideas, pinned first.</p></div>
+<nav class="max-w-6xl mx-auto flex items-center justify-between gap-2 px-4 py-2" aria-label="Main">
+{/* Logo: full lockup enlarged on sm+ (descriptor legible); on phones the
+    yarn-ball icon + wordmark, so the tiny descriptor is never shown unreadable. */}
+<a href={u('/')} aria-label="DigitalCrochet home" class="flex items-center gap-2 shrink-0 min-h-11">
+<span class="flex items-center gap-2 sm:hidden">
+<img src={u('/assets/brand/logo-icon.svg')} alt="" width="120" height="120" class="h-10 w-10"/>
+<span class="font-display text-[22px] font-bold leading-none text-ink">Digital<span class="text-red">Crochet</span></span>
+</span>
+<img src={u('/assets/brand/logo-horizontal.svg')} alt="DigitalCrochet — beginner crochet patterns" width="565" height="140" class="hidden sm:block h-12 lg:h-14 w-auto"/>
+</a>
+<div class="hidden lg:flex items-center gap-1">
+<a class="nav-link" href={u('/shop/')}>Shop</a>
+<a class="nav-link" href={u('/blog/')}>Blog</a>
+<a class="nav-link" href={u('/about/')}>About</a>
+<a class="nav-link" href={u('/contact/')}>Contact</a>
+<a class="nav-link" href={u('/faq/')}>FAQ</a>
 </div>
-<div class="border-t border-cream/15"><p class="max-w-6xl mx-auto px-4 py-4 text-xs opacity-70">© DigitalCrochet. Digital PDF patterns — instant download via Gumroad. Not finished physical items.</p></div>
-</footer><script>(function(){if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var els=document.querySelectorAll("main section");els.forEach(function(e){e.classList.add("reveal")});var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("is-in");io.unobserve(x.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)});})();</script></body></html>
+<div class="flex items-center gap-2 shrink-0">
+<a href={u('/shop/#search')} class="icon-btn" aria-label="Search patterns">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+</a>
+<a href={u('/shop/')} class="btn btn-primary hidden min-[420px]:inline-flex">Shop patterns</a>
+<details class="lg:hidden relative">
+<summary class="btn btn-outline cursor-pointer" aria-label="Open menu">Menu
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</summary>
+<div class="menu-panel">
+<a class="menu-link" href={u('/shop/')}>Shop patterns</a>
+<a class="menu-link" href={u('/shop/#search')}>Search patterns</a>
+<a class="menu-link" href={u('/blog/')}>Blog</a>
+<a class="menu-link" href={u('/about/')}>About</a>
+<a class="menu-link" href={u('/contact/')}>Contact</a>
+<a class="menu-link" href={u('/faq/')}>FAQ</a>
+</div>
+</details>
+</div>
+</nav>
+</header>
+<main id="main" tabindex="-1"><slot/></main>
+<footer id="site-footer" class="bg-ink text-cream mt-24">
+<div class="max-w-6xl mx-auto px-4 py-12 grid gap-10 sm:grid-cols-3">
+<div>
+<p class="flex items-center gap-2.5">
+<img src={u('/assets/brand/logo-icon.svg')} alt="" width="120" height="120" class="h-10 w-10"/>
+<span class="font-display text-[22px] font-bold leading-none">Digital<span class="text-[#ff6b78]">Crochet</span></span>
+</p>
+<p class="text-sm mt-4 text-cream/90 leading-relaxed">Beginner-friendly mini crochet PDF patterns — sports keychains and bag charms, taught stitch by stitch and made to be finished and gifted.</p>
+</div>
+<nav class="text-sm grid grid-cols-2 gap-x-4 content-start" aria-label="Footer">
+<a class="footer-link" href={u('/shop/')}>Shop patterns</a>
+<a class="footer-link" href={u('/blog/')}>Blog</a>
+<a class="footer-link" href={u('/about/')}>About</a>
+<a class="footer-link" href={u('/contact/')}>Contact</a>
+<a class="footer-link" href={u('/faq/')}>FAQ</a>
+<a class="footer-link" href={u('/digital-product-policy/')}>Digital product policy</a>
+<a class="footer-link" href={u('/refund-policy/')}>Refund policy</a>
+<a class="footer-link" href={u('/privacy-policy/')}>Privacy policy</a>
+<a class="footer-link" href={u('/terms/')}>Terms</a>
+<a class="footer-link" href={u('/cookie-policy/')}>Cookie policy</a>
+</nav>
+<div class="text-sm">
+<p class="font-semibold mb-3">Follow the makes</p>
+<a aria-label="Pinterest @digitalecroche" href="https://www.pinterest.com/digitalecroche/" rel="me noopener" class="btn btn-primary">
+<svg width="14" height="14" class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.2 2.6 7.8 6.3 9.3-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.5 1.9 1.9 0 3.3-2 3.3-4.8 0-2.5-1.8-4.3-4.4-4.3-3 0-4.7 2.2-4.7 4.5 0 .9.3 1.9.8 2.4.1.1.1.2.1.3l-.3 1.1c0 .2-.2.2-.4.1-1.2-.6-2-2.3-2-3.8 0-3.1 2.2-5.9 6.5-5.9 3.4 0 6 2.4 6 5.7 0 3.4-2.1 6.1-5.1 6.1-1 0-1.9-.5-2.3-1.1l-.6 2.4c-.2.9-.8 2-1.2 2.6.9.3 1.9.4 2.9.4 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+Pinterest · @digitalecroche</a>
+<p class="mt-4 text-cream/90 leading-relaxed">New patterns and gift ideas, pinned first.</p>
+</div>
+</div>
+<div class="border-t border-cream/20">
+<p class="max-w-6xl mx-auto px-4 py-5 text-[13px] text-cream/85">© DigitalCrochet. Digital PDF patterns — instant download via Gumroad. Not finished physical items.</p>
+</div>
+</footer>
+</body>
+</html>

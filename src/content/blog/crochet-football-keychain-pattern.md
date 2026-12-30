@@ -1,6 +1,6 @@
 ---
 title: "Crochet Football Keychain Pattern: A Beginner Guide"
-description: "Panels, seams and a clean jersey charm: an overview of the football keychain project."
+description: "Two charms, one PDF: how the panelled football and the clean white mini jersey are made, and why the jersey carries no name or number."
 category: "Crochet Sports"
 date: 2026-12-27
 author: "DigitalCrochet"
@@ -10,29 +10,37 @@ product: "football-crochet-keychains"
 tags: ["crochet pattern","beginner","bag charm"]
 ---
 
-A small charm is the perfect first finish: quick to make, easy to gift, and useful every day on a bag or set of keys. This free overview explains the project before you start. The complete round-by-round counts and step photos live in the paid PDF, so this article stays a planning guide rather than a copy of the pattern.
+Most keychain patterns give you one finished charm. The DigitalCrochet football PDF gives you two: a panelled football and a mini jersey. They are different kinds of crochet — a stuffed sphere and a small flat garment — so one purchase teaches you two constructions and leaves you with a pair you can keep together or split between two supporters.
+
+One deliberate choice to know about: the jersey is a **clean, plain white shirt**. No name, no number, no player likeness, no club branding. That keeps the gift right for any fan, whatever team they follow, and lets you trim it in their colours yourself.
+
+This article is a planning guide, not the pattern itself: the exact round-by-round counts and step photos live in the paid PDF, so nothing here copies the instructions you would buy.
 
 ## What you need
 
-- Cotton yarn in the project colours
+- Cotton yarn in white and a dark colour for the ball panels
+- White cotton yarn for the jersey, plus an optional trim colour
 - A crochet hook matched to your yarn
-- Fibre stuffing and a yarn needle
-- A keyring or bag clasp
-- Stitch markers
+- Fibre stuffing for the ball, a yarn needle and stitch markers
+- Two keyrings or clasps — one for each charm
 
 ## How the project comes together
 
-### Shape first
-The body is worked in rounds with increases, plain rounds and decreases. Counting every round matters more than speed: one missed increase shows up as a wobble later.
+### The panelled ball
+The football's light and dark panels are created as you crochet, by changing colour in a planned sequence, rather than decorated afterwards. That means your colour changes need to be tidy: carry or fasten yarns consistently, count each round, and check the panel pattern against the photo checkpoints while there is still time to undo a round.
 
-### Detail second
-Surface detail, panels or seams are added once the shape is stable and stuffed firmly.
+### The mini jersey
+The jersey is worked flat, shaped with sleeves and a neckline, then finished and fitted with its own ring. Flat shaping is a different rhythm from rounds — edges matter, and counting rows keeps both sleeves the same length. Beginners often find this the most satisfying part, because a recognisable shirt appears quickly.
 
-### Attachment last
-The ring or clasp is anchored with several passes and a gentle pull test, because a charm that falls off a bag is a charm nobody gifts twice.
+### Finishing both charms
+Stuff the ball firmly before closing, weave ends invisibly on the jersey, and anchor both clasps with several passes and a pull test.
 
-## Beginner tips
+## Beginner tips for this make
 
-- Use a stitch marker on the first stitch of every round.
-- Stuff earlier than you think, a little at a time.
-- Photograph your work at each checkpoint and compare shapes.
+- Make the ball first if rounds feel familiar; make the jersey first if you want a quick win.
+- Keep both yarn colours the same weight so panels stay even.
+- Photograph each charm beside its checkpoint before attaching the clasp.
+
+## Make it
+
+The full pattern is [Football Crochet Keychains](../../shop/football-crochet-keychains/) — a 25-page beginner PDF covering both charms, $5.99 on Gumroad, or $4.79 with the code FIRST5 (20% off) until 1 January 2027, as an instant download. It is also in the [Sports Crochet Bundle](../../shop/sports-crochet-bundle/) with basketball, tennis and volleyball. Browse the [shop](../../shop/) for more, and read next about the [crochet tennis ball keychain](../crochet-tennis-ball-keychain-pattern/).
