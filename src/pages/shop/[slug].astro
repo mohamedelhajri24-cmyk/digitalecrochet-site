@@ -126,7 +126,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
 <summary class="font-display text-lg cursor-pointer min-h-11 flex items-center">{f.q}</summary>
 <p class="text-sm text-ink/80 pb-4">{f.a}</p></details>)}
 </section>
-<section class="mt-14" aria-labelledby="more-heading">
+<section id="related-products" class="mt-14" aria-labelledby="more-heading">
 <h2 id="more-heading" class="font-display text-3xl text-ink">More patterns</h2>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-5">
 {related.map(r=><article class="product-card flex flex-col min-w-0">
@@ -207,9 +207,9 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
   var footer=document.getElementById('site-footer');
   if(bar&&primary){
     document.body.style.paddingBottom='4.75rem';
-    var pastBuy=false, footerVisible=false;
+    var pastBuy=false, footerVisible=false, relatedVisible=false;
     function update(){
-      var show=pastBuy&&!footerVisible;
+      var show=pastBuy&&!footerVisible&&!relatedVisible;
       bar.classList.toggle('is-visible',show);
       bar.setAttribute('aria-hidden',show?'false':'true');
       var link=bar.querySelector('a'); if(link) link.tabIndex=show?0:-1;
@@ -222,6 +222,10 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
     if(footer) new IntersectionObserver(function(entries){
       footerVisible=entries[0].isIntersecting; update();
     },{threshold:0}).observe(footer);
+    var related=document.getElementById('related-products');
+    if(related) new IntersectionObserver(function(entries){
+      relatedVisible=entries[0].isIntersecting; update();
+    },{threshold:0,rootMargin:'0px 0px -72px 0px'}).observe(related);
     update();
   }
 })();
