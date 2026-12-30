@@ -39,8 +39,8 @@ with the descriptor `BEGINNER CROCHET PATTERNS` in letterspaced brown sans.
 - **Don't** recolour the ball, stretch/squash, rotate, add shadows/outlines/
   gradients, swap the wordmark font for a novelty script, or separate the
   descriptor from the horizontal lockup and reuse it as a headline.
-- The SVG text uses generic stacks (`Fraunces, Georgia, serif` /
-  `Inter, system-ui, sans-serif`) so it renders anywhere without webfonts.
+- The SVG text uses generic stacks (`Playfair Display, Georgia, serif` /
+  `Manrope, system-ui, sans-serif`) so it renders anywhere without webfonts.
   If the logo is ever sent to print or a third party, outline the text first.
 
 ### Favicon
@@ -94,18 +94,20 @@ change on hover, not colour alone).
 
 ## 3. Typography
 
-Existing site system — keep it, don't add fonts.
+Glass/red modern system (2026-12-30 correction — replaces Fraunces/Inter):
 
-- **Display / headings: Fraunces** (fallback Georgia, "Times New Roman", serif).
-  Warm editorial serif; use for H1–H3, product names, prices, pull quotes.
-  Sentence case, tight leading (1.05–1.2), optical sizing on.
-- **Body / UI: Inter** (fallback system-ui, "Segoe UI", sans-serif).
-  Body 16–18 px, line-height ~1.7–1.8; UI labels/buttons 13–15 px, weight 600.
-- **Eyebrows/labels:** Inter, 11–13 px, weight 700, uppercase,
-  letter-spacing 0.12–0.2 em, deep red or brown.
-- Numbers/prices in Inter or Fraunces consistently within a component;
-  never mix two display serifs on one page. No script/handwriting fonts,
-  no all-caps headlines longer than a short label.
+- **Display / headings: Playfair Display** (fallback Georgia, serif).
+  Elegant high-contrast serif for H1–H3, product names and prices.
+- **Body / UI: Manrope** (fallback system-ui, sans-serif).
+  Clean geometric sans; body 16–18 px, UI/buttons weight 600–800.
+- **Eyebrows/labels:** Manrope, 11–13 px, weight 700, uppercase, letterspaced.
+- Landing pages are image-led: gallery first, biggest title, subtitle,
+  then very short text (about 80% less visible copy). Product cards carry
+  only image, tiny category, title, price and one filled red button.
+- Header: red FIRST5 promo strip on top, then a translucent glass header
+  (backdrop blur, no cream/white band). Hamburger top-right opens a glass
+  side drawer. Product images display whole (`object-fit: contain` on a
+  brand-tinted backdrop), never cropped in half, no text over images.
 
 ---
 
@@ -139,8 +141,8 @@ filled deep-red button; keep the fill if the class is renamed.)
   `#efe0cb` border, radius 16–20 px (arch-top `999px 999px 20px 20px` for
   hero/product imagery), soft warm shadow `rgba(56,34,15,.08–.18)`, generous
   padding. No hard grey shadows, no blue-grey neutrals anywhere.
-- Product cards: photo first (product large, in use), Fraunces name, one-line
-  benefit in ink/brown, price, filled red button. Badges are small filled
+- Product cards: photo first (whole product, never cropped), Playfair name,
+  tiny category, price, one filled red button — minimal text. Badges are small filled
   pills (deep red or brown) with cream/white text — never outline badges.
 - Sections alternate ivory ↔ cream bands; deep-red or ink bands are reserved
   for campaign/footer moments, with cream text.
@@ -222,7 +224,7 @@ grammar checked before publishing.
 
 - ✅ Lead with red `#d90429`, support with deep red, cream, brown, ink.
 - ✅ Filled red primary + filled deep-red secondary buttons, one primary per view.
-- ✅ Fraunces headings + Inter body; letterspaced uppercase eyebrows.
+- ✅ Playfair Display headings + Manrope body; letterspaced uppercase eyebrows.
 - ✅ Yarn-ball icon, stitch dashes, arches as the recurring handmade motifs.
 - ✅ AI-generated, text-free, natural product photography, one image per channel.
 - ✅ Faceless characters; clean football jersey; exact prices/discounts.

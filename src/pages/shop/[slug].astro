@@ -1,11 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import {getCollection,render} from 'astro:content';
+import {getCollection} from 'astro:content';
 import {u} from '../../data/site';
-import Faq from '../../components/Faq.astro';
-import ProductMeta from '../../components/ProductMeta.astro';
 export async function getStaticPaths(){const ps=await getCollection('products');return ps.map(p=>({params:{slug:p.id},props:{p}}))}
-const {p}=Astro.props;const {Content}=await render(p);
+const {p}=Astro.props;
 const all=(await getCollection('products')).sort((a,b)=>a.data.sort-b.data.sort);
 const live=p.data.status==='live'&&p.data.price&&p.data.gumroad;
 const sale=live?(p.data.price*0.8).toFixed(2):null;
@@ -47,16 +45,9 @@ const learnBySlug={
  'crochet-book-kindle-sleeve':'Working a flat sleeve to size in three sizes, with a bow finish for books and e-readers.',
  'crochet-mini-backpack-pouch':'Shaping a mini backpack body with flap, straps and clasp, sized for earbuds or lip balm.'};
 const included=live?[
-  isBundle?`Instant download of 4 PDF patterns in English (${totalPages} pages combined)`:`Instant-download PDF pattern in English (${p.data.pages})`,
-  'Step-by-step photos synced to the exact stage described',
-  'Round-by-round stitch counts and checkpoints that add up',
-  'Materials list, finishing and secure attachment guidance',
-  'Difficult terms explained in plain English']:[
-  `PDF pattern in English (${p.data.pages}) — in final review, not on sale yet`,
-  'Step-by-step photos synced to the exact stage described',
-  'Round-by-round stitch counts and checkpoints that add up',
-  'Materials list and finishing guidance',
-  'Difficult terms explained in plain English'];
+  isBundle?`4 PDFs · ${totalPages} pages · English`:`${p.data.pages} · English`,
+  'Step-by-step photos','Exact stitch counts','Materials + finishing','Plain-English terms']:[
+  `${p.data.pages} · English`,'Step-by-step photos','Exact stitch counts','Materials + finishing','Plain-English terms'];
 const productFaqs=[
  {q:`Is the ${p.data.title} pattern suitable for a beginner?`,a:`Yes. It is rated ${p.data.level} and written round by round with exact stitch counts and photo checkpoints, so you can catch a mistake early instead of unravelling at the end.`},
  live?{q:'How do I receive the pattern after I buy?',a:`Checkout is completed securely on Gumroad. As soon as payment is confirmed, Gumroad gives you an instant download link and emails a receipt with access to ${isBundle?'all 4 PDFs':'the PDF'}. Nothing physical is shipped and there is no shipping charge; taxes may apply at checkout depending on where you live.`}
@@ -73,29 +64,12 @@ const schema={'@context':'https://schema.org','@type':'Product',name:p.data.titl
 const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:productFaqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))};
 ---
 <Base title={`${p.data.title} PDF Pattern — DigitalCrochet`} description={p.data.description} ogImage={({'crochet-baseball-keychain':'/assets/baseball-hero.jpg','crochet-basketball-keychain':'/assets/basketball-hero.jpg','football-crochet-keychains':'/assets/football-hero.jpg','crochet-strawberry-bag-charm':'/assets/strawberry-hero.jpg','crochet-tennis-ball-keychain':'/assets/tennis-hero.jpg','crochet-volleyball-keychain':'/assets/volleyball-hero.jpg'} as any)[p.id]||`/assets/og-2026-12-30/og-${p.id}.svg`} ogType="product" schema={[schema,faqSchema]}>
-<section class="w-full max-w-6xl mx-auto px-4 pt-5 sm:pt-10">
-<nav class="text-xs text-brown" aria-label="Breadcrumb"><a class="hover:text-red" href={u('/')}>Home</a> / <a class="hover:text-red" href={u('/shop/')}>Shop</a> / <span class="text-ink font-medium" aria-current="page">{p.data.title}</span></nav>
-<div class="max-w-3xl mt-4">
-<p class="text-[11px] uppercase tracking-[.25em] text-reddeep font-bold">{p.data.category} · PDF pattern</p>
-<h1 class="font-display text-3xl sm:text-5xl text-ink leading-[1.08] mt-2">{p.data.title}</h1>
-<p class="mt-2.5 text-[15px] sm:text-lg leading-relaxed text-ink/80">{p.data.description}</p>
-{live?<>
-<p class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-<span class="font-display text-3xl font-bold text-reddeep">${sale}</span>
-<span class="text-base text-ink/70 line-through">${p.data.price.toFixed(2)}</span>
-<span class="bg-cream text-brown text-[11px] font-bold px-2 py-1 rounded-full">−20% with FIRST5 · until Jan 1, 2027</span>
-</p>
-{isBundle&&<p class="mt-1.5 text-sm font-semibold text-reddeep">All 4 patterns for ${sale} with FIRST5 — instead of ${individualSaleTotal} bought separately with the same code (${individualTotal.toFixed(2)} at list price).</p>}
-<div class="mt-4 flex flex-wrap items-center gap-3">
-<a id="top-buy" href={p.data.gumroad} rel="noopener" class="btn btn-primary !min-h-11 !px-5 !text-sm">Buy the PDF pattern — ${sale} with FIRST5</a>
-<p class="text-[12px] text-ink/70">Digital PDF · instant download via Gumroad · not a finished item, nothing ships</p>
-</div>
-</>:<p class="mt-3 font-display text-2xl text-reddeep">Coming soon <span class="font-sans text-sm font-semibold text-brown">— in final review, not on sale yet</span></p>}
-</div>
-<div class="grid lg:grid-cols-2 gap-6 lg:gap-10 mt-6 items-start">
+<section class="w-full max-w-6xl mx-auto px-4 pt-4 sm:pt-8">
+<nav class="text-xs text-brown" aria-label="Breadcrumb"><a class="hover:text-red" href={u('/')}>Home</a> / <a class="hover:text-red" href={u('/shop/')}>Shop</a></nav>
+<div class="grid lg:grid-cols-2 gap-6 lg:gap-12 mt-3 items-start">
 <div data-gallery>
 <div class="relative rounded-[1.6rem] overflow-hidden shadow-xl bg-cream">
-<div class="gallery-track" data-gallery-track tabindex="0" role="group" aria-roledescription="carousel" aria-label={`${p.data.title} photo gallery, ${gallery.length} photos`}>
+<div class="gallery-track" data-gallery-track tabindex="0" role="group" aria-roledescription="carousel" aria-label={`${p.data.title} photos`}>
 {gallery.map((g,i)=><figure class="gallery-slide" role="group" aria-roledescription="slide" aria-label={`${i+1} of ${gallery.length}`}>
 <img src={u(g)} alt={`${p.data.title} — ${captions[i].toLowerCase()}`} width="900" height="1125" loading={i===0?'eager':'lazy'} fetchpriority={i===0?'high':'auto'} decoding="async"/>
 </figure>)}
@@ -104,120 +78,70 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
 <button type="button" class="gallery-arrow right-2.5" data-gallery-next aria-label="Next photo">›</button>
 </div>
 <div class="flex items-center justify-between gap-3 mt-1">
-<p class="text-xs text-brown" data-gallery-caption aria-live="polite">1 / {gallery.length} · {captions[0]}</p>
+<p class="text-xs text-brown" data-gallery-caption aria-live="polite">1 / {gallery.length}</p>
 <div class="flex" role="group" aria-label="Choose photo">
-{gallery.map((g,i)=><button type="button" class="gallery-dot" data-gallery-dot data-index={i} aria-current={i===0?'true':'false'} aria-label={`Photo ${i+1}: ${captions[i]}`}></button>)}
-</div>
-</div>
+{gallery.map((g,i)=><button type="button" class="gallery-dot" data-gallery-dot data-index={i} aria-current={i===0?'true':'false'} aria-label={`Photo ${i+1}`}></button>)}
+</div></div>
 <div class="grid grid-cols-3 gap-2.5 mt-1">
-{gallery.map((g,i)=><button type="button" class="gallery-thumb" data-gallery-thumb data-index={i} aria-current={i===0?'true':'false'} aria-label={`Show photo ${i+1}: ${captions[i]}`}>
+{gallery.map((g,i)=><button type="button" class="gallery-thumb" data-gallery-thumb data-index={i} aria-current={i===0?'true':'false'} aria-label={`Show photo ${i+1}`}>
 <img src={u(g)} alt="" width="300" height="200" loading="lazy" decoding="async"/></button>)}
 </div>
-<ul class="flex flex-wrap gap-2 mt-3.5 text-[11px] font-bold text-brown" aria-label="Pattern facts">
+</div>
+<div>
+<p class="text-[11px] uppercase tracking-[.25em] text-reddeep font-bold">{p.data.category} · PDF</p>
+<h1 class="font-display text-4xl sm:text-6xl text-ink leading-[1.02] mt-2">{p.data.title}</h1>
+<p class="mt-3 text-base sm:text-lg leading-relaxed text-ink/80">{learnBySlug[p.id]||p.data.description}</p>
+{live?<>
+<p class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+<span class="font-display text-4xl font-bold text-reddeep">${sale}</span>
+<span class="text-base text-ink/70 line-through">${p.data.price.toFixed(2)}</span>
+<span class="badge bg-reddeep text-white">−20% FIRST5</span></p>
+{isBundle&&<p class="mt-1.5 text-sm font-bold text-reddeep">4 patterns · {totalPages} pages · ${individualTotal.toFixed(2)} separately</p>}
+<a id="primary-buy" href={p.data.gumroad} rel="noopener" class="btn btn-primary w-full sm:w-auto mt-4 !min-h-12 !px-7 !text-base">Buy PDF — ${sale}</a>
+<p class="text-[13px] text-ink/70 mt-2.5">Instant download via Gumroad · enter FIRST5 · nothing ships</p>
+</>:<p class="mt-4 font-display text-3xl text-reddeep">Coming soon</p>}
+<ul class="flex flex-wrap gap-2 mt-5 text-[11px] font-bold text-brown" aria-label="Pattern facts">
 <li class="bg-white border border-sand rounded-full px-2.5 py-1.5">{p.data.level}</li>
 <li class="bg-white border border-sand rounded-full px-2.5 py-1.5">{pagesLabel}</li>
 <li class="bg-white border border-sand rounded-full px-2.5 py-1.5">English</li>
-<li class="bg-cream border border-reddeep/25 text-reddeep rounded-full px-2.5 py-1.5">{live?'Digital PDF · instant download':'Digital PDF · coming soon'}</li>
+<li class="bg-cream border border-reddeep/25 text-reddeep rounded-full px-2.5 py-1.5">{live?'Instant PDF':'Coming soon'}</li>
 </ul>
-</div>
-<aside class="bg-white border border-sand rounded-[1.6rem] p-5 sm:p-6 shadow-sm" aria-label="Buy this pattern">
-<p class="badge bg-cream text-reddeep border border-reddeep/30 !text-[11px] !py-1.5 !px-3">Digital PDF pattern — not a finished item · nothing ships</p>
-{live?<>
-<a id="primary-buy" href={p.data.gumroad} rel="noopener" class="btn btn-primary w-full mt-4 !min-h-11 !text-sm">Buy the PDF pattern — ${sale} with FIRST5</a>
-<p class="text-center text-[13px] text-ink/70 mt-2.5">Secure checkout on Gumroad · enter <button type="button" class="font-bold text-reddeep underline underline-offset-2 min-h-11 px-1" onclick="navigator.clipboard&&navigator.clipboard.writeText('FIRST5');this.textContent='FIRST5 copied'">FIRST5</button> at checkout · download starts instantly</p>
-<p class="text-center text-[12px] text-ink/60 mt-1">${sale} with FIRST5 · ${p.data.price.toFixed(2)} list · USD · taxes may apply at checkout</p>
-</>:<>
-<p class="text-[13px] text-ink/70 mt-3">In final review — not on sale yet, so there is no price or checkout for this pattern today.</p>
-<a href="https://www.pinterest.com/digitalecroche/" rel="me noopener" class="btn btn-outline w-full mt-4 !min-h-11 !text-sm">See it first on Pinterest</a>
-</>}
-<ProductMeta variant="detail" level={p.data.level} pages={pagesLabel} materials={p.data.materials} format={live?'Digital PDF · instant download via Gumroad':'Digital PDF · not on sale yet'}/>
-<ul class="mt-5 space-y-2 text-sm text-ink/85">
-<li>✓ Round-by-round stitch counts that add up</li>
-<li>✓ Photo checkpoints synced to the exact stage described</li>
-<li>✓ Secure attachment guidance — it stays on the bag</li>
-<li>✓ Difficult terms explained in plain English</li>
+<h2 class="font-display text-2xl mt-7">Inside</h2>
+<ul class="mt-2.5 space-y-1.5 text-[15px] text-ink/85">
+{included.map(item=><li>✓ {item}</li>)}
 </ul>
-</aside>
+<p class="text-sm text-ink/70 mt-4"><strong class="text-ink">You need:</strong> {p.data.materials}.</p>
+{isBundle&&<p class="text-sm font-semibold text-reddeep mt-3">Football + mini jersey · Tennis · Volleyball · Basketball</p>}
 </div>
-
-{isBundle&&<section class="mt-14 bg-cream/60 border border-sand rounded-[1.6rem] p-5 sm:p-7" aria-labelledby="bundle-heading">
-<p class="uppercase tracking-[.25em] text-xs text-reddeep font-bold">What is in the bundle</p>
-<h2 id="bundle-heading" class="font-display text-3xl text-ink mt-2">Four patterns, {totalPages} pages, one download</h2>
-<p class="mt-2.5 text-[15px] leading-relaxed text-ink/80 max-w-3xl">The bundle contains the complete Football, Tennis, Volleyball and Basketball PDF patterns — the same PDFs sold individually. The Football pattern includes both the football and the clean mini jersey keychain, so the jersey is part of that pattern, not a fifth PDF. Together they total {totalPages} pages across 4 PDFs.</p>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-6">
-{members.map((m,i)=><article class="bg-white border border-sand rounded-3xl overflow-hidden">
-<a href={u(`/shop/${m.id}/`)} class="block" aria-label={`View ${m.data.title} pattern`}><img src={u(m.data.image)} alt={`${m.data.title} — finished make`} width="900" height="1125" class="w-full aspect-[4/5] object-cover" loading="lazy" decoding="async"/></a>
-<div class="p-3.5">
-<h3 class="font-display text-sm sm:text-base leading-snug"><a class="hover:text-red" href={u(`/shop/${m.id}/`)}>{m.data.title}</a></h3>
-<p class="text-[12px] font-semibold text-brown mt-1">{m.data.pages}{m.id==='football-crochet-keychains'?' · ball + mini jersey':''} · ${m.data.price.toFixed(2)} alone</p>
+</div>
+<section class="max-w-3xl mx-auto mt-12" aria-label="Questions">
+{productFaqs.map(f=><details class="bg-white border border-sand rounded-2xl px-5 py-1 mt-2.5">
+<summary class="font-display text-lg cursor-pointer min-h-11 flex items-center">{f.q}</summary>
+<p class="text-sm text-ink/80 pb-4">{f.a}</p></details>)}
+</section>
+<section class="mt-14" aria-labelledby="more-heading">
+<h2 id="more-heading" class="font-display text-3xl text-ink">More patterns</h2>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-5">
+{related.map(r=><article class="product-card flex flex-col min-w-0">
+<a href={u(`/shop/${r.id}/`)} aria-label={`View ${r.data.title}`}><img src={u(r.data.image)} alt={`${r.data.title} — finished make`} width="900" height="1125" class="w-full whole-img" loading="lazy" decoding="async"/></a>
+<div class="p-3.5 flex flex-col flex-1">
+<p class="text-[10px] uppercase tracking-widest text-brown font-bold">{r.data.category}</p>
+<h3 class="font-display text-sm sm:text-base leading-snug mt-1"><a class="hover:text-red" href={u(`/shop/${r.id}/`)}>{r.data.title}</a></h3>
+{r.data.status==='live'&&r.data.price?<p class="font-bold text-reddeep mt-1.5 mb-2.5 text-sm">${(r.data.price*0.8).toFixed(2)} <span class="text-xs font-normal text-ink/60 line-through">${r.data.price.toFixed(2)}</span></p>:<p class="font-bold text-brown mt-1.5 mb-2.5 text-sm">Coming soon</p>}
+<a href={u(`/shop/${r.id}/`)} class="btn btn-outline w-full mt-auto !min-h-11 !text-xs">View pattern</a>
 </div></article>)}
 </div>
-<div class="mt-6 bg-white border border-sand rounded-2xl p-4 sm:p-5 text-sm leading-relaxed">
-<p><strong>The maths:</strong> 4 patterns bought separately = ${individualTotal.toFixed(2)} list (${individualSaleTotal} with FIRST5). This bundle = <strong class="text-reddeep">${p.data.price.toFixed(2)} list, ${sale} with FIRST5</strong> until January 1, 2027 — a saving of ${(individualTotal-p.data.price).toFixed(2)} at list price.</p>
-<a href={p.data.gumroad} rel="noopener" class="btn btn-primary !min-h-11 !px-5 !text-sm mt-3">Get all 4 patterns — ${sale} with FIRST5</a>
-</div>
-</section>}
-
-<section class="mt-14 grid lg:grid-cols-2 gap-6 lg:gap-10 items-start" aria-labelledby="included-heading">
-<div class="bg-white border border-sand rounded-[1.6rem] p-5 sm:p-7">
-<p class="uppercase tracking-[.25em] text-xs text-reddeep font-bold">{live?'What you get':'What it will include'}</p>
-<h2 id="included-heading" class="font-display text-2xl sm:text-3xl text-ink mt-2">What&rsquo;s included</h2>
-<ul class="mt-4 space-y-2.5 text-[15px] leading-relaxed text-ink/85">
-{included.map(item=><li class="flex gap-2.5"><span class="text-reddeep font-bold" aria-hidden="true">✓</span><span>{item}</span></li>)}
-</ul>
-<p class="mt-4 text-[13px] text-ink/70">This is a digital PDF pattern, not a finished physical item. Patterns are checked by stitch-count maths and specialist sources; physical sample testing is disclosed honestly inside each PDF where it has not yet happened.</p>
-</div>
-<div class="bg-white border border-sand rounded-[1.6rem] p-5 sm:p-7">
-<p class="uppercase tracking-[.25em] text-xs text-reddeep font-bold">Before you start</p>
-<h2 class="font-display text-2xl sm:text-3xl text-ink mt-2">Materials you need</h2>
-<ul class="mt-4 space-y-2.5 text-[15px] leading-relaxed text-ink/85">
-{materialsList.map(item=><li class="flex gap-2.5"><span class="text-reddeep font-bold" aria-hidden="true">•</span><span class="capitalize">{item}</span></li>)}
-</ul>
-<p class="mt-4 text-[13px] text-ink/70">{p.data.level} level · {pagesLabel} · English. Basic materials only — nothing specialist to hunt down before the first round.</p>
-</div>
 </section>
-
-<section class="mt-14" aria-labelledby="learn-heading">
-<p class="uppercase tracking-[.25em] text-xs text-reddeep font-bold">Pattern quality</p>
-<h2 id="learn-heading" class="font-display text-3xl text-ink mt-2">What you&rsquo;ll learn, stitch by stitch</h2>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-6">
-<article class="bg-white border border-sand rounded-3xl p-4 sm:p-5"><h3 class="font-display text-base sm:text-lg">This make</h3><p class="text-[13px] leading-relaxed text-ink/75 mt-1.5">{learnBySlug[p.id]||p.data.description}</p></article>
-<article class="bg-white border border-sand rounded-3xl p-4 sm:p-5"><h3 class="font-display text-base sm:text-lg">From the first knot</h3><p class="text-[13px] leading-relaxed text-ink/75 mt-1.5">Written for a complete beginner, round by round, with no skipped steps.</p></article>
-<article class="bg-white border border-sand rounded-3xl p-4 sm:p-5"><h3 class="font-display text-base sm:text-lg">Counts that add up</h3><p class="text-[13px] leading-relaxed text-ink/75 mt-1.5">Every round carries an exact stitch count, checked before publishing.</p></article>
-<article class="bg-white border border-sand rounded-3xl p-4 sm:p-5"><h3 class="font-display text-base sm:text-lg">Photo checkpoints</h3><p class="text-[13px] leading-relaxed text-ink/75 mt-1.5">See the exact stage the text describes, wherever beginners get stuck.</p></article>
-</div>
 </section>
-<section class="max-w-3xl mx-auto mt-14 prose"><Content/></section>
-</section>
-<Faq items={productFaqs} eyebrow="About this pattern" heading={`${p.data.title} — questions, answered`} intro={live?'A downloadable PDF pattern via Gumroad — not a finished item, and nothing ships.':'In final review and not on sale yet — here is what to expect when it launches.'}/>
-<section class="w-full max-w-6xl mx-auto px-4 mt-16" aria-labelledby="more-heading">
-<h2 id="more-heading" class="font-display text-3xl text-ink">More patterns to make</h2>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-6">
-{related.map(r=>{const rg=(r.data.gallery?.length?r.data.gallery:[r.data.image]).slice(0,3);return <article class="bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-lg transition flex flex-col min-w-0" data-mini-gallery>
-<a href={u(`/shop/${r.id}/`)} aria-label={`View ${r.data.title} pattern`}><img data-mini-main src={u(rg[0])} alt={`${r.data.title} — finished make`} width="900" height="1125" class="w-full aspect-[4/5] object-cover" loading="lazy" decoding="async"/></a>
-<div class="grid grid-cols-3 gap-1.5 px-2.5 pt-2.5">
-{rg.map((g,i)=><button type="button" class="mini-thumb" data-mini-thumb data-src={u(g)} aria-current={i===0?'true':'false'} aria-label={`Show ${r.data.title} photo ${i+1}`}><img src={u(g)} alt="" width="200" height="140" loading="lazy" decoding="async"/></button>)}
-</div>
-<div class="p-3.5 sm:p-4 flex flex-col flex-1">
-<h3 class="font-display text-sm sm:text-base leading-snug"><a class="hover:text-red" href={u(`/shop/${r.id}/`)}>{r.data.title}</a></h3>
-<p class="text-[12px] leading-snug text-ink/70 mt-1 line-clamp-2">{r.data.description}</p>
-<p class="text-[11px] font-semibold text-brown mt-1.5">{r.data.level} · {r.data.pages} · Digital PDF</p>
-{r.data.status==='live'&&r.data.price?<p class="font-bold text-reddeep mt-1.5 mb-2.5 text-sm">${(r.data.price*0.8).toFixed(2)} <span class="text-xs font-normal text-ink/60 line-through">${r.data.price.toFixed(2)}</span> <span class="text-[10px] font-bold text-brown">FIRST5</span></p>:<p class="font-bold text-brown mt-1.5 mb-2.5 text-sm">Coming soon</p>}
-<a href={u(`/shop/${r.id}/`)} class="btn btn-outline w-full mt-auto !min-h-11 !text-xs" aria-label={`View pattern: ${r.data.title}`}>View pattern</a>
-</div></article>})}
-</div>
-</section>
-{live&&<div id="sticky-buy" class="sticky-buy fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-sand shadow-[0_-8px_30px_rgba(56,34,15,.12)]" aria-hidden="true">
+{live&&<div id="sticky-buy" class="sticky-buy fixed bottom-0 inset-x-0 z-50 bg-white/80 backdrop-blur-xl border-t border-white shadow-[0_-8px_30px_rgba(56,34,15,.12)]" aria-hidden="true">
 <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-3" style="padding-bottom:max(.5rem,env(safe-area-inset-bottom))">
-<img src={u(p.data.image)} alt="" width="96" height="96" class="hidden sm:block w-8 h-8 rounded-lg object-cover"/>
 <div class="min-w-0 flex-1">
 <p class="font-display text-sm font-bold truncate">{p.data.title}</p>
-<p class="text-xs"><span class="font-bold text-reddeep">${sale}</span> <span class="line-through text-ink/70">${p.data.price.toFixed(2)}</span> <span class="text-ink/70">· FIRST5 · instant PDF</span></p>
+<p class="text-xs"><span class="font-bold text-reddeep">${sale}</span> <span class="line-through text-ink/70">${p.data.price.toFixed(2)}</span> <span class="text-ink/70">· FIRST5 · PDF</span></p>
 </div>
-<a href={p.data.gumroad} rel="noopener" tabindex="-1" class="btn btn-primary shrink-0 !min-h-11 !px-3.5 !text-[13px]">Buy now — ${sale}</a>
+<a href={p.data.gumroad} rel="noopener" tabindex="-1" class="btn btn-primary shrink-0 !min-h-11 !px-4 !text-[13px]">Buy now — ${sale}</a>
 </div></div>}
 <style>
-  /* Gallery controls: 44px tap targets, no text over the image. */
   [data-gallery] .gallery-arrow{width:2.75rem;height:2.75rem;font-size:1.35rem}
   [data-gallery] .gallery-dot{position:relative;width:2.75rem;height:2.75rem;background:transparent;transform:none}
   [data-gallery] .gallery-dot::after{content:"";position:absolute;inset:50% auto auto 50%;width:.55rem;height:.55rem;border-radius:999px;background:var(--color-brownlight);transform:translate(-50%,-50%)}
@@ -226,34 +150,39 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
   [data-gallery] .gallery-thumb{min-height:2.75rem}
   [data-gallery] .gallery-thumb img{aspect-ratio:3/2;height:auto;min-height:2.75rem}
   [data-gallery] .gallery-track:focus-visible{outline:3px solid var(--color-redbright);outline-offset:-3px}
-  .mini-thumb{min-height:2.75rem}
-  .mini-thumb img{aspect-ratio:10/7;height:auto;min-height:2.75rem}
-  .capitalize::first-letter{text-transform:uppercase}
+  details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
 </style>
 <script define:vars={{captions}}>
 (function(){
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-gallery]').forEach(function(root){
     var track=root.querySelector('[data-gallery-track]');
-    var slides=track.children.length, i=0;
+    var slides=track.children.length, i=0, timer=null;
     var dots=root.querySelectorAll('[data-gallery-dot]');
     var thumbs=root.querySelectorAll('[data-gallery-thumb]');
     var cap=root.querySelector('[data-gallery-caption]');
     function show(n,scroll){
-      i=Math.max(0,Math.min(slides-1,n));
+      i=(n+slides)%slides;
       if(scroll!==false) track.scrollTo({left:i*track.clientWidth,behavior:reduced?'auto':'smooth'});
       dots.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});
       thumbs.forEach(function(t,k){t.setAttribute('aria-current',k===i?'true':'false');});
-      if(cap) cap.textContent=(i+1)+' / '+slides+' · '+(captions[i]||'');
+      if(cap) cap.textContent=(i+1)+' / '+slides;
     }
-    root.querySelector('[data-gallery-prev]').addEventListener('click',function(){show(i-1);});
-    root.querySelector('[data-gallery-next]').addEventListener('click',function(){show(i+1);});
-    dots.forEach(function(d){d.addEventListener('click',function(){show(+d.dataset.index);});});
-    thumbs.forEach(function(t){t.addEventListener('click',function(){show(+t.dataset.index);});});
+    function stop(){if(timer){clearInterval(timer);timer=null;}}
+    function start(){stop();if(reduced||document.hidden||slides<2)return;timer=setInterval(function(){show(i+1);},4500);}
+    function manual(n){stop();show(n);start();}
+    root.querySelector('[data-gallery-prev]').addEventListener('click',function(){manual(i-1);});
+    root.querySelector('[data-gallery-next]').addEventListener('click',function(){manual(i+1);});
+    dots.forEach(function(d){d.addEventListener('click',function(){manual(+d.dataset.index);});});
+    thumbs.forEach(function(t){t.addEventListener('click',function(){manual(+t.dataset.index);});});
     track.addEventListener('keydown',function(e){
-      if(e.key==='ArrowLeft'){e.preventDefault();show(i-1);}
-      if(e.key==='ArrowRight'){e.preventDefault();show(i+1);}
+      if(e.key==='ArrowLeft'){e.preventDefault();manual(i-1);}
+      if(e.key==='ArrowRight'){e.preventDefault();manual(i+1);}
     });
+    root.addEventListener('mouseenter',stop);root.addEventListener('mouseleave',start);
+    root.addEventListener('focusin',stop);root.addEventListener('focusout',start);
+    root.addEventListener('touchstart',stop,{passive:true});
+    document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
     var ticking=false;
     track.addEventListener('scroll',function(){
       if(ticking) return; ticking=true;
@@ -263,17 +192,8 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
         ticking=false;
       });
     },{passive:true});
+    start();
   });
-  document.querySelectorAll('[data-mini-gallery]').forEach(function(card){
-    var main=card.querySelector('[data-mini-main]');
-    var thumbs=card.querySelectorAll('[data-mini-thumb]');
-    thumbs.forEach(function(t){t.addEventListener('click',function(){
-      main.src=t.dataset.src;
-      thumbs.forEach(function(x){x.setAttribute('aria-current',x===t?'true':'false');});
-    });});
-  });
-  // Sticky buy bar: appears only after the primary buy button has scrolled
-  // past, hides while the footer is visible, body padded so nothing is covered.
   var bar=document.getElementById('sticky-buy');
   var primary=document.getElementById('primary-buy');
   var footer=document.getElementById('site-footer');

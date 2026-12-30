@@ -44,14 +44,14 @@ const schemas=[org,website,...extra];
 {preloads.map(p=><link rel="preload" as="image" href={u(p.href)} fetchpriority={p.fetchpriority||'high'}/>)}
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;0,9..144,750;1,9..144,550&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,650;0,800;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link rel="icon" href={u('/favicon.svg')}/>
 {schemas.map(s=><script type="application/ld+json" set:html={JSON.stringify(s)}></script>)}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bg-cream text-center text-[13px] leading-relaxed py-2 px-3 font-medium border-b border-sand" style="color:#6e4226">Use code <strong class="bg-reddeep text-white px-2.5 py-0.5 rounded-full font-bold">FIRST5</strong> for 20% off every pattern until January 1, 2027</div>
-<header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur border-b border-brownlight/40">
+<div class="promo-strip text-center text-[13px] leading-relaxed py-2.5 px-3 font-bold">20% off with code <strong class="bg-white text-reddeep px-2.5 py-0.5 rounded-full font-extrabold">FIRST5</strong> until January 1, 2027</div>
+<header class="glass-header">
 <nav class="max-w-6xl mx-auto flex items-center justify-between gap-2 px-4 py-2" aria-label="Main">
 {/* Logo: full lockup enlarged on sm+ (descriptor legible); on phones the
     yarn-ball icon + wordmark, so the tiny descriptor is never shown unreadable. */}
@@ -74,19 +74,9 @@ const schemas=[org,website,...extra];
 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
 </a>
 <a href={u('/shop/')} class="btn btn-primary hidden min-[420px]:inline-flex">Shop patterns</a>
-<details class="lg:hidden relative">
-<summary class="btn btn-outline cursor-pointer" aria-label="Open menu">Menu
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-</summary>
-<div class="menu-panel">
-<a class="menu-link" href={u('/shop/')}>Shop patterns</a>
-<a class="menu-link" href={u('/shop/#search')}>Search patterns</a>
-<a class="menu-link" href={u('/blog/')}>Blog</a>
-<a class="menu-link" href={u('/about/')}>About</a>
-<a class="menu-link" href={u('/contact/')}>Contact</a>
-<a class="menu-link" href={u('/faq/')}>FAQ</a>
-</div>
-</details>
+<button type="button" id="menu-open" class="hamburger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="side-menu">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
 </div>
 </nav>
 </header>
@@ -98,7 +88,7 @@ const schemas=[org,website,...extra];
 <img src={u('/assets/brand/logo-icon.svg')} alt="" width="120" height="120" class="h-10 w-10"/>
 <span class="font-display text-[22px] font-bold leading-none">Digital<span class="text-[#ff6b78]">Crochet</span></span>
 </p>
-<p class="text-sm mt-4 text-cream/90 leading-relaxed">Beginner-friendly mini crochet PDF patterns — sports keychains and bag charms, taught stitch by stitch and made to be finished and gifted.</p>
+<p class="text-sm mt-4 text-cream/90 leading-relaxed">Beginner crochet PDF patterns. Instant download.</p>
 </div>
 <nav class="text-sm grid grid-cols-2 gap-x-4 content-start" aria-label="Footer">
 <a class="footer-link" href={u('/shop/')}>Shop patterns</a>
@@ -117,12 +107,39 @@ const schemas=[org,website,...extra];
 <a aria-label="Pinterest @digitalecroche" href="https://www.pinterest.com/digitalecroche/" rel="me noopener" class="btn btn-primary">
 <svg width="14" height="14" class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.2 2.6 7.8 6.3 9.3-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.5 1.9 1.9 0 3.3-2 3.3-4.8 0-2.5-1.8-4.3-4.4-4.3-3 0-4.7 2.2-4.7 4.5 0 .9.3 1.9.8 2.4.1.1.1.2.1.3l-.3 1.1c0 .2-.2.2-.4.1-1.2-.6-2-2.3-2-3.8 0-3.1 2.2-5.9 6.5-5.9 3.4 0 6 2.4 6 5.7 0 3.4-2.1 6.1-5.1 6.1-1 0-1.9-.5-2.3-1.1l-.6 2.4c-.2.9-.8 2-1.2 2.6.9.3 1.9.4 2.9.4 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
 Pinterest · @digitalecroche</a>
-<p class="mt-4 text-cream/90 leading-relaxed">New patterns and gift ideas, pinned first.</p>
+
 </div>
 </div>
 <div class="border-t border-cream/20">
 <p class="max-w-6xl mx-auto px-4 py-5 text-[13px] text-cream/85">© DigitalCrochet. Digital PDF patterns — instant download via Gumroad. Not finished physical items.</p>
 </div>
 </footer>
+
+<div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+<aside id="side-menu" class="glass-drawer" aria-label="Side menu" aria-hidden="true">
+<div class="flex items-center justify-between gap-3">
+<span class="flex items-center gap-2"><img src={u('/assets/brand/logo-icon.svg')} alt="" width="120" height="120" class="h-10 w-10"/><span class="font-display text-xl font-bold">Digital<span class="text-red">Crochet</span></span></span>
+<button type="button" id="menu-close" class="hamburger-btn" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<nav aria-label="Menu">
+<a class="drawer-link" href={u('/shop/')}>Shop patterns <span aria-hidden="true">→</span></a>
+<a class="drawer-link" href={u('/shop/#search')}>Search <span aria-hidden="true">→</span></a>
+<a class="drawer-link" href={u('/blog/')}>Blog <span aria-hidden="true">→</span></a>
+<a class="drawer-link" href={u('/about/')}>About <span aria-hidden="true">→</span></a>
+<a class="drawer-link" href={u('/contact/')}>Contact <span aria-hidden="true">→</span></a>
+<a class="drawer-link" href={u('/faq/')}>FAQ <span aria-hidden="true">→</span></a>
+<a class="drawer-link" href="https://www.pinterest.com/digitalecroche/" rel="me noopener">Pinterest <span aria-hidden="true">→</span></a>
+</nav>
+<a href={u('/shop/')} class="btn btn-primary w-full mt-5">Shop PDF patterns</a>
+<p class="text-xs font-bold text-center mt-3 text-reddeep">FIRST5 · 20% off until Jan 1, 2027</p>
+</aside>
+<script>
+(function(){var open=document.getElementById('menu-open'),close=document.getElementById('menu-close'),drawer=document.getElementById('side-menu'),overlay=document.getElementById('drawer-overlay');if(!open||!drawer)return;var last=null;
+function focusables(){return Array.prototype.slice.call(drawer.querySelectorAll('a[href],button:not([disabled])'));}
+function set(openIt){drawer.classList.toggle('is-open',openIt);overlay.classList.toggle('is-open',openIt);drawer.setAttribute('aria-hidden',openIt?'false':'true');open.setAttribute('aria-expanded',openIt?'true':'false');document.body.style.overflow=openIt?'hidden':'';if(openIt){last=document.activeElement;var f=focusables();if(f.length)f[0].focus();}else if(last){last.focus();}}
+open.addEventListener('click',function(){set(true);});close.addEventListener('click',function(){set(false);});overlay.addEventListener('click',function(){set(false);});
+drawer.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+document.addEventListener('keydown',function(e){if(!drawer.classList.contains('is-open'))return;if(e.key==='Escape')set(false);if(e.key==='Tab'){var f=focusables();if(!f.length)return;var first=f[0],lastF=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();lastF.focus();}else if(!e.shiftKey&&document.activeElement===lastF){e.preventDefault();first.focus();}}});})();
+</script>
 </body>
 </html>

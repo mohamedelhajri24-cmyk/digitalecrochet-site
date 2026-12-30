@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import {getCollection} from 'astro:content';
 import {u} from '../data/site';
-import ProductMeta from '../components/ProductMeta.astro';
 import Faq from '../components/Faq.astro';
 import {faqs} from '../data/faq';
 const products=await getCollection('products');
@@ -118,15 +117,14 @@ const sale=(price:number)=>(price*0.8).toFixed(2);
 <h2 id="featured-heading" class="section-title text-center">Start with a pattern you can finish</h2>
 <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-10">
 {featured.map(p=><article class="product-card flex flex-col">
-<a href={u(`/shop/${p.id}/`)} aria-label={`View the ${p.data.title} PDF pattern`}><img src={u(p.data.image)} alt={`${p.data.title} crochet make`} width="900" height="1125" class="img-warm w-full aspect-[4/5] object-cover" loading="lazy" decoding="async"/></a>
+<a href={u(`/shop/${p.id}/`)} aria-label={`View the ${p.data.title} PDF pattern`}><img src={u(p.data.image)} alt={`${p.data.title} crochet make`} width="900" height="1125" class="img-warm w-full whole-img" loading="lazy" decoding="async"/></a>
 <div class="p-4 sm:p-5 flex flex-col grow">
 <p class="text-xs uppercase tracking-widest font-bold" style="color:#6e4226">{p.data.category}</p>
 <h3 class="font-display text-lg sm:text-xl mt-1.5 leading-snug"><a class="hover:text-reddeep" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
 {p.data.price&&<p class="mt-2.5 flex flex-wrap items-baseline gap-x-2">
 <span class="font-bold text-reddeep text-lg">${sale(p.data.price)}</span>
 <span class="text-sm text-ink/75 line-through">${p.data.price.toFixed(2)}</span>
-<span class="text-[13px] font-semibold" style="color:#6e4226">with code FIRST5 · instant PDF</span></p>}
-<div class="product-meta"><ProductMeta level={p.data.level} pages={p.data.pages} materials={p.data.materials}/></div>
+<span class="badge bg-reddeep text-white !text-[10px]">−20% FIRST5</span></p>}
 <a href={u(`/shop/${p.id}/`)} class="btn btn-primary mt-4 w-full sm:w-auto sm:self-start">View pattern</a>
 </div></article>)}
 </div>
@@ -149,7 +147,7 @@ const sale=(price:number)=>(price*0.8).toFixed(2);
 <!-- BUNDLE SPOTLIGHT -->
 <section class="home-section" aria-labelledby="bundle-heading">
 <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center bg-cream rounded-[2rem] p-5 sm:p-8 lg:p-10">
-<img src={u('/assets/site-2026-12-30/sports-bundle-studio.svg')} alt="Four crochet sports keychain patterns together: football, tennis, volleyball and basketball" width="880" height="1100" class="img-warm rounded-[1.5rem] w-full aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5] object-cover shadow-lg" loading="lazy" decoding="async"/>
+<img src={u('/assets/site-2026-12-30/sports-bundle-studio.svg')} alt="Four crochet sports keychain patterns together: football, tennis, volleyball and basketball" width="880" height="1100" class="img-warm rounded-[1.5rem] w-full whole-img shadow-lg" loading="lazy" decoding="async"/>
 <div>
 <p class="eyebrow">Bundle &amp; save</p>
 <h2 id="bundle-heading" class="section-title">Made to be gifted — bundle &amp; save</h2>
@@ -206,12 +204,11 @@ const sale=(price:number)=>(price*0.8).toFixed(2);
 <p class="lead mt-3 max-w-2xl">These patterns are still being finished and checked. Preview them now; they will only go on sale when the PDF is ready.</p>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-8">
 {coming.map(p=><article class="product-card flex flex-col">
-<a href={u(`/shop/${p.id}/`)} aria-label={`Preview the ${p.data.title} pattern`}><img src={u(p.data.image)} alt={`${p.data.title} crochet make`} width="720" height="1024" class="img-warm w-full aspect-[4/5] object-cover" loading="lazy" decoding="async"/></a>
+<a href={u(`/shop/${p.id}/`)} aria-label={`Preview the ${p.data.title} pattern`}><img src={u(p.data.image)} alt={`${p.data.title} crochet make`} width="720" height="1024" class="img-warm w-full whole-img" loading="lazy" decoding="async"/></a>
 <div class="p-4 sm:p-5 flex flex-col grow">
 <p class="text-xs uppercase tracking-widest font-bold" style="color:#6e4226">{p.data.category}</p>
 <h3 class="font-display text-lg mt-1.5 leading-snug"><a class="hover:text-reddeep" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
 <p class="mt-2.5"><span class="badge bg-ink text-cream">COMING SOON</span></p>
-<div class="product-meta"><ProductMeta level={p.data.level} pages={p.data.pages} materials={p.data.materials}/></div>
 <a href={u(`/shop/${p.id}/`)} class="btn btn-outline mt-4 w-full sm:w-auto sm:self-start">Preview pattern</a>
 </div></article>)}
 </div>
@@ -240,7 +237,7 @@ const sale=(price:number)=>(price*0.8).toFixed(2);
 </div>
 <img src={u('/assets/brand-2026-12-30/inspiration-flatlay.svg')} alt="Crochet bag charms, keychains, red yarn and a hook on cream linen" width="1280" height="720" class="img-warm w-full aspect-[16/9] object-cover rounded-[2rem] mt-12" loading="lazy" decoding="async"/>
 <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 mt-5">
-{inspiration.map(i=><img src={u(`/assets/site-2026-12-30/${i.n}.svg`)} alt={i.alt} width="720" height="1024" class="img-warm w-full aspect-[4/5] object-cover rounded-3xl" loading="lazy" decoding="async"/>)}
+{inspiration.map(i=><img src={u(`/assets/site-2026-12-30/${i.n}.svg`)} alt={i.alt} width="720" height="1024" class="img-warm w-full whole-img rounded-3xl" loading="lazy" decoding="async"/>)}
 </div>
 <p class="text-center mt-10"><a href={u('/shop/')} class="btn btn-primary">Shop PDF patterns</a></p>
 </section>
