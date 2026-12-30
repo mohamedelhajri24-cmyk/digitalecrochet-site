@@ -24,41 +24,32 @@ const schema=[{'@context':'https://schema.org','@type':'WebSite',name:'DigitalCr
 ---
 <Base title="DigitalCrochet — Handmade Crochet PDF Patterns, Keychains & Bag Charms" description="Elevate your world with handmade crochet: beginner-friendly PDF patterns for sports keychains and strawberry bag charms, with step-by-step photos and instant download." ogImage="/assets/site-2026-12-30/hero-brand.svg" schema={schema}>
 
-<!-- HERO: full-bleed 3-image carousel, red glass veil (red diluted 90%),
-     headline/buttons/thumbnails restored INSIDE the hero over the images -->
-<section class="hero-fullbleed" data-hero aria-label="DigitalCrochet beginner crochet PDF patterns">
+<!-- HERO: ONLY the 3 distinctive full-bleed rotating images, clean.
+     No glass card, no veil, no text/buttons/badge/thumbnails over them. -->
+<section class="hero-fullbleed" data-hero aria-label="DigitalCrochet crochet makes">
 <div class="absolute inset-0" aria-hidden="true">
 <div class="hero-slide is-active" data-hero-slide><img src={u('/assets/site-2026-12-30/hero-brand.svg')} alt="" width="1280" height="800" loading="eager" fetchpriority="high" decoding="async"/></div>
 <div class="hero-slide" data-hero-slide><img src={u('/assets/site-2026-12-30/strawberry-lifestyle.svg')} alt="" width="720" height="1024" loading="eager" decoding="async"/></div>
 <div class="hero-slide" data-hero-slide><img src={u('/assets/site-2026-12-30/sports-bundle-studio.svg')} alt="" width="880" height="1100" loading="eager" decoding="async"/></div>
-<div class="hero-red-veil"></div>
 </div>
-<div class="relative z-10 max-w-6xl mx-auto px-4 py-10 sm:py-14 min-h-[34rem] sm:min-h-[36rem] flex flex-col justify-center">
-<div class="hero-glass max-w-2xl rounded-[1.75rem] p-6 sm:p-9">
+</section>
+<!-- Writings BELOW the hero images, never over them -->
+<section class="max-w-6xl mx-auto px-4 pt-10 sm:pt-14">
 <p class="uppercase tracking-[.25em] text-[11px] sm:text-xs text-reddeep font-bold">DigitalCrochet · Make it yourself</p>
-<h1 class="font-display text-4xl sm:text-6xl text-ink mt-3 leading-[1.05]">Crochet <em class="text-reddeep italic">patterns</em> — the method to make each piece yourself.</h1>
-<p class="mt-4 text-base sm:text-lg leading-relaxed text-ink/90">We sell <strong>step-by-step PDF patterns</strong>, not finished crochet products. Download the pattern instantly, follow the photos and stitch counts, and crochet the keychain, bag charm or home piece with your own hands. Nothing physical ships.</p>
+<h1 class="font-display text-4xl sm:text-6xl text-ink mt-3 leading-[1.05] max-w-3xl">Crochet <em class="text-reddeep italic">patterns</em> — the method to make each piece yourself.</h1>
+<p class="mt-4 text-base sm:text-lg leading-relaxed text-ink/85 max-w-3xl">We sell <strong>step-by-step PDF patterns</strong>, not finished crochet products. Download the pattern instantly, follow the photos and stitch counts, and crochet the keychain, bag charm or home piece with your own hands. Nothing physical ships.</p>
 <div class="flex flex-wrap gap-3 mt-6"><a href={u('/shop/')} class="btn btn-primary">Shop PDF patterns</a><a href={u('/blog/')} class="btn btn-outline">Explore the blog</a></div>
 <ul class="flex flex-wrap gap-x-5 gap-y-2 mt-5 text-sm font-semibold text-ink/85"><li>✓ Instant PDF download</li><li>✓ Beginner friendly</li><li>✓ Step-by-step photos</li></ul>
-</div>
-<div class="mt-6 flex gap-3" role="group" aria-label="Choose hero image">
-<button type="button" class="hero-thumb w-16 h-20 sm:w-20 sm:h-24 rounded-2xl overflow-hidden border-2 border-white shadow-lg" data-hero-thumb aria-current="true" aria-label="Show DigitalCrochet brand image"><img src={u('/assets/site-2026-12-30/hero-brand.svg')} alt="" width="160" height="200" class="w-full h-full object-cover" loading="eager"/></button>
-<button type="button" class="hero-thumb w-16 h-20 sm:w-20 sm:h-24 rounded-2xl overflow-hidden border-2 border-white shadow-lg" data-hero-thumb aria-current="false" aria-label="Show strawberry bag charm image"><img src={u('/assets/site-2026-12-30/strawberry-lifestyle.svg')} alt="" width="160" height="200" class="w-full h-full object-cover" loading="eager"/></button>
-<button type="button" class="hero-thumb w-16 h-20 sm:w-20 sm:h-24 rounded-2xl overflow-hidden border-2 border-white shadow-lg" data-hero-thumb aria-current="false" aria-label="Show sports crochet bundle image"><img src={u('/assets/site-2026-12-30/sports-bundle-studio.svg')} alt="" width="160" height="200" class="w-full h-full object-cover" loading="eager"/></button>
-</div>
-</div>
 </section>
 <script>
 (function(){
   var hero=document.querySelector('[data-hero]'); if(!hero) return;
   var slides=Array.prototype.slice.call(hero.querySelectorAll('[data-hero-slide]'));
-  var thumbs=Array.prototype.slice.call(hero.querySelectorAll('[data-hero-thumb]'));
   var i=0, timer=null;
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   function show(n){
     i=(n+slides.length)%slides.length;
     slides.forEach(function(s,k){s.classList.toggle('is-active',k===i);});
-    thumbs.forEach(function(t,k){t.setAttribute('aria-current',k===i?'true':'false');});
   }
   function stop(){ if(timer){clearInterval(timer); timer=null;} }
   function start(){
@@ -66,7 +57,6 @@ const schema=[{'@context':'https://schema.org','@type':'WebSite',name:'DigitalCr
     if(reduced.matches || document.hidden) return;
     timer=setInterval(function(){show(i+1);},5000);
   }
-  thumbs.forEach(function(t,k){t.addEventListener('click',function(){show(k); start();});});
   hero.addEventListener('mouseenter',stop);
   hero.addEventListener('mouseleave',start);
   hero.addEventListener('focusin',stop);
@@ -106,10 +96,10 @@ const schema=[{'@context':'https://schema.org','@type':'WebSite',name:'DigitalCr
 <h2 class="font-display text-3xl sm:text-4xl text-ink mt-2">New home &amp; cozy makes, coming soon</h2>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-8">
 {coming.map(p=><article class="bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-lg transition">
-<a href={u(`/shop/${p.id}/`)} class="relative block"><span class="badge absolute top-2.5 left-2.5 z-10 bg-ink text-cream">COMING SOON</span>
+<a href={u(`/shop/${p.id}/`)} class="block">
 <img src={u(p.data.image)} alt={p.data.title} width="720" height="1024" class="w-full aspect-[4/5] object-cover" loading="lazy"/></a>
 <div class="p-4"><p class="text-[11px] uppercase tracking-widest text-brown font-bold">{p.data.category}</p>
-<h3 class="font-display text-base mt-1 leading-snug"><a class="hover:text-reddeep" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
+<h3 class="font-display text-base mt-1 leading-snug"><a class="hover:text-reddeep" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3><p class="mt-2"><span class="badge bg-ink text-cream">COMING SOON</span></p>
 <ProductMeta level={p.data.level} pages={p.data.pages} materials={p.data.materials}/>
 <a href={u(`/shop/${p.id}/`)} class="inline-block mt-2.5 text-[13px] font-semibold text-reddeep underline underline-offset-4">Preview the pattern →</a></div></article>)}
 </div></section>

@@ -1,28 +1,81 @@
 ---
-import Base from '../../layouts/Base.astro';import {getCollection} from 'astro:content';import {u} from '../../data/site';import ProductMeta from '../../components/ProductMeta.astro';
+import Base from '../../layouts/Base.astro';import {getCollection} from 'astro:content';import {u} from '../../data/site';
 const products=(await getCollection('products')).sort((a,b)=>a.data.sort-b.data.sort);
+const live=products.filter(p=>p.data.status==='live');
+const coming=products.filter(p=>p.data.status!=='live');
+const cats=[...new Set(products.map(p=>p.data.category))];
+const filters=[['all','All'],['live','Available now'],['bundle','Bundles'],['coming','Coming soon'],...cats.map(c=>[c,c])];
 ---
-<Base title="Shop Crochet PDF Patterns — Keychains & Bag Charms | DigitalCrochet" description="Beginner-friendly crochet PDF patterns: sports keychains and strawberry bag charms. Instant download via Gumroad, 20% off with code FIRST5 until January 1, 2027." ogImage="/assets/site-2026-12-30/strawberry-studio.svg">
-<section class="max-w-6xl mx-auto px-4 pt-10 sm:pt-14">
-<p class="uppercase tracking-[.25em] text-xs text-red font-bold">Instant-download PDFs</p>
+<Base title="Shop Crochet PDF Patterns — Keychains & Bag Charms | DigitalCrochet" description="Beginner-friendly crochet PDF patterns for instant download via Gumroad. Digital PDF patterns only, not finished items. 20% off with code FIRST5 until January 1, 2027." ogImage="/assets/site-2026-12-30/strawberry-studio.svg">
+<section class="max-w-6xl mx-auto px-4 pt-10 sm:pt-14 pb-4">
+<p class="uppercase tracking-[.25em] text-xs text-red font-bold">Instant-download PDF patterns</p>
 <h1 class="font-display text-4xl sm:text-5xl text-ink mt-2">Shop patterns</h1>
-<p class="mt-3 text-lg text-ink/80">Every pattern teaches a complete beginner, stitch by stitch. Code <strong class="text-reddeep">FIRST5</strong> saves 20% until January 1, 2027.</p>
-<p class="mt-3"><span class="badge bg-cream text-reddeep border border-reddeep/30">Digital PDF patterns only — not finished items, nothing ships</span></p>
-<label class="block mt-7 text-sm font-semibold">Search patterns
-<input id="q" type="search" class="mt-2 w-full sm:w-96 border-2 border-sand focus:border-reddeep outline-none rounded-full px-4 py-2.5 bg-white text-sm" placeholder="basketball, strawberry, gift…"/></label>
-<div id="grid" class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-9">
-{products.map(p=><article data-search={`${p.data.title} ${p.data.category}`.toLowerCase()} class="bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
-<a href={u(`/shop/${p.id}/`)} class="relative block">
-{p.data.status==='live'?<span class="badge absolute top-2.5 left-2.5 z-10 bg-reddeep text-white">−20% FIRST5</span>:<span class="badge absolute top-2.5 left-2.5 z-10 bg-ink text-cream">COMING SOON</span>}
+<p class="mt-3 text-base sm:text-lg text-ink/80 max-w-2xl">These are <strong>PDF patterns — the step-by-step method to crochet each piece yourself</strong>, taught stitch by stitch. Not finished products: you make it with your own hands, and nothing physical ships.</p>
+
+<div class="mt-7 flex flex-col gap-3">
+<label class="text-sm font-semibold">Search patterns
+<input id="q" type="search" class="mt-1.5 w-full sm:w-96 border-2 border-sand focus:border-reddeep outline-none rounded-full px-4 py-2 bg-white text-sm" placeholder="basketball, strawberry, gift…"/></label>
+<div class="flex flex-wrap gap-2" role="group" aria-label="Filter patterns">
+{filters.map(([v,label],i)=><button type="button" data-filter={v} aria-pressed={i===0?'true':'false'} class={`filter-btn btn !min-h-8 !px-3 !py-1 !text-xs ${i===0?'btn-primary':'btn-outline'}`}>{label}</button>)}
+</div>
+<p id="count" class="text-xs text-ink/70" aria-live="polite"></p>
+</div>
+
+<h2 class="font-display text-2xl sm:text-3xl mt-10">Available now</h2>
+<div id="grid-live" class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-5">
+{live.map(p=>{const bundle=p.data.category==='Pattern Bundles';return <article data-search={`${p.data.title} ${p.data.category}`.toLowerCase()} data-status="live" data-bundle={bundle?'1':'0'} data-cat={p.data.category} class="bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
+<a href={u(`/shop/${p.id}/`)} class="block">
 <img src={u(p.data.image)} alt={p.data.title} width="900" height="1125" class="w-full aspect-[4/5] object-cover" loading="lazy"/></a>
-<div class="p-4 sm:p-5">
-<p class="text-[11px] uppercase tracking-widest text-brown font-bold">{p.data.category}</p>
-<h2 class="font-display text-base sm:text-xl mt-1 leading-snug"><a class="hover:text-red" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h2>
-<p class="text-sm mt-2 text-ink/75 leading-relaxed hidden sm:block">{p.data.description}</p>
-{p.data.status==='live'&&p.data.price?<p class="mt-3"><span class="font-bold text-reddeep text-base">${(p.data.price*0.8).toFixed(2)}</span> <span class="line-through text-ink/70 text-sm">${p.data.price.toFixed(2)}</span> <span class="text-[11px] text-ink/70">digital PDF</span></p>:<p class="mt-3 text-sm font-semibold text-brown">In final review — not on sale yet</p>}
-<ProductMeta level={p.data.level} pages={p.data.pages} materials={p.data.materials}/>
-{p.data.status==='live'?<a href={u(`/shop/${p.id}/`)} class="inline-block mt-3 btn btn-primary !min-h-8 !px-3.5 !py-1 !text-xs">View pattern</a>:<a href={u(`/shop/${p.id}/`)} class="inline-block mt-3 btn btn-outline !min-h-8 !px-3.5 !py-1 !text-xs">Preview pattern</a>}
+<div class="p-3.5 sm:p-4">
+<p class="text-[10px] uppercase tracking-widest text-brown font-bold">{p.data.category}</p>
+<h3 class="font-display text-sm sm:text-lg mt-1 leading-snug"><a class="hover:text-red" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
+{bundle&&<p class="text-[11px] sm:text-xs mt-1.5 font-semibold text-reddeep">4 patterns together — $9.99 instead of $23.96 bought separately</p>}
+<p class="mt-2 flex flex-wrap items-center gap-2"><span class="font-bold text-reddeep">${(p.data.price*0.8).toFixed(2)}</span> <span class="line-through text-ink/60 text-sm">${p.data.price.toFixed(2)}</span> <span class="badge bg-reddeep text-white !text-[10px]">−20%</span></p>
+<a href={u(`/shop/${p.id}/`)} class="btn btn-primary !min-h-8 !px-3.5 !py-1 !text-xs mt-3">View pattern</a>
+</div></article>})}
+</div>
+
+<section id="coming-section" class="mt-14 bg-cream/60 border border-sand rounded-3xl p-4 sm:p-6">
+<h2 class="font-display text-2xl text-ink/80">Coming soon</h2>
+<p class="text-sm text-ink/70 mt-1">In final review — preview the pattern, not on sale yet.</p>
+<div id="grid-coming" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-5 opacity-90">
+{coming.map(p=><article data-search={`${p.data.title} ${p.data.category}`.toLowerCase()} data-status="coming" data-bundle="0" data-cat={p.data.category} class="bg-white/80 rounded-3xl overflow-hidden border border-sand">
+<a href={u(`/shop/${p.id}/`)} class="block">
+<img src={u(p.data.image)} alt={p.data.title} width="900" height="1125" class="w-full aspect-[4/5] object-cover" loading="lazy"/></a>
+<div class="p-3.5">
+<p class="text-[10px] uppercase tracking-widest text-brown font-bold">{p.data.category}</p>
+<h3 class="font-display text-sm sm:text-base mt-1 leading-snug"><a class="hover:text-red" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
+<p class="mt-2"><span class="badge bg-ink text-cream !text-[10px]">COMING SOON</span></p><p class="text-xs font-semibold text-brown mt-2">Not on sale yet</p>
+<a href={u(`/shop/${p.id}/`)} class="btn btn-outline !min-h-8 !px-3.5 !py-1 !text-xs mt-3">Preview</a>
 </div></article>)}
 </div></section>
-<script>const q=document.getElementById('q');q?.addEventListener('input',()=>{const v=(q as HTMLInputElement).value.toLowerCase();document.querySelectorAll('#grid article').forEach(a=>{(a as HTMLElement).style.display=(a as HTMLElement).dataset.search?.includes(v)?'':'none'})});</script>
+<p id="empty" class="hidden mt-8 text-sm text-ink/70">No patterns match — try another search or filter.</p>
+</section>
+<script>
+const q=document.getElementById('q') as HTMLInputElement;
+const btns=[...document.querySelectorAll('.filter-btn')] as HTMLButtonElement[];
+const cards=[...document.querySelectorAll('article[data-search]')] as HTMLElement[];
+const count=document.getElementById('count');const empty=document.getElementById('empty');
+const comingSection=document.getElementById('coming-section');
+let filter='all';
+function apply(){
+  const v=q.value.trim().toLowerCase();let shown=0,shownComing=0;
+  cards.forEach(c=>{
+    const okSearch=!v||(c.dataset.search||'').includes(v);
+    const okFilter=filter==='all'||(filter==='live'&&c.dataset.status==='live')||(filter==='coming'&&c.dataset.status==='coming')||(filter==='bundle'&&c.dataset.bundle==='1')||c.dataset.cat===filter;
+    const show=okSearch&&okFilter;c.style.display=show?'':'none';
+    if(show){shown++;if(c.dataset.status==='coming')shownComing++;}
+  });
+  if(comingSection)comingSection.style.display=shownComing?'':'none';
+  if(count)count.textContent=shown===1?'1 pattern':'Shown '+shown+' patterns';
+  if(empty)empty.classList.toggle('hidden',shown>0);
+}
+q?.addEventListener('input',apply);
+btns.forEach(b=>b.addEventListener('click',()=>{
+  filter=b.dataset.filter||'all';
+  btns.forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',String(on));x.classList.toggle('btn-primary',on);x.classList.toggle('btn-outline',!on);});
+  apply();
+}));
+apply();
+</script>
 </Base>
