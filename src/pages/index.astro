@@ -24,28 +24,63 @@ const schema=[{'@context':'https://schema.org','@type':'WebSite',name:'DigitalCr
 ---
 <Base title="DigitalCrochet — Handmade Crochet PDF Patterns, Keychains & Bag Charms" description="Elevate your world with handmade crochet: beginner-friendly PDF patterns for sports keychains and strawberry bag charms, with step-by-step photos and instant download." ogImage="/assets/site-2026-12-30/hero-brand.svg" schema={schema}>
 
-<!-- HERO -->
-<section class="relative overflow-hidden">
-<div class="relative max-w-6xl mx-auto px-4 pt-10 sm:pt-16 pb-14 grid lg:grid-cols-12 gap-10 items-center">
-<div class="lg:col-span-5">
-<p class="uppercase tracking-[.25em] text-xs text-red font-bold">Mini charms, properly taught</p>
-<h1 class="font-display text-[2.6rem] leading-[1.05] sm:text-6xl text-ink mt-4">Beginner crochet PDF patterns <em class="text-reddeep font-display italic">you can actually finish</em>.</h1>
-<p class="mt-5 text-lg leading-relaxed text-ink/80">Mini bag charms and sports keychains — every stitch photographed, every count checked. Instant download from $4.79 with code FIRST5.</p>
-<p class="mt-3"><span class="badge bg-cream text-reddeep border border-reddeep/30">Digital PDF patterns only — not finished items, nothing ships</span></p>
-<div class="flex flex-wrap gap-3 mt-8">
+<!-- HERO: full-bleed 3-image carousel behind red glass (red diluted 90%) -->
+<section class="hero-fullbleed" data-hero aria-label="DigitalCrochet beginner crochet PDF patterns">
+<div class="absolute inset-0" aria-hidden="true">
+<div class="hero-slide is-active" data-hero-slide><img src={u('/assets/site-2026-12-30/hero-brand.svg')} alt="" width="1280" height="800" loading="eager" fetchpriority="high" decoding="async"/></div>
+<div class="hero-slide" data-hero-slide><img src={u('/assets/site-2026-12-30/strawberry-lifestyle.svg')} alt="" width="720" height="1024" loading="lazy" decoding="async"/></div>
+<div class="hero-slide" data-hero-slide><img src={u('/assets/site-2026-12-30/sports-bundle-studio.svg')} alt="" width="880" height="1100" loading="lazy" decoding="async"/></div>
+<div class="hero-red-veil"></div>
+</div>
+<div class="relative max-w-6xl mx-auto px-4 py-10 sm:py-16 lg:py-20 min-h-[34rem] sm:min-h-[38rem] flex items-center">
+<div class="hero-glass rounded-[2rem] p-6 sm:p-10 max-w-xl w-full">
+<p class="uppercase tracking-[.25em] text-xs text-reddeep font-bold">DigitalCrochet · Mini charms, properly taught</p>
+<h1 class="font-display text-[2.35rem] leading-[1.05] sm:text-6xl text-ink mt-4">Beginner crochet PDF patterns <em class="text-reddeep font-display italic">you can actually finish</em>.</h1>
+<p class="mt-5 text-base sm:text-lg leading-relaxed text-ink/85">Mini bag charms and sports keychains — every stitch photographed, every count checked. Instant download from $4.79 with code FIRST5.</p>
+<p class="mt-3"><span class="badge bg-cream/90 text-reddeep border border-reddeep/30">Digital PDF patterns only — not finished items, nothing ships</span></p>
+<div class="flex flex-wrap gap-3 mt-7">
 <a href={u('/shop/')} class="btn btn-primary shadow-lg shadow-red/25">Shop patterns</a>
 <a href={u('/blog/')} class="btn btn-outline">Explore the blog</a>
 </div>
-<ul class="flex flex-wrap gap-x-5 gap-y-2 mt-8 text-sm font-medium text-ink/75">
+<ul class="flex flex-wrap gap-x-5 gap-y-2 mt-7 text-sm font-medium text-ink/80">
 <li>✓ Instant PDF download</li><li>✓ Beginner friendly</li><li>✓ Step-by-step photos</li>
 </ul>
+<div class="grid grid-cols-3 gap-2.5 mt-7" role="group" aria-label="Choose hero image">
+<button type="button" class="hero-thumb rounded-xl overflow-hidden" data-hero-thumb aria-current="true" aria-label="Show DigitalCrochet brand image: hands, baskets, book sleeve and keychains"><img src={u('/assets/site-2026-12-30/hero-brand.svg')} alt="" width="320" height="200" class="w-full aspect-[8/5] object-cover" loading="lazy" decoding="async"/></button>
+<button type="button" class="hero-thumb rounded-xl overflow-hidden" data-hero-thumb aria-current="false" aria-label="Show crochet strawberry bag charm image"><img src={u('/assets/site-2026-12-30/strawberry-lifestyle.svg')} alt="" width="320" height="200" class="w-full aspect-[8/5] object-cover" loading="lazy" decoding="async"/></button>
+<button type="button" class="hero-thumb rounded-xl overflow-hidden" data-hero-thumb aria-current="false" aria-label="Show crochet sports bundle image"><img src={u('/assets/site-2026-12-30/sports-bundle-studio.svg')} alt="" width="320" height="200" class="w-full aspect-[8/5] object-cover" loading="lazy" decoding="async"/></button>
 </div>
-<figure class="lg:col-span-7 relative">
-<img src={u('/assets/site-2026-12-30/hero-brand.svg')} alt="Hands crocheting beside DigitalCrochet PDF pattern pages, a tablet, strawberry and sports keychains, baskets and a book sleeve on a bright red and cream table" width="1280" height="800" class="relative w-full aspect-[8/5] object-cover rounded-[2rem] shadow-2xl" loading="eager" fetchpriority="high"/>
-<figcaption class="relative mt-4 text-center text-sm text-brown">Made by hand, taught stitch by stitch.</figcaption>
-</figure>
+</div>
 </div>
 </section>
+<script>
+(function(){
+  var hero=document.querySelector('[data-hero]'); if(!hero) return;
+  var slides=Array.prototype.slice.call(hero.querySelectorAll('[data-hero-slide]'));
+  var thumbs=Array.prototype.slice.call(hero.querySelectorAll('[data-hero-thumb]'));
+  var i=0, timer=null;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function show(n){
+    i=(n+slides.length)%slides.length;
+    slides.forEach(function(s,k){s.classList.toggle('is-active',k===i);});
+    thumbs.forEach(function(t,k){t.setAttribute('aria-current',k===i?'true':'false');});
+  }
+  function stop(){ if(timer){clearInterval(timer); timer=null;} }
+  function start(){
+    stop();
+    if(reduced.matches || document.hidden) return;
+    timer=setInterval(function(){show(i+1);},5000);
+  }
+  thumbs.forEach(function(t,k){t.addEventListener('click',function(){show(k); start();});});
+  hero.addEventListener('mouseenter',stop);
+  hero.addEventListener('mouseleave',start);
+  hero.addEventListener('focusin',stop);
+  hero.addEventListener('focusout',start);
+  document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
+  if(reduced.addEventListener) reduced.addEventListener('change',start);
+  start();
+})();
+</script>
 
 <div class="bg-reddeep text-white overflow-hidden py-2.5" aria-hidden="true">
 <p class="whitespace-nowrap text-xs font-semibold tracking-wide text-center">INSTANT PDF DOWNLOAD &nbsp;·&nbsp; BEGINNER FRIENDLY &nbsp;·&nbsp; STEP-BY-STEP PHOTOS &nbsp;·&nbsp; CODE FIRST5 = 20% OFF &nbsp;·&nbsp; MADE TO BE GIFTED</p>
