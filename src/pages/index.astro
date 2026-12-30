@@ -24,32 +24,27 @@ const schema=[{'@context':'https://schema.org','@type':'WebSite',name:'DigitalCr
 ---
 <Base title="DigitalCrochet — Handmade Crochet PDF Patterns, Keychains & Bag Charms" description="Elevate your world with handmade crochet: beginner-friendly PDF patterns for sports keychains and strawberry bag charms, with step-by-step photos and instant download." ogImage="/assets/site-2026-12-30/hero-brand.svg" schema={schema}>
 
-<!-- HERO: full-bleed 3-image carousel behind red glass (red diluted 90%) -->
+<!-- HERO: full-bleed 3-image carousel, red glass veil (red diluted 90%),
+     headline/buttons/thumbnails restored INSIDE the hero over the images -->
 <section class="hero-fullbleed" data-hero aria-label="DigitalCrochet beginner crochet PDF patterns">
 <div class="absolute inset-0" aria-hidden="true">
 <div class="hero-slide is-active" data-hero-slide><img src={u('/assets/site-2026-12-30/hero-brand.svg')} alt="" width="1280" height="800" loading="eager" fetchpriority="high" decoding="async"/></div>
-<div class="hero-slide" data-hero-slide><img src={u('/assets/site-2026-12-30/strawberry-lifestyle.svg')} alt="" width="720" height="1024" loading="lazy" decoding="async"/></div>
-<div class="hero-slide" data-hero-slide><img src={u('/assets/site-2026-12-30/sports-bundle-studio.svg')} alt="" width="880" height="1100" loading="lazy" decoding="async"/></div>
+<div class="hero-slide" data-hero-slide><img src={u('/assets/site-2026-12-30/strawberry-lifestyle.svg')} alt="" width="720" height="1024" loading="eager" decoding="async"/></div>
+<div class="hero-slide" data-hero-slide><img src={u('/assets/site-2026-12-30/sports-bundle-studio.svg')} alt="" width="880" height="1100" loading="eager" decoding="async"/></div>
 <div class="hero-red-veil"></div>
 </div>
-<div class="relative max-w-6xl mx-auto px-4 py-10 sm:py-16 lg:py-20 min-h-[34rem] sm:min-h-[38rem] flex items-center">
-<div class="hero-glass rounded-[2rem] p-6 sm:p-10 max-w-xl w-full">
-<p class="uppercase tracking-[.25em] text-xs text-reddeep font-bold">DigitalCrochet · Mini charms, properly taught</p>
-<h1 class="font-display text-[2.35rem] leading-[1.05] sm:text-6xl text-ink mt-4">Beginner crochet PDF patterns <em class="text-reddeep font-display italic">you can actually finish</em>.</h1>
-<p class="mt-5 text-base sm:text-lg leading-relaxed text-ink/85">Mini bag charms and sports keychains — every stitch photographed, every count checked. Instant download from $4.79 with code FIRST5.</p>
-<p class="mt-3"><span class="badge bg-cream/90 text-reddeep border border-reddeep/30">Digital PDF patterns only — not finished items, nothing ships</span></p>
-<div class="flex flex-wrap gap-3 mt-7">
-<a href={u('/shop/')} class="btn btn-primary shadow-lg shadow-red/25">Shop patterns</a>
-<a href={u('/blog/')} class="btn btn-outline">Explore the blog</a>
+<div class="relative z-10 max-w-6xl mx-auto px-4 py-10 sm:py-14 min-h-[34rem] sm:min-h-[36rem] flex flex-col justify-center">
+<div class="hero-glass max-w-2xl rounded-[1.75rem] p-6 sm:p-9">
+<p class="uppercase tracking-[.25em] text-[11px] sm:text-xs text-reddeep font-bold">DigitalCrochet · Make it yourself</p>
+<h1 class="font-display text-4xl sm:text-6xl text-ink mt-3 leading-[1.05]">Crochet <em class="text-reddeep italic">patterns</em> — the method to make each piece yourself.</h1>
+<p class="mt-4 text-base sm:text-lg leading-relaxed text-ink/90">We sell <strong>step-by-step PDF patterns</strong>, not finished crochet products. Download the pattern instantly, follow the photos and stitch counts, and crochet the keychain, bag charm or home piece with your own hands. Nothing physical ships.</p>
+<div class="flex flex-wrap gap-3 mt-6"><a href={u('/shop/')} class="btn btn-primary">Shop PDF patterns</a><a href={u('/blog/')} class="btn btn-outline">Explore the blog</a></div>
+<ul class="flex flex-wrap gap-x-5 gap-y-2 mt-5 text-sm font-semibold text-ink/85"><li>✓ Instant PDF download</li><li>✓ Beginner friendly</li><li>✓ Step-by-step photos</li></ul>
 </div>
-<ul class="flex flex-wrap gap-x-5 gap-y-2 mt-7 text-sm font-medium text-ink/80">
-<li>✓ Instant PDF download</li><li>✓ Beginner friendly</li><li>✓ Step-by-step photos</li>
-</ul>
-<div class="grid grid-cols-3 gap-2.5 mt-7" role="group" aria-label="Choose hero image">
-<button type="button" class="hero-thumb rounded-xl overflow-hidden" data-hero-thumb aria-current="true" aria-label="Show DigitalCrochet brand image: hands, baskets, book sleeve and keychains"><img src={u('/assets/site-2026-12-30/hero-brand.svg')} alt="" width="320" height="200" class="w-full aspect-[8/5] object-cover" loading="lazy" decoding="async"/></button>
-<button type="button" class="hero-thumb rounded-xl overflow-hidden" data-hero-thumb aria-current="false" aria-label="Show crochet strawberry bag charm image"><img src={u('/assets/site-2026-12-30/strawberry-lifestyle.svg')} alt="" width="320" height="200" class="w-full aspect-[8/5] object-cover" loading="lazy" decoding="async"/></button>
-<button type="button" class="hero-thumb rounded-xl overflow-hidden" data-hero-thumb aria-current="false" aria-label="Show crochet sports bundle image"><img src={u('/assets/site-2026-12-30/sports-bundle-studio.svg')} alt="" width="320" height="200" class="w-full aspect-[8/5] object-cover" loading="lazy" decoding="async"/></button>
-</div>
+<div class="mt-6 flex gap-3" role="group" aria-label="Choose hero image">
+<button type="button" class="hero-thumb w-16 h-20 sm:w-20 sm:h-24 rounded-2xl overflow-hidden border-2 border-white shadow-lg" data-hero-thumb aria-current="true" aria-label="Show DigitalCrochet brand image"><img src={u('/assets/site-2026-12-30/hero-brand.svg')} alt="" width="160" height="200" class="w-full h-full object-cover" loading="eager"/></button>
+<button type="button" class="hero-thumb w-16 h-20 sm:w-20 sm:h-24 rounded-2xl overflow-hidden border-2 border-white shadow-lg" data-hero-thumb aria-current="false" aria-label="Show strawberry bag charm image"><img src={u('/assets/site-2026-12-30/strawberry-lifestyle.svg')} alt="" width="160" height="200" class="w-full h-full object-cover" loading="eager"/></button>
+<button type="button" class="hero-thumb w-16 h-20 sm:w-20 sm:h-24 rounded-2xl overflow-hidden border-2 border-white shadow-lg" data-hero-thumb aria-current="false" aria-label="Show sports crochet bundle image"><img src={u('/assets/site-2026-12-30/sports-bundle-studio.svg')} alt="" width="160" height="200" class="w-full h-full object-cover" loading="eager"/></button>
 </div>
 </div>
 </section>

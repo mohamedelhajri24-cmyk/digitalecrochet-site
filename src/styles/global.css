@@ -37,11 +37,11 @@ img{object-fit:cover}
 
 /* Full-bleed hero: 3-image carousel behind a red glass surface.
    Red is diluted 90% (10% red) over cream glass for readable text. */
-.hero-fullbleed{position:relative;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;isolation:isolate;background:#a60320}
-.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.hero-fullbleed{position:relative;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;isolation:isolate;min-height:34rem;background:linear-gradient(135deg,#f7ead9,#e8112d)}
+.hero-slide{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
 .hero-slide.is-active{opacity:1}
 .hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.hero-red-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(217,4,41,.10),rgba(217,4,41,.10) 55%,rgba(166,3,32,.04));pointer-events:none}
+.hero-red-veil{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(217,4,41,.10),rgba(217,4,41,.10) 55%,rgba(166,3,32,.04));pointer-events:none}
 .hero-glass{background:linear-gradient(135deg,rgba(217,4,41,.10),rgba(255,250,241,.78) 58%,rgba(247,234,217,.66));-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.65);box-shadow:0 24px 60px rgba(56,34,15,.28),inset 0 1px 0 rgba(255,255,255,.8)}
 .hero-thumb{opacity:.72;transition:opacity .3s,outline-color .3s;outline:2px solid transparent;outline-offset:2px}
 .hero-thumb[aria-current="true"]{opacity:1;outline-color:#fff}
