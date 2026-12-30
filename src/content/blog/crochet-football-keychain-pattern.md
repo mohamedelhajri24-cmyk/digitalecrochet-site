@@ -4,6 +4,7 @@ description: "Panels, seams and a clean jersey charm: an overview of the footbal
 category: "Crochet Sports"
 date: 2026-12-27
 author: "DigitalCrochet"
+cover: "/assets/site-2026-12-30/football-lifestyle.svg"
 featured: false
 product: "football-crochet-keychains"
 tags: ["crochet pattern","beginner","bag charm"]

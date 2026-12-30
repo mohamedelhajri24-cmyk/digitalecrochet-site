@@ -38,7 +38,7 @@ const schema=[{'@context':'https://schema.org','@type':'WebSite',name:'DigitalCr
 <p class="uppercase tracking-[.25em] text-[11px] sm:text-xs text-reddeep font-bold">DigitalCrochet · Make it yourself</p>
 <h1 class="font-display text-4xl sm:text-6xl text-ink mt-3 leading-[1.05] max-w-3xl">Crochet <em class="text-reddeep italic">patterns</em> — the method to make each piece yourself.</h1>
 <p class="mt-4 text-base sm:text-lg leading-relaxed text-ink/85 max-w-3xl">We sell <strong>step-by-step PDF patterns</strong>, not finished crochet products. Download the pattern instantly, follow the photos and stitch counts, and crochet the keychain, bag charm or home piece with your own hands. Nothing physical ships.</p>
-<div class="flex flex-wrap gap-3 mt-6"><a href={u('/shop/')} class="btn btn-primary">Shop PDF patterns</a><a href={u('/blog/')} class="btn btn-outline">Explore the blog</a></div>
+<div class="flex flex-wrap gap-3 mt-6"><a href={u('/shop/')} class="btn btn-primary">Shop PDF patterns</a><a href="#categories" class="btn btn-outline">Explore collections</a></div>
 <ul class="flex flex-wrap gap-x-5 gap-y-2 mt-5 text-sm font-semibold text-ink/85"><li>✓ Instant PDF download</li><li>✓ Beginner friendly</li><li>✓ Step-by-step photos</li></ul>
 </section>
 <script>
@@ -105,7 +105,7 @@ const schema=[{'@context':'https://schema.org','@type':'WebSite',name:'DigitalCr
 </div></section>
 
 <!-- CATEGORIES (arch) -->
-<section class="max-w-6xl mx-auto px-4 mt-20 sm:mt-24">
+<section id="categories" class="max-w-6xl mx-auto px-4 mt-20 sm:mt-24 scroll-mt-24">
 <p class="text-center uppercase tracking-[.25em] text-xs text-red font-bold">Find your next make</p>
 <h2 class="font-display text-3xl sm:text-4xl text-center text-ink mt-2">Shop by Category</h2>
 <div class="grid grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-5 mt-10">
@@ -150,7 +150,7 @@ const schema=[{'@context':'https://schema.org','@type':'WebSite',name:'DigitalCr
 <p class="uppercase tracking-[.25em] text-xs text-red font-bold">From the magazine</p>
 <h2 class="font-display text-3xl sm:text-4xl text-ink mt-2">Crochet, explained kindly</h2>
 <article class="mt-8 bg-white rounded-[2rem] border border-sand overflow-hidden grid md:grid-cols-2 items-center shadow-sm">
-<img src={u('/assets/site-2026-12-30/book-sleeve-lifestyle.svg')} alt="Coquette crochet book sleeve beside a book, e-reader and tea" width="1200" height="900" class="w-full h-full aspect-[4/3] md:aspect-auto md:min-h-80 object-cover" loading="lazy"/>
+<img src={u('/assets/brand-2026-12-30/blog-hands-editorial.svg')} alt="Hands crocheting with red yarn beside a flower coaster" width="1200" height="900" class="w-full h-full aspect-[4/3] md:aspect-auto md:min-h-80 object-cover" loading="lazy"/>
 <div class="p-8 sm:p-10"><p class="text-xs uppercase tracking-widest text-red font-bold">Featured article</p>
 <h3 class="font-display text-2xl sm:text-3xl mt-2"><a class="hover:text-red" href={u(`/blog/${featured.id}/`)}>{featured.data.title}</a></h3>
 <p class="mt-3 text-ink/80 leading-relaxed">{featured.data.description}</p>
@@ -161,6 +161,29 @@ const schema=[{'@context':'https://schema.org','@type':'WebSite',name:'DigitalCr
 <h3 class="font-display text-xl mt-1 leading-snug"><a class="hover:text-red" href={u(`/blog/${p.id}/`)}>{p.data.title}</a></h3>
 <p class="text-sm mt-2 text-ink/75 leading-relaxed">{p.data.description}</p></article>)}
 </div>
+</section>
+
+<!-- HOW IT WORKS + DIGITAL BENEFITS -->
+<section class="max-w-6xl mx-auto px-4 mt-20 sm:mt-24">
+<p class="text-center uppercase tracking-[.25em] text-xs text-red font-bold">Instant download, explained</p>
+<h2 class="font-display text-3xl sm:text-4xl text-center text-ink mt-2">How buying a pattern works</h2>
+<div class="grid sm:grid-cols-3 gap-4 sm:gap-5 mt-10">
+<article class="bg-white border border-sand rounded-3xl p-6"><p class="font-display text-3xl text-reddeep font-bold">1</p><h3 class="font-display text-lg mt-2">Choose your pattern</h3><p class="text-sm text-ink/75 leading-relaxed mt-1.5">Pick a PDF pattern or bundle. Every page lists level, pages and materials before you buy.</p></article>
+<article class="bg-white border border-sand rounded-3xl p-6"><p class="font-display text-3xl text-reddeep font-bold">2</p><h3 class="font-display text-lg mt-2">Check out on Gumroad</h3><p class="text-sm text-ink/75 leading-relaxed mt-1.5">The Buy button opens secure Gumroad checkout. No account is created on this site, and payment is never taken here.</p></article>
+<article class="bg-white border border-sand rounded-3xl p-6"><p class="font-display text-3xl text-reddeep font-bold">3</p><h3 class="font-display text-lg mt-2">Download &amp; crochet</h3><p class="text-sm text-ink/75 leading-relaxed mt-1.5">Your PDF downloads instantly and by email receipt. Open it on phone, tablet or computer — nothing physical ships.</p></article>
+</div>
+<ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-8 text-sm font-semibold text-ink/85"><li>✓ No shipping, no waiting</li><li>✓ Beginner stitch-by-stitch photos</li><li>✓ Exact stitch counts</li><li>✓ Make it as many times as you like for gifts</li></ul>
+</section>
+
+<!-- INSPIRATION GALLERY: existing images only, no text over images -->
+<section class="max-w-6xl mx-auto px-4 mt-20 sm:mt-24">
+<p class="text-center uppercase tracking-[.25em] text-xs text-red font-bold">Made to be gifted</p>
+<h2 class="font-display text-3xl sm:text-4xl text-center text-ink mt-2">Crochet inspiration</h2>
+<img src={u('/assets/brand-2026-12-30/inspiration-flatlay.svg')} alt="Crochet bag charms, keychains, red yarn and hook on cream linen" width="1280" height="720" class="w-full aspect-[16/9] object-cover rounded-[2rem] mt-10" loading="lazy"/>
+<div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 mt-5">
+{['strawberry-lifestyle','basketball-lifestyle','tennis-lifestyle','flower-coaster-basket-lifestyle','book-sleeve-lifestyle','hanging-wall-basket-lifestyle'].map(n=><img src={u(`/assets/site-2026-12-30/${n}.svg`)} alt="DigitalCrochet crochet make inspiration" width="720" height="900" class="w-full aspect-[4/5] object-cover rounded-3xl" loading="lazy"/>)}
+</div>
+<p class="text-center mt-8"><a href={u('/shop/')} class="btn btn-primary">Shop PDF patterns</a></p>
 </section>
 
 <Faq/>

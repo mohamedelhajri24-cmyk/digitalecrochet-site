@@ -4,6 +4,7 @@ description: "A small tennis charm for players and coaches, with materials and c
 category: "Crochet Gifts"
 date: 2026-12-27
 author: "DigitalCrochet"
+cover: "/assets/site-2026-12-30/tennis-lifestyle.svg"
 featured: false
 product: "crochet-tennis-ball-keychain"
 tags: ["crochet pattern","beginner","bag charm"]

@@ -7,7 +7,7 @@ import {faqs} from '../../data/faq';
 export async function getStaticPaths(){const ps=await getCollection('products');return ps.map(p=>({params:{slug:p.id},props:{p}}))}
 const {p}=Astro.props;const {Content}=await render(p);
 const all=(await getCollection('products')).sort((a,b)=>a.data.sort-b.data.sort);
-const related=all.filter(x=>x.id!==p.id).slice(0,4);
+const related=[...all.filter(x=>x.id!==p.id&&x.data.category===p.data.category),...all.filter(x=>x.id!==p.id&&x.data.category!==p.data.category)].slice(0,4);
 const gallery=(p.data.gallery?.length?p.data.gallery:[p.data.image]).slice(0,3);
 const live=p.data.status==='live'&&p.data.price&&p.data.gumroad;const sale=live?(p.data.price*0.8).toFixed(2):null;
 const captions=['Studio view — the finished make','Stitch detail, up close','In use, styled for gifting'];

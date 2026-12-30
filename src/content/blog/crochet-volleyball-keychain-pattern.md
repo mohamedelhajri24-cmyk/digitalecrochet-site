@@ -4,6 +4,7 @@ description: "Three striped panels become one volleyball charm: the idea behind 
 category: "Crochet Tutorials"
 date: 2026-12-27
 author: "DigitalCrochet"
+cover: "/assets/site-2026-12-30/volleyball-lifestyle.svg"
 featured: false
 product: "crochet-volleyball-keychain"
 tags: ["crochet pattern","beginner","bag charm"]

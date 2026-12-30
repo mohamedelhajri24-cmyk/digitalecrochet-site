@@ -13,17 +13,21 @@ const filters=[['all','All'],['live','Available now'],['bundle','Bundles'],['com
 <p class="mt-3 text-base sm:text-lg text-ink/80 max-w-2xl">These are <strong>PDF patterns — the step-by-step method to crochet each piece yourself</strong>, taught stitch by stitch. Not finished products: you make it with your own hands, and nothing physical ships.</p>
 
 <div class="mt-7 flex flex-col gap-3">
-<label class="text-sm font-semibold">Search patterns
+<label id="search" class="text-sm font-semibold scroll-mt-24">Search patterns
 <input id="q" type="search" class="mt-1.5 w-full sm:w-96 border-2 border-sand focus:border-reddeep outline-none rounded-full px-4 py-2 bg-white text-sm" placeholder="basketball, strawberry, gift…"/></label>
 <div class="flex flex-wrap gap-2" role="group" aria-label="Filter patterns">
 {filters.map(([v,label],i)=><button type="button" data-filter={v} aria-pressed={i===0?'true':'false'} class={`filter-btn btn !min-h-8 !px-3 !py-1 !text-xs ${i===0?'btn-primary':'btn-outline'}`}>{label}</button>)}
+</div>
+<div class="flex flex-wrap gap-3">
+<label class="text-sm font-semibold">Price <select id="price-filter" class="ml-1 border-2 border-sand rounded-full px-3 py-1.5 bg-white text-sm font-normal"><option value="all">All prices</option><option value="under5">Under $5 (with FIRST5)</option><option value="5to10">$5 – $10 (with FIRST5)</option><option value="coming">Coming soon</option></select></label>
+<label class="text-sm font-semibold">Sort <select id="sort" class="ml-1 border-2 border-sand rounded-full px-3 py-1.5 bg-white text-sm font-normal"><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name A–Z</option></select></label>
 </div>
 <p id="count" class="text-xs text-ink/70" aria-live="polite"></p>
 </div>
 
 <h2 class="font-display text-2xl sm:text-3xl mt-10">Available now</h2>
 <div id="grid-live" class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-5">
-{live.map(p=>{const bundle=p.data.category==='Pattern Bundles';return <article data-search={`${p.data.title} ${p.data.category}`.toLowerCase()} data-status="live" data-bundle={bundle?'1':'0'} data-cat={p.data.category} class="bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
+{live.map(p=>{const bundle=p.data.category==='Pattern Bundles';return <article data-search={`${p.data.title} ${p.data.category}`.toLowerCase()} data-status="live" data-bundle={bundle?'1':'0'} data-cat={p.data.category} data-price={p.data.price?(p.data.price*0.8).toFixed(2):''} data-name={p.data.title.toLowerCase()} data-sort={p.data.sort} class="bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
 <a href={u(`/shop/${p.id}/`)} class="block">
 <img src={u(p.data.image)} alt={p.data.title} width="900" height="1125" class="w-full aspect-[4/5] object-cover" loading="lazy"/></a>
 <div class="p-3.5 sm:p-4">
@@ -39,7 +43,7 @@ const filters=[['all','All'],['live','Available now'],['bundle','Bundles'],['com
 <h2 class="font-display text-2xl text-ink/80">Coming soon</h2>
 <p class="text-sm text-ink/70 mt-1">In final review — preview the pattern, not on sale yet.</p>
 <div id="grid-coming" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-5 opacity-90">
-{coming.map(p=><article data-search={`${p.data.title} ${p.data.category}`.toLowerCase()} data-status="coming" data-bundle="0" data-cat={p.data.category} class="bg-white/80 rounded-3xl overflow-hidden border border-sand">
+{coming.map(p=><article data-search={`${p.data.title} ${p.data.category}`.toLowerCase()} data-status="coming" data-bundle="0" data-cat={p.data.category} data-price="" data-name={p.data.title.toLowerCase()} data-sort={p.data.sort} class="bg-white/80 rounded-3xl overflow-hidden border border-sand">
 <a href={u(`/shop/${p.id}/`)} class="block">
 <img src={u(p.data.image)} alt={p.data.title} width="900" height="1125" class="w-full aspect-[4/5] object-cover" loading="lazy"/></a>
 <div class="p-3.5">
@@ -57,12 +61,12 @@ const btns=[...document.querySelectorAll('.filter-btn')] as HTMLButtonElement[];
 const cards=[...document.querySelectorAll('article[data-search]')] as HTMLElement[];
 const count=document.getElementById('count');const empty=document.getElementById('empty');
 const comingSection=document.getElementById('coming-section');
-let filter='all';
+let filter='all';let priceFilter='all';const priceSel=document.getElementById('price-filter') as HTMLSelectElement;const sortSel=document.getElementById('sort') as HTMLSelectElement;
 function apply(){
   const v=q.value.trim().toLowerCase();let shown=0,shownComing=0;
   cards.forEach(c=>{
     const okSearch=!v||(c.dataset.search||'').includes(v);
-    const okFilter=filter==='all'||(filter==='live'&&c.dataset.status==='live')||(filter==='coming'&&c.dataset.status==='coming')||(filter==='bundle'&&c.dataset.bundle==='1')||c.dataset.cat===filter;
+    const pr=c.dataset.price?parseFloat(c.dataset.price):null;const okPrice=priceFilter==='all'||(priceFilter==='under5'&&pr!==null&&pr<5)||(priceFilter==='5to10'&&pr!==null&&pr>=5&&pr<=10)||(priceFilter==='coming'&&pr===null);const okFilter=okPrice&&(filter==='all'||(filter==='live'&&c.dataset.status==='live')||(filter==='coming'&&c.dataset.status==='coming')||(filter==='bundle'&&c.dataset.bundle==='1')||c.dataset.cat===filter);
     const show=okSearch&&okFilter;c.style.display=show?'':'none';
     if(show){shown++;if(c.dataset.status==='coming')shownComing++;}
   });
@@ -71,6 +75,8 @@ function apply(){
   if(empty)empty.classList.toggle('hidden',shown>0);
 }
 q?.addEventListener('input',apply);
+priceSel?.addEventListener('change',()=>{priceFilter=priceSel.value;apply();});
+sortSel?.addEventListener('change',()=>{const v=sortSel.value;['grid-live','grid-coming'].forEach(id=>{const g=document.getElementById(id);if(!g)return;const items=[...g.children] as HTMLElement[];items.sort((a,b)=>{const pa=a.dataset.price?parseFloat(a.dataset.price):999,pb=b.dataset.price?parseFloat(b.dataset.price):999;if(v==='price-asc')return pa-pb;if(v==='price-desc')return pb-pa;if(v==='name')return (a.dataset.name||'').localeCompare(b.dataset.name||'');return (+(a.dataset.sort||99))-(+(b.dataset.sort||99));});items.forEach(i=>g.appendChild(i));});});
 btns.forEach(b=>b.addEventListener('click',()=>{
   filter=b.dataset.filter||'all';
   btns.forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',String(on));x.classList.toggle('btn-primary',on);x.classList.toggle('btn-outline',!on);});

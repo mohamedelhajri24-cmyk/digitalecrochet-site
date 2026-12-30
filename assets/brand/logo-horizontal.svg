@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 565 140" role="img" aria-labelledby="title desc">
+  <title id="title">DigitalCrochet</title>
+  <desc id="desc">DigitalCrochet wordmark beside a red ball of yarn with cream stitch lines.</desc>
+  <defs>
+    <clipPath id="ball-clip">
+      <circle cx="58" cy="66" r="42"/>
+    </clipPath>
+  </defs>
+
+  <!-- Icon: yarn ball with loose trailing thread -->
+  <path d="M91 94 C 106 103, 119 96, 117 83 C 115 72, 102 72, 102 82 C 102 90, 111 91, 114 85"
+        fill="none" stroke="#a60320" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="58" cy="66" r="42" fill="#d90429"/>
+  <g clip-path="url(#ball-clip)" fill="none" stroke-linecap="round">
+    <path d="M10 40 C 38 59, 78 59, 108 35" stroke="#fffaf1" stroke-width="5.5"/>
+    <path d="M8 64 C 38 84, 80 84, 110 59" stroke="#a60320" stroke-width="5.5"/>
+    <path d="M14 90 C 42 108, 76 108, 104 86" stroke="#fffaf1" stroke-width="5.5"/>
+    <path d="M34 18 C 49 48, 49 84, 34 116" stroke="#a60320" stroke-width="4.5" opacity="0.55"/>
+    <path d="M82 18 C 67 48, 67 84, 82 116" stroke="#fffaf1" stroke-width="4.5" opacity="0.75"/>
+  </g>
+  <g stroke="#f7ead9" stroke-width="3.5" stroke-linecap="round">
+    <path d="M45 50 l7 7 M52 50 l-7 7"/>
+    <path d="M69 75 l7 7 M76 75 l-7 7"/>
+  </g>
+
+  <!-- Wordmark: generic serif/sans stacks only, no external fonts -->
+  <text x="142" y="74" font-family="Fraunces, Georgia, 'Times New Roman', serif"
+        font-size="54" font-weight="700" letter-spacing="-0.5">
+    <tspan fill="#38220f">Digital</tspan><tspan fill="#d90429">Crochet</tspan>
+  </text>
+  <text x="145" y="106" font-family="Inter, ui-sans-system, system-ui, -apple-system, 'Segoe UI', sans-serif"
+        font-size="13" font-weight="600" letter-spacing="3.2" fill="#8a5a3b">BEGINNER CROCHET PATTERNS</text>
+</svg>

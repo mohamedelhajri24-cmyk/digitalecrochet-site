@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import {u} from '../data/site';
-const {title,description,canonical,ogImage,schema,ogType='website'}=Astro.props;
+const {title,description,canonical,ogImage='/assets/site-2026-12-30/hero-brand.svg',schema,ogType='website'}=Astro.props;
 const site=Astro.site?.toString().replace(/\/$/,'')||'';
 const org={'@context':'https://schema.org','@type':'Organization',name:'DigitalCrochet',url:site+u('/'),sameAs:['https://www.pinterest.com/digitalecroche/']};
 const schemas=[org,...(schema?(Array.isArray(schema)?schema:[schema]):[])];
@@ -21,11 +21,12 @@ const schemas=[org,...(schema?(Array.isArray(schema)?schema:[schema]):[])];
 <div class="bg-cream text-brown text-center text-[11px] py-1.5 px-3 font-medium border-b border-sand">Use code <strong class="bg-white text-reddeep border border-reddeep/30 px-2 py-0.5 rounded-full">FIRST5</strong> for 20% off every pattern until January 1, 2027</div>
 <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur border-b border-brownlight/40">
 <nav class="max-w-6xl mx-auto flex items-center justify-between px-4 py-2" aria-label="Main">
-<a href={u('/')} class="font-display text-base sm:text-lg font-bold text-ink">Digital<span class="text-reddeep">Crochet</span></a>
+<a href={u('/')} aria-label="DigitalCrochet home"><img src={u('/assets/brand/logo-horizontal.svg')} alt="DigitalCrochet" width="565" height="140" class="h-8 sm:h-9 w-auto"/></a>
 <div class="flex items-center gap-3 sm:gap-5 text-xs font-medium">
-<a class="hover:text-red" href={u('/blog/')}>Blog</a>
+<a class="hover:text-red" href={u('/shop/#search')}>Search</a><a class="hover:text-red" href={u('/blog/')}>Blog</a>
 <a class="hover:text-red hidden sm:inline" href={u('/about/')}>About</a><a class="hover:text-red hidden sm:inline" href={u('/contact/')}>Contact</a>
 <a href={u('/shop/')} class="btn btn-primary !min-h-8 !px-3 !py-1 !text-xs">Shop patterns</a>
+<details class="sm:hidden relative"><summary class="btn btn-outline !min-h-8 !px-3 !py-1 !text-xs cursor-pointer list-none">Menu</summary><div class="absolute right-0 mt-2 w-44 bg-white border border-sand rounded-2xl shadow-xl p-3 space-y-2 text-sm z-50"><a class="block" href={u('/shop/')}>Shop</a><a class="block" href={u('/blog/')}>Blog</a><a class="block" href={u('/about/')}>About</a><a class="block" href={u('/contact/')}>Contact</a><a class="block" href={u('/faq/')}>FAQ</a></div></details>
 </div></nav></header>
 <main><slot/></main>
 <footer id="site-footer" class="bg-ink text-cream mt-24">
@@ -35,7 +36,7 @@ const schemas=[org,...(schema?(Array.isArray(schema)?schema:[schema]):[])];
 <nav class="text-sm space-y-2.5" aria-label="Footer">
 <a class="block hover:text-white" href={u('/shop/')}>Shop patterns</a><a class="block hover:text-white" href={u('/blog/')}>Blog</a>
 <a class="block hover:text-white" href={u('/about/')}>About</a><a class="block hover:text-white" href={u('/contact/')}>Contact</a>
-<a class="block hover:text-white" href={u('/privacy-policy/')}>Privacy policy</a><a class="block hover:text-white" href={u('/terms/')}>Terms</a><a class="block hover:text-white" href={u('/cookie-policy/')}>Cookie policy</a></nav>
+<a class="block hover:text-white" href={u('/faq/')}>FAQ</a><a class="block hover:text-white" href={u('/digital-product-policy/')}>Digital product policy</a><a class="block hover:text-white" href={u('/refund-policy/')}>Refund policy</a><a class="block hover:text-white" href={u('/privacy-policy/')}>Privacy policy</a><a class="block hover:text-white" href={u('/terms/')}>Terms</a><a class="block hover:text-white" href={u('/cookie-policy/')}>Cookie policy</a></nav>
 <div class="text-sm"><p class="font-semibold mb-3">Follow the makes</p>
 <a aria-label="Pinterest @digitalecroche" href="https://www.pinterest.com/digitalecroche/" rel="me noopener" class="btn btn-primary !min-h-8 !px-3.5 !py-1.5 !text-xs">
 <svg width="12" height="12" class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.2 2.6 7.8 6.3 9.3-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.5 1.9 1.9 0 3.3-2 3.3-4.8 0-2.5-1.8-4.3-4.4-4.3-3 0-4.7 2.2-4.7 4.5 0 .9.3 1.9.8 2.4.1.1.1.2.1.3l-.3 1.1c0 .2-.2.2-.4.1-1.2-.6-2-2.3-2-3.8 0-3.1 2.2-5.9 6.5-5.9 3.4 0 6 2.4 6 5.7 0 3.4-2.1 6.1-5.1 6.1-1 0-1.9-.5-2.3-1.1l-.6 2.4c-.2.9-.8 2-1.2 2.6.9.3 1.9.4 2.9.4 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
@@ -43,4 +44,4 @@ Pinterest · @digitalecroche</a>
 <p class="mt-4 opacity-80">New patterns and gift ideas, pinned first.</p></div>
 </div>
 <div class="border-t border-cream/15"><p class="max-w-6xl mx-auto px-4 py-4 text-xs opacity-70">© DigitalCrochet. Digital PDF patterns — instant download via Gumroad. Not finished physical items.</p></div>
-</footer></body></html>
+</footer><script>(function(){if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var els=document.querySelectorAll("main section");els.forEach(function(e){e.classList.add("reveal")});var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("is-in");io.unobserve(x.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)});})();</script></body></html>

@@ -4,6 +4,7 @@ description: "How a mini basketball charm is built, what you need, and how the p
 category: "Crochet Sports"
 date: 2026-12-27
 author: "DigitalCrochet"
+cover: "/assets/site-2026-12-30/basketball-lifestyle.svg"
 featured: false
 product: "crochet-basketball-keychain"
 tags: ["crochet pattern","beginner","bag charm"]

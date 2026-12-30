@@ -4,6 +4,7 @@ description: "White sphere, red seam, secure ring: an overview of the baseball c
 category: "Crochet Patterns"
 date: 2026-12-27
 author: "DigitalCrochet"
+cover: "/assets/site-2026-12-30/baseball-lifestyle.svg"
 featured: false
 product: "crochet-baseball-keychain"
 tags: ["crochet pattern","beginner","bag charm"]
