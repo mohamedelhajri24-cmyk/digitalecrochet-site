@@ -269,3 +269,19 @@ img.whole-img.rounded-3xl{aspect-ratio:720/1024;object-fit:cover;width:100%;disp
    #related-products or footer enters viewport; extra bottom room + safe area. */
 #related-products{padding-bottom:1.5rem}
 .sticky-buy{padding-bottom:env(safe-area-inset-bottom)}
+/* Landing layout (user clarification): PC images LEFT, Buy/Add + little
+   text RIGHT (title centered in column, subtitle/text left-aligned);
+   phone stacked images first, then title/text/buttons below. */
+.landing-copy{text-align:left}
+.landing-copy .landing-title{text-align:center}
+@media(min-width:1024px){
+ .landing-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:3rem;align-items:start}
+ .landing-grid>[data-gallery]{grid-column:1;grid-row:1}
+ .landing-copy{grid-column:2;grid-row:1;position:sticky;top:7rem}
+ .landing-inside{max-width:48rem}
+}
+@media(max-width:1023px){
+ .landing-grid{display:flex;flex-direction:column}
+ .landing-grid>[data-gallery]{order:1;width:100%}
+ .landing-copy{order:2;width:100%}
+}

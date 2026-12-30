@@ -113,14 +113,16 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
 <li class="bg-white border border-sand rounded-full px-2.5 py-1.5">English</li>
 <li class="bg-cream border border-reddeep/25 text-reddeep rounded-full px-2.5 py-1.5">{live?'Instant PDF':'Coming soon'}</li>
 </ul>
+</div>
+</div>
+<section class="landing-inside mt-10" aria-label="What is inside the PDF">
 <h2 class="font-display text-2xl mt-7">Inside</h2>
 <ul class="mt-2.5 space-y-1.5 text-[15px] text-ink/85">
 {included.map(item=><li>✓ {item}</li>)}
 </ul>
 <p class="text-sm text-ink/70 mt-4"><strong class="text-ink">You need:</strong> {p.data.materials}.</p>
 {isBundle&&<p class="text-sm font-semibold text-reddeep mt-3">Football + mini jersey · Tennis · Volleyball · Basketball</p>}
-</div>
-</div>
+</section>
 <section class="max-w-3xl mx-auto mt-12" aria-label="Questions">
 {productFaqs.map(f=><details class="bg-white border border-sand rounded-2xl px-5 py-1 mt-2.5">
 <summary class="font-display text-lg cursor-pointer min-h-11 flex items-center">{f.q}</summary>
