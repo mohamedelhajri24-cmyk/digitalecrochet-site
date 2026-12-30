@@ -1,5 +1,17 @@
 @import "tailwindcss";
-@theme{--color-ivory:#fbf6ec;--color-cream:#f3e9d7;--color-burgundy:#5b1220;--color-wine:#7a1e2e;--color-gold:#c9962e;--color-forest:#173f2c;--color-ink:#2b2118}
-body{background:var(--color-ivory);color:var(--color-ink);font-family:ui-sans-system,system-ui,sans-serif}
-.font-display{font-family:Georgia,'Times New Roman',serif}
-.prose p{margin:1em 0;line-height:1.8}.prose h2{font-family:Georgia,serif;font-size:1.7rem;margin:1.4em 0 .5em;color:var(--color-burgundy)}.prose h3{font-weight:700;margin:1.2em 0 .4em}.prose ul{list-style:disc;padding-left:1.4em;line-height:1.8}
+@theme{
+ --color-red:#e8112d; --color-redbright:#ff1e2d; --color-reddeep:#b30d24;
+ --color-ivory:#fffaf1; --color-cream:#f7ead9; --color-sand:#efe0cb;
+ --color-brown:#8a5a3b; --color-brownlight:#c39a72; --color-ink:#38220f;
+ /* legacy aliases remapped to the red identity so older pages re-skin too */
+ --color-burgundy:#c40f27; --color-wine:#e8112d; --color-gold:#c39a72; --color-forest:#4a2c17;
+}
+html{scroll-behavior:smooth}
+body{background:var(--color-ivory);color:var(--color-ink);font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif}
+.font-display{font-family:Georgia,"Times New Roman",serif}
+img{object-fit:cover}
+.arch{border-radius:999px 999px 1.25rem 1.25rem}
+.prose p{margin:1em 0;line-height:1.8}
+.prose h2{font-family:Georgia,serif;font-size:1.7rem;margin:1.4em 0 .5em;color:var(--color-reddeep)}
+.prose h3{font-weight:700;margin:1.2em 0 .4em}
+.prose ul{list-style:disc;padding-left:1.4em;line-height:1.8}

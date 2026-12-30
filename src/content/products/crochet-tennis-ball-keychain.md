@@ -3,7 +3,8 @@ title: "Crochet Tennis Ball Keychain"
 description: "A tennis ball keychain and bag charm PDF pattern with clear photo checkpoints."
 price: 5.99
 category: "Sports Charms"
-image: "/images/products/tennis-hero.jpg"
+image: "/assets/tennis-hero.jpg"
+gallery: ["/assets/tennis-hero.jpg", "/assets/tennis-inside.jpg", "/assets/tennis-life.jpg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/yoivhl?wanted=true"
 level: "Beginner"
 pages: "12 pages"

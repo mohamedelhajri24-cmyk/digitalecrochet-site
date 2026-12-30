@@ -2,7 +2,7 @@
 title: "Crochet Strawberry Bag Charm Pattern for Beginners"
 description: "A faceless strawberry charm for bags and keys, with shaping and attachment overview."
 category: "Crochet Accessories"
-cover: "/images/blog/featured-strawberry-hands.webp"
+cover: "/assets/hands-craft.svg"
 date: 2026-12-27
 author: "DigitalCrochet"
 featured: true
