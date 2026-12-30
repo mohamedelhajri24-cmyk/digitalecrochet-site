@@ -296,3 +296,8 @@ img.whole-img.rounded-3xl{aspect-ratio:720/1024;object-fit:cover;width:100%;disp
 .product-card .btn,.shop-card .btn{height:42px!important;min-height:42px!important;max-height:42px;padding:.35rem .4rem!important;font-size:.7rem!important;line-height:1.1;flex:1 1 0!important;align-self:flex-start;white-space:normal}
 .product-card div:has(>.btn),.shop-card div:has(>.btn){flex-wrap:nowrap!important;align-items:flex-start;padding-top:.55rem!important}
 @media(min-width:640px){.product-card h3,.shop-card h3{font-size:1rem!important}.product-card .card-benefit,.shop-card .card-benefit{font-size:.74rem}}
+/* 2026-12-30 user: remove round-head/dome arch shapes. Category frames
+   sharp rectangles right angles, exact fill; landing gallery rounded and
+   circular logo/icon buttons intentionally kept. */
+.arch,.category-card,.category-card>span:first-child{border-radius:0!important}
+.category-card>span:first-child{border:1.5px solid var(--glass-border)!important;box-shadow:0 10px 26px rgba(56,34,15,.16)}

@@ -2,8 +2,8 @@
 title: "Crochet Mini Backpack Earbud & Lip Balm Pouch"
 description: "Crochet mini backpack pouch pattern (coming soon): a bow mini-backpack for earbuds and lip balm in a 15-page beginner PDF, currently in review."
 category: "Cozy Reading & Bags"
-image: "/assets/frame-fit-2026-12-30/mini-backpack-frame.svg"
-gallery: ["/assets/frame-fit-2026-12-30/mini-backpack-frame.svg", "/assets/site-2026-12-30/mini-backpack-detail.svg", "/assets/site-2026-12-30/mini-backpack-lifestyle.svg"]
+image: "/assets/vibrant-frame-2026-12-30/crochet-mini-backpack-pouch/hero.svg"
+gallery: ["/assets/vibrant-frame-2026-12-30/crochet-mini-backpack-pouch/hero.svg", "/assets/vibrant-frame-2026-12-30/crochet-mini-backpack-pouch/detail.svg", "/assets/vibrant-frame-2026-12-30/crochet-mini-backpack-pouch/lifestyle.svg"]
 level: "Beginner"
 pages: "15 pages"
 materials: "Cotton yarn in pink, crochet hook, gold clasp, button, yarn needle"
