@@ -124,8 +124,7 @@ const sale=(price:number)=>(price*0.8).toFixed(2);
 <h3 class="font-display text-lg sm:text-xl mt-1.5 leading-snug"><a class="hover:text-reddeep" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
 {p.data.price&&<p class="mt-2.5 flex flex-wrap items-baseline gap-x-2">
 <span class="font-bold text-reddeep text-lg">${sale(p.data.price)}</span>
-<span class="text-sm text-ink/75 line-through">${p.data.price.toFixed(2)}</span>
-<span class="badge bg-reddeep text-white !text-[10px]">−20% FIRST5</span></p>}
+<span class="text-sm text-ink/75 line-through">${p.data.price.toFixed(2)}</span></p>}
 <p class="card-benefit">{benefitBySlug[p.id]}</p>
 <div class="flex flex-wrap gap-2 mt-auto pt-4"><a href={u(`/shop/${p.id}/`)} class="btn btn-primary flex-1 sm:flex-none">View pattern</a><button type="button" class="btn btn-outline add-cart-btn flex-1 sm:flex-none" data-add-cart data-id={p.id} data-title={p.data.title} data-price={p.data.price.toFixed(2)} data-sale={sale(p.data.price)} data-image={u(p.data.image)} data-gumroad={p.data.gumroad} aria-label={`Add ${p.data.title} to cart`}>Add to cart</button></div>
 </div></article>)}

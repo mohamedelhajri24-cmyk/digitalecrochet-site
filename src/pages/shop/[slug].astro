@@ -96,11 +96,12 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
 <p class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
 <span class="font-display text-4xl font-bold text-reddeep">${sale}</span>
 <span class="text-base text-ink/70 line-through">${p.data.price.toFixed(2)}</span>
-<span class="badge bg-reddeep text-white">−20% FIRST5</span></p>
+</p>
 {isBundle&&<p class="mt-1.5 text-sm font-bold text-reddeep">4 patterns · {totalPages} pages · ${individualTotal.toFixed(2)} separately</p>}
-<div class="flex flex-wrap gap-2.5 mt-4"><a id="primary-buy" href={p.data.gumroad} rel="noopener" class="btn btn-primary flex-1 sm:flex-none !min-h-12 !px-7 !text-base">Buy PDF — ${sale}</a><button type="button" class="btn btn-outline add-cart-btn flex-1 sm:flex-none !min-h-12 !px-6 !text-base" data-add-cart data-id={p.id} data-title={p.data.title} data-price={p.data.price.toFixed(2)} data-sale={sale} data-image={u(gallery[0])} data-gumroad={p.data.gumroad} aria-label={`Add ${p.data.title} to cart`}>Add to cart</button></div>
+<p class="mt-3"><span class="badge bg-reddeep text-white">−20% FIRST5</span> <span class="text-[13px] font-semibold text-reddeep">until January 1, 2027</span></p>
+<div class="flex flex-wrap gap-2.5 mt-2.5"><a id="primary-buy" href={p.data.gumroad} rel="noopener" class="btn btn-primary flex-1 sm:flex-none !min-h-12 !px-7 !text-base">Buy PDF — ${sale}</a><button type="button" class="btn btn-outline add-cart-btn flex-1 sm:flex-none !min-h-12 !px-6 !text-base" data-add-cart data-id={p.id} data-title={p.data.title} data-price={p.data.price.toFixed(2)} data-sale={sale} data-image={u(gallery[0])} data-gumroad={p.data.gumroad} aria-label={`Add ${p.data.title} to cart`}>Add to cart</button></div>
 <p class="text-[13px] text-ink/70 mt-2.5">Instant download via Gumroad · enter FIRST5 · nothing ships</p>
-<p class="card-benefit !text-sm mt-2">{benefitBySlug[p.id]} Code FIRST5 ends January 1, 2027.</p>
+<p class="card-benefit !text-sm mt-2">{benefitBySlug[p.id]}</p>
 <ul class="flex flex-wrap gap-2 mt-3 text-[11px] font-bold" aria-label="Why buy this pattern">
 <li class="trust-chip">⚡ Instant PDF download</li>
 <li class="trust-chip">📸 Step-by-step photos</li>
@@ -136,7 +137,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
 <div class="p-3.5 flex flex-col flex-1">
 <p class="text-[10px] uppercase tracking-widest text-brown font-bold">{r.data.category}</p>
 <h3 class="font-display text-sm sm:text-base leading-snug mt-1"><a class="hover:text-red" href={u(`/shop/${r.id}/`)}>{r.data.title}</a></h3>
-{r.data.status==='live'&&r.data.price?<p class="font-bold text-reddeep mt-1.5 text-sm">${(r.data.price*0.8).toFixed(2)} <span class="text-xs font-normal text-ink/60 line-through">${r.data.price.toFixed(2)}</span> <span class="badge bg-reddeep text-white !text-[10px]">−20% FIRST5</span></p>
+{r.data.status==='live'&&r.data.price?<p class="font-bold text-reddeep mt-1.5 text-sm">${(r.data.price*0.8).toFixed(2)} <span class="text-xs font-normal text-ink/60 line-through">${r.data.price.toFixed(2)}</span></p>
 <p class="card-benefit">{benefitBySlug[r.id]}</p>:<p class="font-bold text-brown mt-1.5 mb-2.5 text-sm">Coming soon</p>}
 {r.data.status==='live'&&r.data.price&&r.data.gumroad?<div class="flex gap-2 mt-auto pt-3"><a href={u(`/shop/${r.id}/`)} class="btn btn-primary flex-1 !min-h-11 !px-2 !text-xs">View</a><button type="button" class="btn btn-outline add-cart-btn flex-1 !min-h-11 !px-2 !text-xs" data-add-cart data-id={r.id} data-title={r.data.title} data-price={r.data.price.toFixed(2)} data-sale={(r.data.price*0.8).toFixed(2)} data-image={u(r.data.image)} data-gumroad={r.data.gumroad} aria-label={`Add ${r.data.title} to cart`}>Add to cart</button></div>:<a href={u(`/shop/${r.id}/`)} class="btn btn-outline w-full mt-auto !min-h-11 !text-xs">View pattern</a>}
 </div></article>)}
