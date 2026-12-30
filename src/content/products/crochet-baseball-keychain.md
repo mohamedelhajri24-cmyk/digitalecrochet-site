@@ -3,13 +3,15 @@ title: "Crochet Baseball Keychain"
 description: "A baseball keychain and bag charm PDF pattern with stitched seam detail for beginners."
 price: 5.99
 category: "Sports Charms"
-image: "/assets/baseball-hero.jpg"
-gallery: ["/assets/baseball-hero.jpg", "/assets/baseball-inside.jpg", "/assets/baseball-life.jpg"]
+image: "/assets/site-2026-12-30/baseball-studio.svg"
+gallery: ["/assets/site-2026-12-30/baseball-studio.svg", "/assets/site-2026-12-30/baseball-detail.svg", "/assets/site-2026-12-30/baseball-lifestyle.svg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/fjcvtf?wanted=true"
 level: "Beginner"
 pages: "12 pages"
 materials: "Cotton yarn, crochet hook, stuffing, keyring or clasp, yarn needle"
 featured: true
+status: "live"
+sort: 6
 ---
 
 ## What is included

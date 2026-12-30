@@ -1,17 +1,32 @@
 @import "tailwindcss";
 @theme{
- --color-red:#e8112d; --color-redbright:#ff1e2d; --color-reddeep:#b30d24;
+ --color-red:#d90429; --color-redbright:#ff1e2d; --color-reddeep:#a60320;
  --color-ivory:#fffaf1; --color-cream:#f7ead9; --color-sand:#efe0cb;
  --color-brown:#8a5a3b; --color-brownlight:#c39a72; --color-ink:#38220f;
  /* legacy aliases remapped to the red identity so older pages re-skin too */
  --color-burgundy:#c40f27; --color-wine:#e8112d; --color-gold:#c39a72; --color-forest:#4a2c17;
 }
 html{scroll-behavior:smooth}
-body{background:var(--color-ivory);color:var(--color-ink);font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif}
-.font-display{font-family:Georgia,"Times New Roman",serif}
+body{background:var(--color-ivory);color:var(--color-ink);font-family:"Inter",ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif}
+.font-display{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-optical-sizing:auto}
 img{object-fit:cover}
 .arch{border-radius:999px 999px 1.25rem 1.25rem}
 .prose p{margin:1em 0;line-height:1.8}
-.prose h2{font-family:Georgia,serif;font-size:1.7rem;margin:1.4em 0 .5em;color:var(--color-reddeep)}
+.prose h2{font-family:"Fraunces",Georgia,serif;font-size:1.7rem;margin:1.4em 0 .5em;color:var(--color-reddeep)}
 .prose h3{font-weight:700;margin:1.2em 0 .4em}
 .prose ul{list-style:disc;padding-left:1.4em;line-height:1.8}
+
+/* compact professional controls (2026-12-30): smaller buttons/icons, AA contrast */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.5rem;padding:.5rem 1.05rem;border-radius:999px;font-size:.875rem;font-weight:600;line-height:1.2;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--color-redbright);outline-offset:2px}
+.btn-primary{background:var(--color-reddeep);color:#fff;box-shadow:0 8px 20px rgba(166,3,32,.22)}
+.btn-primary:hover{background:#7f0218;color:#fff}
+.btn-outline{background:#fff;color:var(--color-reddeep);border:1.5px solid var(--color-reddeep)}
+.btn-outline:hover{background:var(--color-reddeep);color:#fff}
+.btn-light{background:#fff;color:var(--color-reddeep)}
+.btn-light:hover{background:var(--color-cream);color:#7f0218}
+.btn-dark{background:var(--color-ink);color:var(--color-cream)}
+.btn-dark:hover{background:var(--color-reddeep);color:#fff}
+.icon-sm{width:14px;height:14px;flex:none}
+.badge{display:inline-flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:700;letter-spacing:.04em;padding:.28rem .6rem;border-radius:999px}

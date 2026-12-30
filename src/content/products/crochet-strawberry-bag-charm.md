@@ -3,13 +3,15 @@ title: "Crochet Strawberry Bag Charm"
 description: "A faceless strawberry bag charm PDF pattern with leafy top and secure clasp attachment."
 price: 5.99
 category: "Fruit Charms"
-image: "/assets/strawberry-hero.jpg"
-gallery: ["/assets/strawberry-hero.jpg", "/assets/strawberry-inside.jpg", "/assets/strawberry-life.jpg"]
+image: "/assets/site-2026-12-30/strawberry-studio.svg"
+gallery: ["/assets/site-2026-12-30/strawberry-studio.svg", "/assets/site-2026-12-30/strawberry-detail.svg", "/assets/site-2026-12-30/strawberry-lifestyle.svg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/nzwnnk?wanted=true"
 level: "Beginner"
 pages: "12 pages"
 materials: "Cotton yarn, crochet hook, stuffing, keyring or clasp, yarn needle"
 featured: true
+status: "live"
+sort: 1
 ---
 
 ## What is included

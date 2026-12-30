@@ -3,13 +3,15 @@ title: "Crochet Basketball Keychain"
 description: "A beginner-friendly basketball keychain and bag charm PDF pattern with step-by-step photos."
 price: 5.99
 category: "Sports Charms"
-image: "/assets/basketball-hero.jpg"
-gallery: ["/assets/basketball-hero.jpg", "/assets/basketball-inside.jpg", "/assets/basketball-life.jpg"]
+image: "/assets/site-2026-12-30/basketball-studio.svg"
+gallery: ["/assets/site-2026-12-30/basketball-studio.svg", "/assets/site-2026-12-30/basketball-detail.svg", "/assets/site-2026-12-30/basketball-lifestyle.svg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/qnyfpw?wanted=true"
 level: "Beginner"
 pages: "23 pages"
 materials: "Cotton yarn, crochet hook, stuffing, keyring or clasp, yarn needle"
 featured: true
+status: "live"
+sort: 2
 ---
 
 ## What is included

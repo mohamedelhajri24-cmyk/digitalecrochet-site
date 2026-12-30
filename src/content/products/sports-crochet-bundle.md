@@ -3,13 +3,15 @@ title: "Sports Crochet Keychain Patterns Bundle"
 description: "Four sports keychain PDF patterns together: football, tennis, volleyball and basketball."
 price: 9.99
 category: "Bundles"
-image: "/assets/basketball-hero.jpg"
-gallery: ["/assets/basketball-hero.jpg", "/assets/football-hero.jpg", "/assets/tennis-hero.jpg"]
+image: "/assets/site-2026-12-30/sports-bundle-studio.svg"
+gallery: ["/assets/site-2026-12-30/sports-bundle-studio.svg", "/assets/site-2026-12-30/sports-bundle-detail.svg", "/assets/site-2026-12-30/sports-bundle-lifestyle.svg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/vcktop?wanted=true"
 level: "Beginner"
 pages: "4 PDF patterns"
 materials: "Cotton yarn, crochet hook, stuffing, keyring or clasp, yarn needle"
 featured: true
+status: "live"
+sort: 7
 ---
 
 ## What is included

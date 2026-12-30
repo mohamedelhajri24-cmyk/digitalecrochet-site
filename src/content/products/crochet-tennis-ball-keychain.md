@@ -3,13 +3,15 @@ title: "Crochet Tennis Ball Keychain"
 description: "A tennis ball keychain and bag charm PDF pattern with clear photo checkpoints."
 price: 5.99
 category: "Sports Charms"
-image: "/assets/tennis-hero.jpg"
-gallery: ["/assets/tennis-hero.jpg", "/assets/tennis-inside.jpg", "/assets/tennis-life.jpg"]
+image: "/assets/site-2026-12-30/tennis-studio.svg"
+gallery: ["/assets/site-2026-12-30/tennis-studio.svg", "/assets/site-2026-12-30/tennis-detail.svg", "/assets/site-2026-12-30/tennis-lifestyle.svg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/yoivhl?wanted=true"
 level: "Beginner"
 pages: "12 pages"
 materials: "Cotton yarn, crochet hook, stuffing, keyring or clasp, yarn needle"
 featured: true
+status: "live"
+sort: 4
 ---
 
 ## What is included

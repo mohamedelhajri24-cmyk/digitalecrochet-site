@@ -3,13 +3,15 @@ title: "Crochet Volleyball Keychain"
 description: "A volleyball keychain PDF pattern built from three interlocking striped panels."
 price: 5.99
 category: "Sports Charms"
-image: "/assets/volleyball-hero.jpg"
-gallery: ["/assets/volleyball-hero.jpg", "/assets/volleyball-inside.jpg", "/assets/volleyball-life.jpg"]
+image: "/assets/site-2026-12-30/volleyball-studio.svg"
+gallery: ["/assets/site-2026-12-30/volleyball-studio.svg", "/assets/site-2026-12-30/volleyball-detail.svg", "/assets/site-2026-12-30/volleyball-lifestyle.svg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/dveey?wanted=true"
 level: "Beginner"
 pages: "12 pages"
 materials: "Cotton yarn, crochet hook, stuffing, keyring or clasp, yarn needle"
 featured: true
+status: "live"
+sort: 5
 ---
 
 ## What is included

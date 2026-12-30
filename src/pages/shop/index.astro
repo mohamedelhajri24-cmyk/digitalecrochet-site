@@ -1,8 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';import {getCollection} from 'astro:content';import {u} from '../../data/site';
-const products=await getCollection('products');
+const products=(await getCollection('products')).sort((a,b)=>a.data.sort-b.data.sort);
 ---
-<Base title="Shop Crochet PDF Patterns — Keychains & Bag Charms | DigitalCrochet" description="Beginner-friendly crochet PDF patterns: sports keychains and strawberry bag charms. Instant download via Gumroad, 20% off with code FIRST5 until January 1, 2027." ogImage="/assets/strawberry-hero.jpg">
+<Base title="Shop Crochet PDF Patterns — Keychains & Bag Charms | DigitalCrochet" description="Beginner-friendly crochet PDF patterns: sports keychains and strawberry bag charms. Instant download via Gumroad, 20% off with code FIRST5 until January 1, 2027." ogImage="/assets/site-2026-12-30/strawberry-studio.svg">
 <section class="max-w-6xl mx-auto px-4 pt-10 sm:pt-14">
 <p class="uppercase tracking-[.25em] text-xs text-red font-bold">Instant-download PDFs</p>
 <h1 class="font-display text-4xl sm:text-5xl text-ink mt-2">Shop patterns</h1>
@@ -12,14 +12,14 @@ const products=await getCollection('products');
 <div id="grid" class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-9">
 {products.map(p=><article data-search={`${p.data.title} ${p.data.category}`.toLowerCase()} class="bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
 <a href={u(`/shop/${p.id}/`)} class="relative block">
-<span class="absolute top-3 left-3 z-10 bg-red text-white text-[11px] font-bold px-2.5 py-1 rounded-full">−20% FIRST5</span>
+{p.data.status==='live'?<span class="badge absolute top-2.5 left-2.5 z-10 bg-reddeep text-white">−20% FIRST5</span>:<span class="badge absolute top-2.5 left-2.5 z-10 bg-ink text-cream">COMING SOON</span>}
 <img src={u(p.data.image)} alt={p.data.title} width="900" height="1125" class="w-full aspect-[4/5] object-cover" loading="lazy"/></a>
 <div class="p-4 sm:p-5">
 <p class="text-[11px] uppercase tracking-widest text-brown font-bold">{p.data.category}</p>
 <h2 class="font-display text-base sm:text-xl mt-1 leading-snug"><a class="hover:text-red" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h2>
 <p class="text-sm mt-2 text-ink/75 leading-relaxed hidden sm:block">{p.data.description}</p>
-<p class="mt-3"><span class="font-bold text-red text-lg">${(p.data.price*0.8).toFixed(2)}</span> <span class="line-through text-ink/50 text-sm">${p.data.price.toFixed(2)}</span></p>
-<a href={u(`/shop/${p.id}/`)} class="inline-block mt-3 bg-red hover:bg-reddeep text-white px-5 py-2.5 rounded-full text-sm font-semibold">View pattern</a>
+{p.data.status==='live'&&p.data.price?<p class="mt-3"><span class="font-bold text-reddeep text-base">${(p.data.price*0.8).toFixed(2)}</span> <span class="line-through text-ink/50 text-sm">${p.data.price.toFixed(2)}</span> <span class="text-[11px] text-ink/60">digital PDF</span></p>:<p class="mt-3 text-sm font-semibold text-brown">In final review — not on sale yet</p>}
+<a href={u(`/shop/${p.id}/`)} class="inline-block mt-3 btn btn-primary !min-h-9 !px-4 !py-1.5 !text-[13px]">View pattern</a>
 </div></article>)}
 </div></section>
 <script>const q=document.getElementById('q');q?.addEventListener('input',()=>{const v=(q as HTMLInputElement).value.toLowerCase();document.querySelectorAll('#grid article').forEach(a=>{(a as HTMLElement).style.display=(a as HTMLElement).dataset.search?.includes(v)?'':'none'})});</script>

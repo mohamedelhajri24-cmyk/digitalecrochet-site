@@ -7,12 +7,12 @@ const {p}=Astro.props;const {Content}=await render(p);
 const all=await getCollection('products');
 const related=all.filter(x=>x.id!==p.id).slice(0,3);
 const gallery=p.data.gallery?.length?p.data.gallery:[p.data.image];
-const sale=(p.data.price*0.8).toFixed(2);
-const captions=['The finished make','Inside the PDF pattern','In use, on the bag'];
+const live=p.data.status==='live'&&p.data.price&&p.data.gumroad;const sale=live?(p.data.price*0.8).toFixed(2):null;
+const captions=['Studio view — the finished make','Stitch detail, up close','In use, styled for gifting'];
 const schema={'@context':'https://schema.org','@type':'Product',name:p.data.title,description:p.data.description,
  image:gallery.map(g=>'https://mohamedelhajri24-cmyk.github.io'+u(g)),
  brand:{'@type':'Brand',name:'DigitalCrochet'},category:p.data.category,
- offers:{'@type':'Offer',price:p.data.price.toFixed(2),priceCurrency:'USD',availability:'https://schema.org/InStock',url:p.data.gumroad,itemCondition:'https://schema.org/NewCondition'}};
+ offers:live?{'@type':'Offer',price:p.data.price.toFixed(2),priceCurrency:'USD',availability:'https://schema.org/InStock',url:p.data.gumroad,itemCondition:'https://schema.org/NewCondition'}:{'@type':'Offer',priceCurrency:'USD',availability:'https://schema.org/PreOrder'}};
 const faq={'@context':'https://schema.org','@type':'FAQPage',mainEntity:[
  {'@type':'Question',name:'Is this suitable for a beginner?',acceptedAnswer:{'@type':'Answer',text:'Yes. The pattern assumes basic stitches and explains each stage in order, with photo checkpoints so you can catch a mistake early.'}},
  {'@type':'Question',name:'How do I receive the pattern?',acceptedAnswer:{'@type':'Answer',text:'Checkout is completed on Gumroad and the PDF is delivered as an instant download.'}},
@@ -26,7 +26,7 @@ const faq={'@context':'https://schema.org','@type':'FAQPage',mainEntity:[
 <!-- Gallery: three strongest marketing images, each filling its frame -->
 <div>
 <figure class="relative">
-<span class="absolute top-4 left-4 z-10 bg-red text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">20% OFF · FIRST5</span>
+{live?<span class="badge absolute top-3 left-3 z-10 bg-reddeep text-white shadow">20% OFF · FIRST5</span>:<span class="badge absolute top-3 left-3 z-10 bg-ink text-cream shadow">COMING SOON</span>}
 <img src={u(gallery[0])} alt={`${p.data.title} — ${captions[0].toLowerCase()}`} width="900" height="1125" class="w-full aspect-[4/5] object-cover rounded-[2rem] shadow-xl" loading="eager" fetchpriority="high"/>
 </figure>
 <div class="grid grid-cols-2 gap-4 mt-4">
@@ -41,16 +41,21 @@ const faq={'@context':'https://schema.org','@type':'FAQPage',mainEntity:[
 <p class="text-xs uppercase tracking-[.25em] text-red font-bold">{p.data.category} · PDF pattern</p>
 <h1 class="font-display text-4xl sm:text-5xl text-ink leading-[1.08] mt-3">{p.data.title}</h1>
 <p class="mt-4 text-lg leading-relaxed text-ink/80">{p.data.description}</p>
-<p class="mt-6 flex flex-wrap items-baseline gap-x-3">
-<span class="font-display text-4xl font-bold text-red">${sale}</span>
-<span class="text-lg text-ink/50 line-through">${p.data.price.toFixed(2)}</span>
-<span class="bg-cream text-brown text-xs font-bold px-2.5 py-1 rounded-full">with code FIRST5 · until Jan 1, 2027</span>
+<p class="mt-4"><span class="badge bg-cream text-reddeep border border-reddeep/30">Digital PDF pattern — nothing ships</span></p>
+{live?<>
+<p class="mt-5 flex flex-wrap items-baseline gap-x-3">
+<span class="font-display text-3xl font-bold text-reddeep">${sale}</span>
+<span class="text-base text-ink/50 line-through">${p.data.price.toFixed(2)}</span>
+<span class="bg-cream text-brown text-[11px] font-bold px-2 py-1 rounded-full">with code FIRST5 · until Jan 1, 2027</span>
 </p>
-<p class="text-sm text-ink/60 mt-1">USD · instant PDF download via Gumroad</p>
-
-<a href={p.data.gumroad} rel="noopener" class="block text-center mt-7 bg-red hover:bg-reddeep text-white text-lg font-bold px-8 py-4 rounded-full shadow-xl shadow-red/25">Buy the PDF pattern — ${sale} with FIRST5</a>
-<p class="text-center text-sm text-ink/60 mt-3">Secure checkout on Gumroad · download starts instantly after payment</p>
-
+<p class="text-[13px] text-ink/60 mt-1">USD · instant PDF download via Gumroad · taxes may apply at checkout</p>
+<a href={p.data.gumroad} rel="noopener" class="btn btn-primary w-full mt-6 !min-h-11 !text-[15px]">Buy the PDF pattern — ${sale} with FIRST5</a>
+<p class="text-center text-[13px] text-ink/60 mt-2.5">Secure checkout on Gumroad · enter <button type="button" class="font-bold text-reddeep underline underline-offset-2" onclick="navigator.clipboard&&navigator.clipboard.writeText('FIRST5');this.textContent='FIRST5 copied'">FIRST5</button> at checkout · download starts instantly</p>
+</>:<>
+<p class="mt-5 font-display text-2xl text-reddeep">Coming soon</p>
+<p class="text-[13px] text-ink/60 mt-1">In final review — not on sale yet, so there is no price or checkout for this pattern today.</p>
+<a href="https://www.pinterest.com/digitalecroche/" rel="me noopener" class="btn btn-outline w-full mt-6 !min-h-11 !text-[15px]">See it first on Pinterest</a>
+</>}
 <dl class="mt-8 grid grid-cols-2 gap-4 text-sm">
 <div class="bg-white border border-sand rounded-2xl p-4"><dt class="font-bold text-brown text-xs uppercase tracking-wider">Skill level</dt><dd class="mt-1">{p.data.level}</dd></div>
 <div class="bg-white border border-sand rounded-2xl p-4"><dt class="font-bold text-brown text-xs uppercase tracking-wider">Format</dt><dd class="mt-1">PDF · {p.data.pages}</dd></div>
@@ -76,20 +81,21 @@ const faq={'@context':'https://schema.org','@type':'FAQPage',mainEntity:[
 {related.map(r=><article class="bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-lg transition">
 <a href={u(`/shop/${r.id}/`)}><img src={u(r.data.image)} alt={r.data.title} width="900" height="1125" class="w-full aspect-[4/5] object-cover" loading="lazy"/></a>
 <div class="p-4"><h3 class="font-display text-base sm:text-lg leading-snug"><a class="hover:text-red" href={u(`/shop/${r.id}/`)}>{r.data.title}</a></h3>
-<p class="font-bold text-red mt-1.5">${r.data.price.toFixed(2)} <span class="text-xs font-normal text-ink/60">instant PDF</span></p></div></article>)}
+{r.data.status==='live'&&r.data.price?<p class="font-bold text-reddeep mt-1.5">${r.data.price.toFixed(2)} <span class="text-xs font-normal text-ink/60">instant PDF</span></p>:<p class="font-bold text-brown mt-1.5 text-sm">Coming soon</p>}</div></article>)}
 </div>
 </section>
 </section>
 
+{live&&<>
 <!-- Sticky buy bar -->
 <div class="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-sand shadow-[0_-8px_30px_rgba(56,34,15,.12)]">
-<div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3 sm:gap-5">
-<img src={u(p.data.image)} alt="" width="96" height="96" class="hidden sm:block w-12 h-12 rounded-xl object-cover"/>
+<div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center gap-3 sm:gap-4">
+<img src={u(p.data.image)} alt="" width="96" height="96" class="hidden sm:block w-10 h-10 rounded-lg object-cover"/>
 <div class="min-w-0 flex-1">
 <p class="font-display font-bold truncate">{p.data.title}</p>
 <p class="text-sm"><span class="font-bold text-red">${sale}</span> <span class="line-through text-ink/50">${p.data.price.toFixed(2)}</span> <span class="text-ink/60">· code FIRST5 · instant PDF</span></p>
 </div>
-<a href={p.data.gumroad} rel="noopener" class="shrink-0 bg-red hover:bg-reddeep text-white font-bold px-5 sm:px-8 py-3.5 rounded-full shadow-lg shadow-red/25">Buy now — ${sale}</a>
+<a href={p.data.gumroad} rel="noopener" class="btn btn-primary shrink-0 !min-h-10">Buy now — ${sale}</a>
 </div></div>
-<div class="h-24" aria-hidden="true"></div>
+<div class="h-20" aria-hidden="true"></div></>}
 </Base>
