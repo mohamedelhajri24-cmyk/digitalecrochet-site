@@ -1,7 +1,7 @@
 ---
 title: "Crochet Hanging Wall Basket"
 description: "A rose-filled hanging wall basket PDF pattern for cosy home storage and decor."
-category: "Home Decor"
+category: "Home & Kitchen"
 image: "/assets/site-2026-12-30/hanging-wall-basket-studio.svg"
 gallery: ["/assets/site-2026-12-30/hanging-wall-basket-studio.svg", "/assets/site-2026-12-30/hanging-wall-basket-detail.svg", "/assets/site-2026-12-30/hanging-wall-basket-lifestyle.svg"]
 level: "Beginner"

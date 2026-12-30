@@ -2,7 +2,7 @@
 title: "Football Crochet Keychains"
 description: "A football keychain and clean jersey keychain PDF pattern, explained round by round for beginners."
 price: 5.99
-category: "Sports Charms"
+category: "Sports Gifts"
 image: "/assets/site-2026-12-30/football-studio.svg"
 gallery: ["/assets/site-2026-12-30/football-studio.svg", "/assets/site-2026-12-30/football-detail.svg", "/assets/site-2026-12-30/football-lifestyle.svg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/hiarjp?wanted=true"

@@ -2,7 +2,7 @@
 title: "Crochet Basketball Keychain"
 description: "A beginner-friendly basketball keychain and bag charm PDF pattern with step-by-step photos."
 price: 5.99
-category: "Sports Charms"
+category: "Sports Gifts"
 image: "/assets/site-2026-12-30/basketball-studio.svg"
 gallery: ["/assets/site-2026-12-30/basketball-studio.svg", "/assets/site-2026-12-30/basketball-detail.svg", "/assets/site-2026-12-30/basketball-lifestyle.svg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/qnyfpw?wanted=true"

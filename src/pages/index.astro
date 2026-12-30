@@ -2,22 +2,25 @@
 import Base from '../layouts/Base.astro';
 import {getCollection} from 'astro:content';
 import {u} from '../data/site';
+import ProductMeta from '../components/ProductMeta.astro';
+import Faq from '../components/Faq.astro';
+import {faqs} from '../data/faq';
 const products=await getCollection('products');
 const byId=(id:string)=>products.find(p=>p.id===id)!;
-const loved=['crochet-strawberry-bag-charm','crochet-hanging-wall-basket','crochet-flower-coaster-basket','crochet-book-kindle-sleeve','crochet-basketball-keychain'].map(byId);
+const featuredFive=['crochet-strawberry-bag-charm','crochet-basketball-keychain','football-crochet-keychains','crochet-tennis-ball-keychain','crochet-baseball-keychain'].map(byId);
 const coming=products.filter(x=>x.data.status==='coming').sort((a,b)=>a.data.sort-b.data.sort);
 const bundle=byId('sports-crochet-bundle');
 const posts=(await getCollection('blog')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
 const featured=posts.find(p=>p.data.featured)||posts[0];
 const cats=[
- {name:'Sports Charms',img:'/assets/site-2026-12-30/basketball-lifestyle.svg',href:'/shop/crochet-basketball-keychain/',alt:'Crochet basketball keychain gift for a fan'},
- {name:'Bag Charms',img:'/assets/site-2026-12-30/strawberry-lifestyle.svg',href:'/shop/crochet-strawberry-bag-charm/',alt:'Crochet strawberry bag charm on a tote bag'},
- {name:'Keychains',img:'/assets/site-2026-12-30/football-lifestyle.svg',href:'/shop/football-crochet-keychains/',alt:'Crochet football and jersey keychains on a backpack'},
- {name:'Gifts for Fans',img:'/assets/site-2026-12-30/baseball-lifestyle.svg',href:'/shop/crochet-baseball-keychain/',alt:'Crochet baseball keychain clipped to a bag'},
- {name:'Beginner Patterns',img:'/assets/site-2026-12-30/tennis-lifestyle.svg',href:'/blog/category/crochet-for-beginners/',alt:'Crochet tennis ball keychain beside a racket'},
- {name:'Pattern Bundles',img:'/assets/site-2026-12-30/sports-bundle-lifestyle.svg',href:'/shop/sports-crochet-bundle/',alt:'Crochet volleyball keychain on a gym bag'},
+ {name:'Bag Charms & Keychains',note:'Live now',img:'/assets/site-2026-12-30/strawberry-lifestyle.svg',href:'/shop/crochet-strawberry-bag-charm/',alt:'Crochet strawberry bag charm on a tote bag'},
+ {name:'Sports Gifts',note:'Live now',img:'/assets/site-2026-12-30/basketball-lifestyle.svg',href:'/shop/crochet-basketball-keychain/',alt:'Crochet basketball keychain gift for a fan'},
+ {name:'Beginner First Makes',note:'Start here',img:'/assets/site-2026-12-30/tennis-lifestyle.svg',href:'/blog/category/crochet-for-beginners/',alt:'Crochet tennis ball keychain beside a racket'},
+ {name:'Pattern Bundles',note:'4 patterns in 1',img:'/assets/site-2026-12-30/sports-bundle-lifestyle.svg',href:'/shop/sports-crochet-bundle/',alt:'Crochet sports keychain patterns together'},
+ {name:'Home & Kitchen',note:'Coming soon',img:'/assets/site-2026-12-30/flower-coaster-basket-lifestyle.svg',href:'/shop/crochet-flower-coaster-basket/',alt:'Crochet flower coaster basket set for the home'},
+ {name:'Cozy Reading & Bags',note:'Coming soon',img:'/assets/site-2026-12-30/book-sleeve-lifestyle.svg',href:'/shop/crochet-book-kindle-sleeve/',alt:'Crochet book sleeve beside a book and tea'},
 ];
-const schema={'@context':'https://schema.org','@type':'WebSite',name:'DigitalCrochet',url:'https://mohamedelhajri24-cmyk.github.io/digitalecrochet-site/'};
+const schema=[{'@context':'https://schema.org','@type':'WebSite',name:'DigitalCrochet',url:'https://mohamedelhajri24-cmyk.github.io/digitalecrochet-site/'},{'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))}];
 ---
 <Base title="DigitalCrochet — Handmade Crochet PDF Patterns, Keychains & Bag Charms" description="Elevate your world with handmade crochet: beginner-friendly PDF patterns for sports keychains and strawberry bag charms, with step-by-step photos and instant download." ogImage="/assets/site-2026-12-30/strawberry-lifestyle.svg" schema={schema}>
 
@@ -29,10 +32,11 @@ const schema={'@context':'https://schema.org','@type':'WebSite',name:'DigitalCro
 <div class="lg:col-span-5">
 <p class="uppercase tracking-[.25em] text-xs text-red font-bold">Mini charms, properly taught</p>
 <h1 class="font-display text-[2.6rem] leading-[1.05] sm:text-6xl text-ink mt-4">Beginner crochet PDF patterns <em class="text-reddeep font-display italic">you can actually finish</em>.</h1>
-<p class="mt-5 text-lg leading-relaxed text-ink/80">Mini bag charms and cosy home makes — every stitch photographed, every count checked. Instant download from $4.79 with code FIRST5.</p>
+<p class="mt-5 text-lg leading-relaxed text-ink/80">Mini bag charms and sports keychains — every stitch photographed, every count checked. Instant download from $4.79 with code FIRST5.</p>
+<p class="mt-3"><span class="badge bg-cream text-reddeep border border-reddeep/30">Digital PDF patterns only — not finished items, nothing ships</span></p>
 <div class="flex flex-wrap gap-3 mt-8">
-<a href={u('/shop/')} class="bg-red hover:bg-reddeep text-white btn btn-primary shadow-lg shadow-red/25">Shop patterns</a>
-<a href={u('/blog/')} class="border-2 border-brownlight text-brown btn btn-primary hover:border-red hover:text-red">Explore the blog</a>
+<a href={u('/shop/')} class="btn btn-primary shadow-lg shadow-red/25">Shop patterns</a>
+<a href={u('/blog/')} class="btn btn-outline">Explore the blog</a>
 </div>
 <ul class="flex flex-wrap gap-x-5 gap-y-2 mt-8 text-sm font-medium text-ink/75">
 <li>✓ Instant PDF download</li><li>✓ Beginner friendly</li><li>✓ Step-by-step photos</li>
@@ -46,22 +50,23 @@ const schema={'@context':'https://schema.org','@type':'WebSite',name:'DigitalCro
 </div>
 </section>
 
-<div class="bg-red text-white overflow-hidden py-3" aria-hidden="true">
-<p class="whitespace-nowrap text-sm font-semibold tracking-wide text-center">INSTANT PDF DOWNLOAD &nbsp;·&nbsp; BEGINNER FRIENDLY &nbsp;·&nbsp; STEP-BY-STEP PHOTOS &nbsp;·&nbsp; CODE FIRST5 = 20% OFF &nbsp;·&nbsp; MADE TO BE GIFTED</p>
+<div class="bg-reddeep text-white overflow-hidden py-2.5" aria-hidden="true">
+<p class="whitespace-nowrap text-xs font-semibold tracking-wide text-center">INSTANT PDF DOWNLOAD &nbsp;·&nbsp; BEGINNER FRIENDLY &nbsp;·&nbsp; STEP-BY-STEP PHOTOS &nbsp;·&nbsp; CODE FIRST5 = 20% OFF &nbsp;·&nbsp; MADE TO BE GIFTED</p>
 </div>
 
-<!-- MOST LOVED -->
+<!-- FEATURED FIVE (live patterns only) -->
 <section class="max-w-6xl mx-auto px-4 mt-16 sm:mt-20">
 <p class="text-center uppercase tracking-[.25em] text-xs text-red font-bold">Five silhouettes, five makes</p>
 <h2 class="font-display text-3xl sm:text-4xl text-center text-ink mt-2">Start with these five</h2>
 <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5 mt-10">
-{loved.map(p=><article class="bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
+{featuredFive.map(p=><article class="bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
 <a href={u(`/shop/${p.id}/`)}><img src={u(p.data.image)} alt={p.data.title} width="900" height="1125" class="w-full aspect-[4/5] object-cover" loading="lazy"/></a>
 <div class="p-4 sm:p-5">
 <p class="text-[11px] uppercase tracking-widest text-brown font-bold">{p.data.category}</p>
 <h3 class="font-display text-base sm:text-lg mt-1 leading-snug"><a class="hover:text-red" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
-{p.data.status==='live'&&p.data.price?<p class="mt-2"><span class="font-bold text-reddeep text-base">${(p.data.price*0.8).toFixed(2)}</span> <span class="text-xs text-ink/50 line-through">${p.data.price.toFixed(2)}</span> <span class="text-[11px] text-ink/60">instant PDF</span></p>:<p class="mt-2"><span class="badge bg-ink text-cream">COMING SOON</span></p>}
-<a href={u(`/shop/${p.id}/`)} class="inline-block mt-3 text-sm font-semibold text-red underline underline-offset-4">View the pattern →</a>
+{p.data.status==='live'&&p.data.price?<p class="mt-2"><span class="font-bold text-reddeep text-base">${(p.data.price*0.8).toFixed(2)}</span> <span class="text-xs text-ink/70 line-through">${p.data.price.toFixed(2)}</span> <span class="text-[11px] text-ink/70">instant PDF</span></p>:<p class="mt-2"><span class="badge bg-ink text-cream">COMING SOON</span></p>}
+<ProductMeta level={p.data.level} pages={p.data.pages} materials={p.data.materials}/>
+<a href={u(`/shop/${p.id}/`)} class="inline-block mt-3 text-[13px] font-semibold text-reddeep underline underline-offset-4">View the pattern →</a>
 </div></article>)}
 </div>
 <p class="text-center mt-8"><a href={u('/shop/')} class="inline-block btn btn-outline">See all patterns</a></p>
@@ -78,6 +83,7 @@ const schema={'@context':'https://schema.org','@type':'WebSite',name:'DigitalCro
 <img src={u(p.data.image)} alt={p.data.title} width="720" height="1024" class="w-full aspect-[4/5] object-cover" loading="lazy"/></a>
 <div class="p-4"><p class="text-[11px] uppercase tracking-widest text-brown font-bold">{p.data.category}</p>
 <h3 class="font-display text-base mt-1 leading-snug"><a class="hover:text-reddeep" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
+<ProductMeta level={p.data.level} pages={p.data.pages} materials={p.data.materials}/>
 <a href={u(`/shop/${p.id}/`)} class="inline-block mt-2.5 text-[13px] font-semibold text-reddeep underline underline-offset-4">Preview the pattern →</a></div></article>)}
 </div></section>
 
@@ -89,7 +95,7 @@ const schema={'@context':'https://schema.org','@type':'WebSite',name:'DigitalCro
 {cats.map(c=><a href={u(c.href)} class="group text-center">
 <span class="block overflow-hidden arch border-4 border-white shadow-md group-hover:border-red/40 transition">
 <img src={u(c.img)} alt={c.alt} width="600" height="800" class="w-full aspect-[3/4] object-cover group-hover:scale-105 transition duration-500" loading="lazy"/></span>
-<span class="block mt-3 font-display text-sm sm:text-base group-hover:text-red">{c.name}</span></a>)}
+<span class="block mt-3 font-display text-sm sm:text-base group-hover:text-reddeep">{c.name}</span><span class="block mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-brown">{c.note}</span></a>)}
 </div>
 </section>
 
@@ -98,13 +104,13 @@ const schema={'@context':'https://schema.org','@type':'WebSite',name:'DigitalCro
 <div class="grid lg:grid-cols-2 overflow-hidden rounded-[2rem] bg-cream">
 <img src={u('/assets/site-2026-12-30/hanging-wall-basket-lifestyle.svg')} alt="Crochet hanging wall basket with roses on a calm cream wall" width="1200" height="900" class="w-full h-full min-h-72 aspect-[4/3] lg:aspect-auto object-cover" loading="lazy"/>
 <div class="p-8 sm:p-12 flex flex-col justify-center">
-<p class="uppercase tracking-[.25em] text-xs text-red font-bold">The craft</p>
+<p class="uppercase tracking-[.25em] text-xs text-reddeep font-bold">The craft</p>
 <h2 class="font-display text-3xl sm:text-4xl text-ink mt-3">Meet the Hands Behind Every Stitch</h2>
 <p class="mt-4 leading-relaxed text-ink/80">No faces, no fuss — just yarn, a hook and two hands that have made every mistake so you don't have to. Each DigitalCrochet pattern is written the way we wish patterns were written for us: from the first slip knot, round by round, with a photo checkpoint wherever beginners usually get stuck.</p>
 <ul class="mt-5 space-y-2 text-ink/85">
-<li><strong class="text-red">Exact counts</strong> — every round adds up, checked before publishing.</li>
-<li><strong class="text-red">Photo checkpoints</strong> — see the exact stage the text describes.</li>
-<li><strong class="text-red">Secure finishing</strong> — attachments that stay on the bag.</li>
+<li><strong class="text-reddeep">Exact counts</strong> — every round adds up, checked before publishing.</li>
+<li><strong class="text-reddeep">Photo checkpoints</strong> — see the exact stage the text describes.</li>
+<li><strong class="text-reddeep">Secure finishing</strong> — attachments that stay on the bag.</li>
 </ul>
 <a href={u('/about/')} class="mt-7 self-start btn btn-dark">Our story</a>
 </div></div>
@@ -114,11 +120,11 @@ const schema={'@context':'https://schema.org','@type':'WebSite',name:'DigitalCro
 <section class="max-w-6xl mx-auto px-4 mt-16 sm:mt-20 grid lg:grid-cols-2 gap-8 items-center">
 <img src={u('/assets/site-2026-12-30/sports-bundle-studio.svg')} alt="Four crochet sports keychain patterns together: football, tennis, volleyball and basketball" width="1200" height="675" class="rounded-[2rem] w-full aspect-[16/9] object-cover shadow-lg" loading="lazy"/>
 <div>
-<p class="uppercase tracking-[.25em] text-xs text-red font-bold">Best value</p>
+<p class="uppercase tracking-[.25em] text-xs text-reddeep font-bold">Bundle &amp; save</p>
 <h2 class="font-display text-3xl sm:text-4xl text-ink mt-2">Made to be gifted — bundle &amp; save</h2>
-<p class="mt-4 leading-relaxed text-ink/80">A charm for a coach, a player, a friend. The Sports Crochet Bundle gathers four fan-favourite keychain patterns in one instant download.</p>
-<p class="mt-5"><span class="font-display text-3xl text-red font-bold">${bundle.data.price.toFixed(2)}</span> <span class="text-sm text-ink/60">· 4 PDF patterns · code FIRST5 saves 20% more</span></p>
-<a href={u('/shop/sports-crochet-bundle/')} class="inline-block mt-5 bg-red hover:bg-reddeep text-white btn btn-primary shadow-lg shadow-red/25">See the sports bundle</a>
+<p class="mt-4 leading-relaxed text-ink/80">A charm for a coach, a player, a friend. The Sports Crochet Bundle gathers four sports keychain PDF patterns — football, tennis, volleyball and basketball — in one instant download. Digital patterns only; nothing ships.</p>
+<p class="mt-5"><span class="font-display text-3xl text-red font-bold">${bundle.data.price.toFixed(2)}</span> <span class="text-sm text-ink/70">· 4 PDF patterns · code FIRST5 saves 20% more</span></p>
+<a href={u('/shop/sports-crochet-bundle/')} class="inline-block mt-5 btn btn-primary shadow-lg shadow-red/25">See the sports bundle</a>
 </div>
 </section>
 
@@ -140,12 +146,14 @@ const schema={'@context':'https://schema.org','@type':'WebSite',name:'DigitalCro
 </div>
 </section>
 
+<Faq/>
+
 <!-- PINTEREST CTA -->
 <section class="max-w-6xl mx-auto px-4 mt-20">
-<div class="bg-red text-white rounded-[2rem] p-8 sm:p-12 text-center shadow-xl shadow-red/20">
+<div class="bg-reddeep text-white rounded-[2rem] p-8 sm:p-12 text-center shadow-xl shadow-red/20">
 <h2 class="font-display text-3xl sm:text-4xl">The next pattern, first.</h2>
 <p class="mt-3 max-w-xl mx-auto text-white/90">Follow DigitalCrochet on Pinterest for new patterns, gift ideas and beginner tips — pinned before anywhere else.</p>
-<a href="https://www.pinterest.com/digitalecroche/" rel="me noopener" class="inline-block mt-6 bg-white text-red btn btn-light hover:bg-cream">Follow @digitalecroche on Pinterest</a>
+<a href="https://www.pinterest.com/digitalecroche/" rel="me noopener" class="inline-block mt-6 btn btn-light">Follow @digitalecroche on Pinterest</a>
 </div>
 </section>
 </Base>
