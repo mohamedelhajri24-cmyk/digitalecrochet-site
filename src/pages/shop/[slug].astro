@@ -68,10 +68,10 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
 <nav class="text-xs text-brown" aria-label="Breadcrumb"><a class="hover:text-red" href={u('/')}>Home</a> / <a class="hover:text-red" href={u('/shop/')}>Shop</a></nav>
 <div class="grid lg:grid-cols-2 gap-6 lg:gap-12 mt-3 items-start">
 <div data-gallery>
-<div class="relative rounded-[1.6rem] overflow-hidden shadow-xl bg-cream">
+<div class="relative gallery-frame overflow-hidden bg-cream">
 <div class="gallery-track" data-gallery-track tabindex="0" role="group" aria-roledescription="carousel" aria-label={`${p.data.title} photos`}>
 {gallery.map((g,i)=><figure class="gallery-slide" role="group" aria-roledescription="slide" aria-label={`${i+1} of ${gallery.length}`}>
-<img src={u(g)} alt={`${p.data.title} — ${captions[i].toLowerCase()}`} width="900" height="1125" loading={i===0?'eager':'lazy'} fetchpriority={i===0?'high':'auto'} decoding="async"/>
+<img src={u(g)} alt={`${p.data.title} — ${captions[i].toLowerCase()}`} width="900" height="900" loading={i===0?'eager':'lazy'} fetchpriority={i===0?'high':'auto'} decoding="async"/>
 </figure>)}
 </div>
 <button type="button" class="gallery-arrow left-2.5" data-gallery-prev aria-label="Previous photo">‹</button>
@@ -88,8 +88,8 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
 </div>
 </div>
 <div>
-<p class="text-[11px] uppercase tracking-[.25em] text-reddeep font-bold">{p.data.category} · PDF</p>
-<h1 class="font-display text-4xl sm:text-6xl text-ink leading-[1.02] mt-2">{p.data.title}</h1>
+<p class="text-[11px] uppercase tracking-[.25em] text-reddeep font-bold text-center">{p.data.category} · PDF</p>
+<h1 class="landing-title font-display text-4xl sm:text-6xl text-ink leading-[1.02] mt-2">{p.data.title}</h1>
 <p class="mt-3 text-base sm:text-lg leading-relaxed text-ink/80">{learnBySlug[p.id]||p.data.description}</p>
 {live?<>
 <p class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -97,7 +97,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
 <span class="text-base text-ink/70 line-through">${p.data.price.toFixed(2)}</span>
 <span class="badge bg-reddeep text-white">−20% FIRST5</span></p>
 {isBundle&&<p class="mt-1.5 text-sm font-bold text-reddeep">4 patterns · {totalPages} pages · ${individualTotal.toFixed(2)} separately</p>}
-<a id="primary-buy" href={p.data.gumroad} rel="noopener" class="btn btn-primary w-full sm:w-auto mt-4 !min-h-12 !px-7 !text-base">Buy PDF — ${sale}</a>
+<div class="flex flex-wrap gap-2.5 mt-4"><a id="primary-buy" href={p.data.gumroad} rel="noopener" class="btn btn-primary flex-1 sm:flex-none !min-h-12 !px-7 !text-base">Buy PDF — ${sale}</a><button type="button" class="btn btn-outline add-cart-btn flex-1 sm:flex-none !min-h-12 !px-6 !text-base" data-add-cart data-id={p.id} data-title={p.data.title} data-price={p.data.price.toFixed(2)} data-sale={sale} data-image={u(gallery[0])} data-gumroad={p.data.gumroad} aria-label={`Add ${p.data.title} to cart`}>Add to cart</button></div>
 <p class="text-[13px] text-ink/70 mt-2.5">Instant download via Gumroad · enter FIRST5 · nothing ships</p>
 </>:<p class="mt-4 font-display text-3xl text-reddeep">Coming soon</p>}
 <ul class="flex flex-wrap gap-2 mt-5 text-[11px] font-bold text-brown" aria-label="Pattern facts">
@@ -128,7 +128,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
 <p class="text-[10px] uppercase tracking-widest text-brown font-bold">{r.data.category}</p>
 <h3 class="font-display text-sm sm:text-base leading-snug mt-1"><a class="hover:text-red" href={u(`/shop/${r.id}/`)}>{r.data.title}</a></h3>
 {r.data.status==='live'&&r.data.price?<p class="font-bold text-reddeep mt-1.5 mb-2.5 text-sm">${(r.data.price*0.8).toFixed(2)} <span class="text-xs font-normal text-ink/60 line-through">${r.data.price.toFixed(2)}</span></p>:<p class="font-bold text-brown mt-1.5 mb-2.5 text-sm">Coming soon</p>}
-<a href={u(`/shop/${r.id}/`)} class="btn btn-outline w-full mt-auto !min-h-11 !text-xs">View pattern</a>
+{r.data.status==='live'&&r.data.price&&r.data.gumroad?<div class="flex gap-2 mt-auto"><a href={u(`/shop/${r.id}/`)} class="btn btn-primary flex-1 !min-h-11 !px-2 !text-xs">View</a><button type="button" class="btn btn-outline add-cart-btn flex-1 !min-h-11 !px-2 !text-xs" data-add-cart data-id={r.id} data-title={r.data.title} data-price={r.data.price.toFixed(2)} data-sale={(r.data.price*0.8).toFixed(2)} data-image={u(r.data.image)} data-gumroad={r.data.gumroad} aria-label={`Add ${r.data.title} to cart`}>Add to cart</button></div>:<a href={u(`/shop/${r.id}/`)} class="btn btn-outline w-full mt-auto !min-h-11 !text-xs">View pattern</a>}
 </div></article>)}
 </div>
 </section>

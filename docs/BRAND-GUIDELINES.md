@@ -241,3 +241,8 @@ grammar checked before publishing.
   copied characters or other creators' footage in ads.
 - ❌ Invented reviews, sales, or testing claims; discounts above 20% or
   percentages that don't match the actual price.
+
+### Cart & glass surfaces (2026-12-30 latest correction)
+- Header: cart button with count (no prominent Shop/Pinterest buttons in header; Pinterest is a discreet footer text link). Cart is a glass drawer, persisted in localStorage; each item checks out on its own Gumroad link — never claim on-site payment or a combined checkout. Coming-soon products cannot be added.
+- Cards: defined border + rounded corners, transparent glassy-cream background (`rgba(247,234,217,.55)` + backdrop blur). Page/off-white = white 80% + cream 20% (`color-mix`), never bright pure white surfaces.
+- Product images close/large and whole; landing gallery is square (1/1) with rounded corners, auto-rotating. Landing main title is centered; subtitle/body start left. Red FIRST5 strip spans the full width, fully visible.
