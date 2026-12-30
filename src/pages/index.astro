@@ -20,7 +20,7 @@ const morePosts=posts.filter(p=>p.id!==featuredPost.id).slice(0,3);
 const heroImages=[
  {src:'/assets/site-2026-12-30/hero-brand.svg',pos:'pos-brand',w:1280,h:800},
  {src:'/assets/site-2026-12-30/strawberry-lifestyle.svg',pos:'pos-strawberry',w:720,h:1024},
- {src:'/assets/site-2026-12-30/sports-bundle-studio.svg',pos:'pos-bundle',w:880,h:1100},
+ {src:'/assets/frame-fit-2026-12-30/sports-bundle-frame.svg',pos:'pos-bundle',w:880,h:1100},
 ];
 const cats=[
  {name:'Bag Charms & Keychains',note:'Available now',img:'/assets/site-2026-12-30/strawberry-lifestyle.svg',href:'/shop/crochet-strawberry-bag-charm/',alt:'Crochet strawberry bag charm on a tote bag'},
@@ -115,9 +115,9 @@ const sale=(price:number)=>(price*0.8).toFixed(2);
 <section class="home-section" aria-labelledby="featured-heading">
 <p class="eyebrow text-center">Available now · Instant PDF</p>
 <h2 id="featured-heading" class="section-title text-center">Start with a pattern you can finish</h2>
-<div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-10">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-10">
 {featured.map(p=><article class="product-card flex flex-col">
-<a href={u(`/shop/${p.id}/`)} aria-label={`View the ${p.data.title} PDF pattern`}><img src={u(p.data.image)} alt={`${p.data.title} crochet make`} width="900" height="1125" class="img-warm w-full whole-img" loading="lazy" decoding="async"/></a>
+<a href={u(`/shop/${p.id}/`)} aria-label={`View the ${p.data.title} PDF pattern`}><img src={u(p.data.image)} alt={`${p.data.title} crochet make`} width="1200" height="900" class="img-warm w-full whole-img" loading="lazy" decoding="async"/></a>
 <div class="p-4 sm:p-5 flex flex-col grow">
 <p class="text-xs uppercase tracking-widest font-bold" style="color:#6e4226">{p.data.category}</p>
 <h3 class="font-display text-lg sm:text-xl mt-1.5 leading-snug"><a class="hover:text-reddeep" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
@@ -147,7 +147,7 @@ const sale=(price:number)=>(price*0.8).toFixed(2);
 <!-- BUNDLE SPOTLIGHT -->
 <section class="home-section" aria-labelledby="bundle-heading">
 <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center bg-cream rounded-[2rem] p-5 sm:p-8 lg:p-10">
-<img src={u('/assets/site-2026-12-30/sports-bundle-studio.svg')} alt="Four crochet sports keychain patterns together: football, tennis, volleyball and basketball" width="880" height="1100" class="img-warm rounded-[1.5rem] w-full whole-img shadow-lg" loading="lazy" decoding="async"/>
+<img src={u('/assets/frame-fit-2026-12-30/sports-bundle-frame.svg')} alt="Four crochet sports keychain patterns together: football, tennis, volleyball and basketball" width="880" height="1100" class="img-warm rounded-[1.5rem] w-full whole-img shadow-lg" loading="lazy" decoding="async"/>
 <div>
 <p class="eyebrow">Bundle &amp; save</p>
 <h2 id="bundle-heading" class="section-title">Made to be gifted — bundle &amp; save</h2>
@@ -202,9 +202,9 @@ const sale=(price:number)=>(price*0.8).toFixed(2);
 <p class="eyebrow">In final review · Not on sale yet</p>
 <h2 id="coming-heading" class="section-title">New home &amp; cozy makes, coming soon</h2>
 <p class="lead mt-3 max-w-2xl">These patterns are still being finished and checked. Preview them now; they will only go on sale when the PDF is ready.</p>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-8">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-8">
 {coming.map(p=><article class="product-card flex flex-col">
-<a href={u(`/shop/${p.id}/`)} aria-label={`Preview the ${p.data.title} pattern`}><img src={u(p.data.image)} alt={`${p.data.title} crochet make`} width="720" height="1024" class="img-warm w-full whole-img" loading="lazy" decoding="async"/></a>
+<a href={u(`/shop/${p.id}/`)} aria-label={`Preview the ${p.data.title} pattern`}><img src={u(p.data.image)} alt={`${p.data.title} crochet make`} width="1200" height="900" class="img-warm w-full whole-img" loading="lazy" decoding="async"/></a>
 <div class="p-4 sm:p-5 flex flex-col grow">
 <p class="text-xs uppercase tracking-widest font-bold" style="color:#6e4226">{p.data.category}</p>
 <h3 class="font-display text-lg mt-1.5 leading-snug"><a class="hover:text-reddeep" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>

@@ -3,8 +3,8 @@ title: "Crochet Strawberry Bag Charm"
 description: "Crochet strawberry bag charm pattern: a faceless, leafy-topped strawberry in a 12-page beginner PDF for bags, keys and handmade gifts."
 price: 5.99
 category: "Bag Charms & Keychains"
-image: "/assets/site-2026-12-30/strawberry-studio.svg"
-gallery: ["/assets/site-2026-12-30/strawberry-studio.svg", "/assets/site-2026-12-30/strawberry-detail.svg", "/assets/site-2026-12-30/strawberry-lifestyle.svg"]
+image: "/assets/frame-fit-2026-12-30/strawberry-frame.svg"
+gallery: ["/assets/frame-fit-2026-12-30/strawberry-frame.svg", "/assets/site-2026-12-30/strawberry-detail.svg", "/assets/site-2026-12-30/strawberry-lifestyle.svg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/nzwnnk?wanted=true"
 level: "Beginner"
 pages: "12 pages"

@@ -3,8 +3,8 @@ title: "Football Crochet Keychains"
 description: "Football crochet keychains pattern: a 25-page beginner PDF with two charms — a panelled football and a clean white mini jersey with no name or number."
 price: 5.99
 category: "Sports Gifts"
-image: "/assets/site-2026-12-30/football-studio.svg"
-gallery: ["/assets/site-2026-12-30/football-studio.svg", "/assets/site-2026-12-30/football-detail.svg", "/assets/site-2026-12-30/football-lifestyle.svg"]
+image: "/assets/frame-fit-2026-12-30/football-frame.svg"
+gallery: ["/assets/frame-fit-2026-12-30/football-frame.svg", "/assets/site-2026-12-30/football-detail.svg", "/assets/site-2026-12-30/football-lifestyle.svg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/hiarjp?wanted=true"
 level: "Beginner"
 pages: "25 pages"

@@ -19,7 +19,7 @@ const pagesLabel=isBundle?`4 PDFs · ${totalPages} pages total`:p.data.pages;
 // Bundle gallery: studio + volleyball detail + football detail (existing assets
 // only) so slides 1 and 3 are no longer near-duplicates. No strawberry image.
 const gallery=isBundle
-  ?['/assets/site-2026-12-30/sports-bundle-studio.svg','/assets/site-2026-12-30/volleyball-detail.svg','/assets/site-2026-12-30/football-detail.svg']
+  ?['/assets/frame-fit-2026-12-30/sports-bundle-frame.svg','/assets/site-2026-12-30/volleyball-detail.svg','/assets/site-2026-12-30/football-detail.svg']
   :(p.data.gallery?.length?p.data.gallery:[p.data.image]).slice(0,3);
 const captions=isBundle
   ?['The four sports patterns together','Volleyball panel detail, up close','Football and clean mini jersey detail']
@@ -66,7 +66,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
 <Base title={`${p.data.title} PDF Pattern — DigitalCrochet`} description={p.data.description} ogImage={({'crochet-baseball-keychain':'/assets/baseball-hero.jpg','crochet-basketball-keychain':'/assets/basketball-hero.jpg','football-crochet-keychains':'/assets/football-hero.jpg','crochet-strawberry-bag-charm':'/assets/strawberry-hero.jpg','crochet-tennis-ball-keychain':'/assets/tennis-hero.jpg','crochet-volleyball-keychain':'/assets/volleyball-hero.jpg'} as any)[p.id]||`/assets/og-2026-12-30/og-${p.id}.svg`} ogType="product" schema={[schema,faqSchema]}>
 <section class="w-full max-w-6xl mx-auto px-4 pt-4 sm:pt-8">
 <nav class="text-xs text-brown" aria-label="Breadcrumb"><a class="hover:text-red" href={u('/')}>Home</a> / <a class="hover:text-red" href={u('/shop/')}>Shop</a></nav>
-<div class="grid lg:grid-cols-2 gap-6 lg:gap-12 mt-3 items-start">
+<div class="landing-grid grid gap-6 mt-3 items-start">
 <div data-gallery>
 <div class="relative gallery-frame overflow-hidden bg-cream">
 <div class="gallery-track" data-gallery-track tabindex="0" role="group" aria-roledescription="carousel" aria-label={`${p.data.title} photos`}>
@@ -87,7 +87,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
 <img src={u(g)} alt="" width="300" height="200" loading="lazy" decoding="async"/></button>)}
 </div>
 </div>
-<div>
+<div class="landing-copy">
 <p class="text-[11px] uppercase tracking-[.25em] text-reddeep font-bold text-center">{p.data.category} · PDF</p>
 <h1 class="landing-title font-display text-4xl sm:text-6xl text-ink leading-[1.02] mt-2">{p.data.title}</h1>
 <p class="mt-3 text-base sm:text-lg leading-relaxed text-ink/80">{learnBySlug[p.id]||p.data.description}</p>
@@ -121,9 +121,9 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
 </section>
 <section class="mt-14" aria-labelledby="more-heading">
 <h2 id="more-heading" class="font-display text-3xl text-ink">More patterns</h2>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-5">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-5">
 {related.map(r=><article class="product-card flex flex-col min-w-0">
-<a href={u(`/shop/${r.id}/`)} aria-label={`View ${r.data.title}`}><img src={u(r.data.image)} alt={`${r.data.title} — finished make`} width="900" height="1125" class="w-full whole-img" loading="lazy" decoding="async"/></a>
+<a href={u(`/shop/${r.id}/`)} aria-label={`View ${r.data.title}`}><img src={u(r.data.image)} alt={`${r.data.title} — finished make`} width="1200" height="900" class="w-full whole-img" loading="lazy" decoding="async"/></a>
 <div class="p-3.5 flex flex-col flex-1">
 <p class="text-[10px] uppercase tracking-widest text-brown font-bold">{r.data.category}</p>
 <h3 class="font-display text-sm sm:text-base leading-snug mt-1"><a class="hover:text-red" href={u(`/shop/${r.id}/`)}>{r.data.title}</a></h3>

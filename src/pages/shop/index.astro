@@ -36,7 +36,7 @@ const sale=p=>p.data.price?(p.data.price*0.8).toFixed(2):null;
 <div id="grid-live" class="shop-grid shop-grid-live mt-5">
 {live.map(p=>{const bundle=p.data.category==='Pattern Bundles';return <article data-search={`${p.data.title} ${p.data.category} ${p.data.description} ${p.data.level}`.toLowerCase()} data-status="live" data-bundle={bundle?'1':'0'} data-cat={p.data.category} data-price={sale(p)??''} data-name={p.data.title.toLowerCase()} data-sort={p.data.sort} data-featured={p.data.featured?'1':'0'} class="shop-card bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
 <a href={u(`/shop/${p.id}/`)} class="block" aria-label={`View ${p.data.title} PDF pattern`}>
-<img src={u(p.data.image)} alt={`${p.data.title} — finished make`} width="900" height="1125" class="w-full whole-img" loading="lazy" decoding="async"/></a>
+<img src={u(p.data.image)} alt={`${p.data.title} — finished make`} width="1200" height="900" class="w-full whole-img" loading="lazy" decoding="async"/></a>
 <div class="p-3.5 sm:p-4 flex flex-col flex-1">
 <p class="text-[10px] uppercase tracking-widest text-brown font-bold">{p.data.category}</p>
 <h3 class="font-display text-sm sm:text-lg mt-1 leading-snug"><a class="hover:text-red" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>
@@ -53,7 +53,7 @@ const sale=p=>p.data.price?(p.data.price*0.8).toFixed(2):null;
 <div id="grid-coming" class="shop-grid shop-grid-coming mt-5 opacity-95">
 {coming.map(p=><article data-search={`${p.data.title} ${p.data.category} ${p.data.description} ${p.data.level}`.toLowerCase()} data-status="coming" data-bundle="0" data-cat={p.data.category} data-price="" data-name={p.data.title.toLowerCase()} data-sort={p.data.sort} data-featured={p.data.featured?'1':'0'} class="shop-card bg-white/80 rounded-3xl overflow-hidden border border-sand">
 <a href={u(`/shop/${p.id}/`)} class="block" aria-label={`Preview ${p.data.title} (coming soon)`}>
-<img src={u(p.data.image)} alt={`${p.data.title} — finished make`} width="900" height="1125" class="w-full whole-img" loading="lazy" decoding="async"/></a>
+<img src={u(p.data.image)} alt={`${p.data.title} — finished make`} width="1200" height="900" class="w-full whole-img" loading="lazy" decoding="async"/></a>
 <div class="p-3.5 flex flex-col flex-1">
 <p class="text-[10px] uppercase tracking-widest text-brown font-bold">{p.data.category}</p>
 <h3 class="font-display text-sm sm:text-base mt-1 leading-snug"><a class="hover:text-red" href={u(`/shop/${p.id}/`)}>{p.data.title}</a></h3>

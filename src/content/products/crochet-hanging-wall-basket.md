@@ -2,8 +2,8 @@
 title: "Crochet Hanging Wall Basket"
 description: "Crochet hanging wall basket pattern (coming soon): a rose-filled wall basket in a 14-page beginner PDF, currently in review."
 category: "Home & Kitchen"
-image: "/assets/site-2026-12-30/hanging-wall-basket-studio.svg"
-gallery: ["/assets/site-2026-12-30/hanging-wall-basket-studio.svg", "/assets/site-2026-12-30/hanging-wall-basket-detail.svg", "/assets/site-2026-12-30/hanging-wall-basket-lifestyle.svg"]
+image: "/assets/frame-fit-2026-12-30/hanging-wall-basket-frame.svg"
+gallery: ["/assets/frame-fit-2026-12-30/hanging-wall-basket-frame.svg", "/assets/site-2026-12-30/hanging-wall-basket-detail.svg", "/assets/site-2026-12-30/hanging-wall-basket-lifestyle.svg"]
 level: "Beginner"
 pages: "14 pages"
 materials: "Cotton yarn, crochet hook, wooden ring, stuffing for roses, yarn needle"

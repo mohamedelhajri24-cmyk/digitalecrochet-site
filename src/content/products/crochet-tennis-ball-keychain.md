@@ -3,8 +3,8 @@ title: "Crochet Tennis Ball Keychain"
 description: "Crochet tennis ball keychain pattern: a 12-page beginner PDF for a bright tennis charm — a handmade gift for players and coaches."
 price: 5.99
 category: "Sports Gifts"
-image: "/assets/site-2026-12-30/tennis-studio.svg"
-gallery: ["/assets/site-2026-12-30/tennis-studio.svg", "/assets/site-2026-12-30/tennis-detail.svg", "/assets/site-2026-12-30/tennis-lifestyle.svg"]
+image: "/assets/frame-fit-2026-12-30/tennis-frame.svg"
+gallery: ["/assets/frame-fit-2026-12-30/tennis-frame.svg", "/assets/site-2026-12-30/tennis-detail.svg", "/assets/site-2026-12-30/tennis-lifestyle.svg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/yoivhl?wanted=true"
 level: "Beginner"
 pages: "12 pages"

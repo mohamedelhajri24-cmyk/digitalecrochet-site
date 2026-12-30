@@ -210,3 +210,26 @@ body{background:linear-gradient(180deg,var(--offwhite),#fbf1df 55%,var(--offwhit
 .cart-item img{width:3.6rem;height:3.6rem;object-fit:contain;border-radius:.8rem;background:var(--glass-cream)}
 .add-cart-btn{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.product-card img.whole-img,.shop-card img.whole-img,.gallery-slide img{transform:none}}
+
+/* 2026-12-30 frame-fit correction: sharp right-angle shop cards/buttons,
+   card height only ~10% more than width, stronger saturated glass (not pale),
+   frame-exact 4:3 product images, phone stacked / PC text+buttons right. */
+:root{--glass-strong:linear-gradient(150deg,rgba(217,4,41,.20),rgba(247,234,217,.88) 55%,rgba(195,154,114,.55));--glass-border:rgba(166,3,32,.55)}
+.btn{border-radius:0!important}
+.product-card,.shop-card{border-radius:0!important;aspect-ratio:10/11;background:var(--glass-strong)!important;-webkit-backdrop-filter:blur(18px) saturate(1.9);backdrop-filter:blur(18px) saturate(1.9);border:1.5px solid var(--glass-border)!important;box-shadow:0 12px 32px rgba(56,34,15,.18),inset 0 1px 0 rgba(255,255,255,.85)}
+.product-card img.whole-img,.shop-card img.whole-img{aspect-ratio:4/3;width:100%;object-fit:cover;transform:none;flex:none}
+.product-card:hover img.whole-img,.shop-card:hover img.whole-img{transform:none}
+.product-card>div,.shop-card>div{min-height:0}
+.glass-header{background:rgba(255,244,230,.72);-webkit-backdrop-filter:blur(20px) saturate(1.9);backdrop-filter:blur(20px) saturate(1.9)}
+.glass-drawer{background:rgba(255,240,226,.78);-webkit-backdrop-filter:blur(26px) saturate(1.9);backdrop-filter:blur(26px) saturate(1.9)}
+.bg-cream{background:var(--glass-strong)!important;-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8)}
+.gallery-frame{border-radius:2rem}
+.gallery-slide img{object-fit:contain;transform:none}
+@media(max-width:639px){
+ .shop-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(min-width:1024px){
+ .landing-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:start}
+ .landing-grid>[data-gallery]{grid-column:1}
+ .landing-copy{grid-column:2}
+}

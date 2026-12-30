@@ -2,8 +2,8 @@
 title: "Crochet Flower Coaster Basket Set"
 description: "Crochet flower coaster basket set pattern (coming soon): an emerald basket with matching flower coasters in a 20-page beginner PDF, currently in review."
 category: "Home & Kitchen"
-image: "/assets/site-2026-12-30/flower-coaster-basket-studio.svg"
-gallery: ["/assets/site-2026-12-30/flower-coaster-basket-studio.svg", "/assets/site-2026-12-30/flower-coaster-basket-detail.svg", "/assets/site-2026-12-30/flower-coaster-basket-lifestyle.svg"]
+image: "/assets/frame-fit-2026-12-30/flower-coaster-basket-frame.svg"
+gallery: ["/assets/frame-fit-2026-12-30/flower-coaster-basket-frame.svg", "/assets/site-2026-12-30/flower-coaster-basket-detail.svg", "/assets/site-2026-12-30/flower-coaster-basket-lifestyle.svg"]
 level: "Beginner"
 pages: "20 pages"
 materials: "Cotton yarn in emerald, brown and cream, crochet hook, yarn needle"

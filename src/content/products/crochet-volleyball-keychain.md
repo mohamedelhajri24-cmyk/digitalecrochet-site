@@ -3,8 +3,8 @@ title: "Crochet Volleyball Keychain"
 description: "Crochet volleyball keychain pattern: a 12-page beginner PDF built from three interlocking striped panels, for players and team gifts."
 price: 5.99
 category: "Sports Gifts"
-image: "/assets/site-2026-12-30/volleyball-studio.svg"
-gallery: ["/assets/site-2026-12-30/volleyball-studio.svg", "/assets/site-2026-12-30/volleyball-detail.svg", "/assets/site-2026-12-30/volleyball-lifestyle.svg"]
+image: "/assets/frame-fit-2026-12-30/volleyball-frame.svg"
+gallery: ["/assets/frame-fit-2026-12-30/volleyball-frame.svg", "/assets/site-2026-12-30/volleyball-detail.svg", "/assets/site-2026-12-30/volleyball-lifestyle.svg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/dveey?wanted=true"
 level: "Beginner"
 pages: "12 pages"
