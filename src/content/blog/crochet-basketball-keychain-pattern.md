@@ -41,4 +41,4 @@ Players, coaches at the end of a season, and fans who want their team spirit on 
 
 ## Make it
 
-The full pattern is the [Crochet Basketball Keychain](../../shop/crochet-basketball-keychain/) — a 23-page beginner PDF, $5.99 on Gumroad, or $4.79 with the code FIRST5 (20% off) until 1 January 2027, as an instant download. It is also one of the four patterns in the [Sports Crochet Bundle](../../shop/sports-crochet-bundle/). Browse the [shop](../../shop/) for the rest of the team, and read next about the [crochet volleyball panels](../crochet-volleyball-keychain-pattern/) for a different kind of ball construction.
+The full pattern is the [Crochet Basketball Keychain](../../shop/crochet-basketball-keychain/) — a 23-page beginner PDF, $5.99 on Gumroad, or $4.79 with the code FIRST5 (20% off) until 31 January 2027, as an instant download. It is also one of the four patterns in the [Sports Crochet Bundle](../../shop/sports-crochet-bundle/). Browse the [shop](../../shop/) for the rest of the team, and read next about the [crochet volleyball panels](../crochet-volleyball-keychain-pattern/) for a different kind of ball construction.

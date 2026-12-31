@@ -48,7 +48,7 @@ The pattern is checked by stitch-count maths and specialist sources. It has not 
 Yes — the seams get their own photographed stage, with placement checkpoints before you commit to the stitches. Work with the ball stuffed and closed, keep your tension even, and check both curves against the photos as you go.
 
 ### How do I receive it, and what does it cost?
-The pattern is $5.99 on Gumroad. With the code **FIRST5** you save 20% and pay $4.79, until 1 January 2027. Enter the code at Gumroad checkout; the PDF then downloads instantly to your phone, tablet or computer.
+The pattern is $5.99 on Gumroad. With the code **FIRST5** you save 20% and pay $4.79, until 31 January 2027. Enter the code at Gumroad checkout; the PDF then downloads instantly to your phone, tablet or computer.
 
 ## Keep exploring
 

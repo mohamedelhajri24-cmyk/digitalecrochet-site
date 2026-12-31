@@ -9,7 +9,7 @@ export const faqs = [
   },
   {
     q: 'How does the FIRST5 code work?',
-    a: 'Enter FIRST5 at Gumroad checkout to save 20%: a $5.99 pattern becomes $4.79, and the $9.99 Sports Crochet Bundle becomes $7.99. The code runs until 1 January 2027. Check that the discount shows in the Gumroad total before you pay; if it does not, do not complete the order and contact us through the contact page.',
+    a: 'Enter FIRST5 at Gumroad checkout to save 20%: a $5.99 pattern becomes $4.79, and the $9.99 Sports Crochet Bundle becomes $7.99. The code runs until 31 January 2027. Check that the discount shows in the Gumroad total before you pay; if it does not, do not complete the order and contact us through the contact page.',
   },
   {
     q: 'I am a complete beginner. Can I follow it?',

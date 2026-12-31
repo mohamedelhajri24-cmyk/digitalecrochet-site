@@ -31,7 +31,7 @@ Gift-makers with more than one sport on their list, beginners who want a small l
 
 ## The value, plainly
 
-Bought separately, the four patterns cost $5.99 each — **$23.96** in total. The bundle is **$9.99**. With the code **FIRST5** you save a further 20% and pay **$7.99**, until 1 January 2027. Enter the code at Gumroad checkout.
+Bought separately, the four patterns cost $5.99 each — **$23.96** in total. The bundle is **$9.99**. With the code **FIRST5** you save a further 20% and pay **$7.99**, until 31 January 2027. Enter the code at Gumroad checkout.
 
 ## What is inside
 
@@ -55,7 +55,7 @@ The patterns are checked by stitch-count maths and specialist sources. They have
 Football (ball and clean white jersey), Basketball, Tennis and Volleyball — four PDFs, 72 pages combined. Baseball and Strawberry are not included; they are available separately in the [shop](../).
 
 ### How do I receive the bundle, and what does it cost?
-The bundle is $9.99 on Gumroad, or $7.99 with the code **FIRST5** (20% off) until 1 January 2027. After checkout, all four PDFs download instantly to your phone, tablet or computer.
+The bundle is $9.99 on Gumroad, or $7.99 with the code **FIRST5** (20% off) until 31 January 2027. After checkout, all four PDFs download instantly to your phone, tablet or computer.
 
 ## Keep exploring
 

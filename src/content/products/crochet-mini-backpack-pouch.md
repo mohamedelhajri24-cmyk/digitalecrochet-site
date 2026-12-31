@@ -9,7 +9,7 @@ gumroad: "https://digitalecrochet.gumroad.com/l/nhbglq?wanted=true"
 level: "Beginner"
 pages: "15 pages"
 materials: "Cotton yarn in pink, crochet hook, gold clasp, button, yarn needle"
-featured: false
+featured: true
 status: "live"
 sort: 10
 ---
@@ -32,7 +32,7 @@ Cotton yarn in pink, a crochet hook matched to your yarn, a gold clasp, a button
 
 ## How it works
 
-This is a **digital PDF pattern**, not a finished item: you crochet the piece yourself, stitch by stitch. Checkout and instant download happen on Gumroad — nothing physical ships. Enter code **FIRST5** for 20% off until January 1, 2027.
+This is a **digital PDF pattern**, not a finished item: you crochet the piece yourself, stitch by stitch. Checkout and instant download happen on Gumroad — nothing physical ships. Enter code **FIRST5** for 20% off until January 31, 2027.
 
 ## Honest notes
 

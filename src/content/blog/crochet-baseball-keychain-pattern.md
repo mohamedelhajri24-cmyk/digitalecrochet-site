@@ -43,4 +43,4 @@ Anchor the ring or clasp at the top with several passes, positioned so it does n
 
 ## Make it
 
-The full pattern is the [Crochet Baseball Keychain](../../shop/crochet-baseball-keychain/) — a 12-page beginner PDF, $5.99 on Gumroad, or $4.79 with the code FIRST5 (20% off) until 1 January 2027, as an instant download. Browse the [shop](../../shop/) for the other ball charms, and read next about the [crochet strawberry bag charm](../crochet-strawberry-bag-charm-pattern/) for another red-and-white make with a very different shape.
+The full pattern is the [Crochet Baseball Keychain](../../shop/crochet-baseball-keychain/) — a 12-page beginner PDF, $5.99 on Gumroad, or $4.79 with the code FIRST5 (20% off) until 31 January 2027, as an instant download. Browse the [shop](../../shop/) for the other ball charms, and read next about the [crochet strawberry bag charm](../crochet-strawberry-bag-charm-pattern/) for another red-and-white make with a very different shape.

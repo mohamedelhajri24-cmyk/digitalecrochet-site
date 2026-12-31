@@ -50,7 +50,7 @@ The pattern is checked by stitch-count maths and specialist sources. It has not 
 The pattern as written makes a clean, plain white jersey with no name and no number. That is deliberate: it keeps the charm suitable for every supporter. What you embroider on your own finished make afterwards is your choice, but the PDF teaches the clean version.
 
 ### How do I receive it, and what does it cost?
-The pattern is $5.99 on Gumroad. With the code **FIRST5** you save 20% and pay $4.79, until 1 January 2027. Enter the code at Gumroad checkout; the PDF then downloads instantly to your phone, tablet or computer.
+The pattern is $5.99 on Gumroad. With the code **FIRST5** you save 20% and pay $4.79, until 31 January 2027. Enter the code at Gumroad checkout; the PDF then downloads instantly to your phone, tablet or computer.
 
 ## Keep exploring
 

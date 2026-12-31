@@ -48,7 +48,7 @@ The pattern is checked by stitch-count maths and specialist sources. It has not 
 Yes, if you can already make basic stitches. The sphere itself is forgiving, and the seam curves teach you to place surface detail with confidence — a skill you will reuse on the basketball and baseball charms.
 
 ### How do I receive it, and what does it cost?
-The pattern is $5.99 on Gumroad. With the code **FIRST5** you save 20% and pay $4.79, until 1 January 2027. Enter the code at Gumroad checkout; the PDF then downloads instantly to your phone, tablet or computer.
+The pattern is $5.99 on Gumroad. With the code **FIRST5** you save 20% and pay $4.79, until 31 January 2027. Enter the code at Gumroad checkout; the PDF then downloads instantly to your phone, tablet or computer.
 
 ## Keep exploring
 

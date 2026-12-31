@@ -9,7 +9,7 @@ gumroad: "https://digitalecrochet.gumroad.com/l/caagfv?wanted=true"
 level: "Beginner"
 pages: "23 pages"
 materials: "Cotton yarn in white, yellow and green, crochet hook, yarn needle"
-featured: false
+featured: true
 status: "live"
 sort: 12
 ---
@@ -32,7 +32,7 @@ Cotton yarn in white, yellow and green, a crochet hook matched to your yarn, and
 
 ## How it works
 
-This is a **digital PDF pattern**, not a finished item: you crochet the piece yourself, stitch by stitch. Checkout and instant download happen on Gumroad — nothing physical ships. Enter code **FIRST5** for 20% off until January 1, 2027.
+This is a **digital PDF pattern**, not a finished item: you crochet the piece yourself, stitch by stitch. Checkout and instant download happen on Gumroad — nothing physical ships. Enter code **FIRST5** for 20% off until January 31, 2027.
 
 ## Honest notes
 

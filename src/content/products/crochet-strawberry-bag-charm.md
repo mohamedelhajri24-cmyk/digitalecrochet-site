@@ -49,7 +49,7 @@ The pattern is checked by stitch-count maths and specialist sources. It has not 
 No — it is one of the gentlest starts in the shop. The body is a single stuffed shape and the leafy top is short, so you practise increases, decreases, stuffing and closing without juggling several separate pieces. Work slowly, mark the first stitch of each round, and use the photo checkpoints to compare shapes before you move on.
 
 ### How do I receive it, and what does it cost?
-The pattern is $5.99 on Gumroad. With the code **FIRST5** you save 20% and pay $4.79, until 1 January 2027. Enter the code at Gumroad checkout; the PDF then downloads instantly to your phone, tablet or computer.
+The pattern is $5.99 on Gumroad. With the code **FIRST5** you save 20% and pay $4.79, until 31 January 2027. Enter the code at Gumroad checkout; the PDF then downloads instantly to your phone, tablet or computer.
 
 ## Keep exploring
 

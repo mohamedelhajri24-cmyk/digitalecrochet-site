@@ -55,7 +55,7 @@ const productFaqs=[
      :{q:'When can I buy this pattern?',a:'It is in final review and not on sale yet, so there is no price or checkout today. Follow DigitalCrochet on Pinterest to see it first when it launches.'},
  {q:'What do I need to make it?',a:`${p.data.materials}. The PDF lists everything before the first round, so you can gather it all before you start.`},
  {q:'What language is the PDF in, and how long is it?',a:`The pattern is in English, ${isBundle?`across 4 PDFs totalling ${totalPages} pages`:`${p.data.pages} long`}. It opens on a phone, tablet or computer, and you can print it at home if you prefer paper beside your yarn.`},
- ...(isBundle?[{q:'Which patterns are in the bundle, and what do I save?',a:`Football (ball plus clean mini jersey, 25 pages), Tennis (12 pages), Volleyball (12 pages) and Basketball (23 pages) — ${totalPages} pages across 4 PDFs. Bought separately they cost $${individualTotal.toFixed(2)}; the bundle is $${p.data.price.toFixed(2)}, or $${sale} with code FIRST5 until January 1, 2027.`}]:[]),
+ ...(isBundle?[{q:'Which patterns are in the bundle, and what do I save?',a:`Football (ball plus clean mini jersey, 25 pages), Tennis (12 pages), Volleyball (12 pages) and Basketball (23 pages) — ${totalPages} pages across 4 PDFs. Bought separately they cost $${individualTotal.toFixed(2)}; the bundle is $${p.data.price.toFixed(2)}, or $${sale} with code FIRST5 until January 31, 2027.`}]:[]),
  {q:'Can I sell the finished items I make?',a:'Yes — you may sell finished items you crochet yourself from the pattern in small handmade quantities with credit to DigitalCrochet. The PDF file itself must not be shared, resold or redistributed.'}];
 // JSON-LD: only correct data. Offers (price/availability) only for live products.
 const schema={'@context':'https://schema.org','@type':'Product',name:p.data.title,description:p.data.description,
@@ -98,7 +98,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
 <span class="text-base text-ink/70 line-through">${p.data.price.toFixed(2)}</span>
 </p>
 {isBundle&&<p class="mt-1.5 text-sm font-bold text-reddeep">4 patterns · {totalPages} pages · ${individualTotal.toFixed(2)} separately</p>}
-<p class="mt-3"><span class="badge bg-reddeep text-white">−20% FIRST5</span> <span class="text-[13px] font-semibold text-reddeep">until January 1, 2027</span></p>
+<p class="mt-3"><span class="badge bg-reddeep text-white">−20% FIRST5</span> <span class="text-[13px] font-semibold text-reddeep">until January 31, 2027</span></p>
 <div class="flex flex-wrap gap-2.5 mt-2.5"><a id="primary-buy" href={p.data.gumroad} rel="noopener" class="btn btn-primary flex-1 sm:flex-none !min-h-12 !px-7 !text-base">Buy PDF — ${sale}</a><button type="button" class="btn btn-outline add-cart-btn flex-1 sm:flex-none !min-h-12 !px-6 !text-base" data-add-cart data-id={p.id} data-title={p.data.title} data-price={p.data.price.toFixed(2)} data-sale={sale} data-image={u(gallery[0])} data-gumroad={p.data.gumroad} aria-label={`Add ${p.data.title} to cart`}>Add to cart</button></div>
 <p class="text-[13px] text-ink/70 mt-2.5">Instant download via Gumroad · enter FIRST5 · nothing ships</p>
 <p class="card-benefit !text-sm mt-2">{benefitBySlug[p.id]}</p>

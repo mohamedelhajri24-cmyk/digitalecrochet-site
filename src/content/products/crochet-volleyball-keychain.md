@@ -48,7 +48,7 @@ The pattern is checked by stitch-count maths and specialist sources. It has not 
 Yes. The panel structure stays the same whatever colours you choose, so swapping the stripe colours for team colours is the easiest personalisation in the shop. Keep one light colour in the mix so the panels still read clearly.
 
 ### How do I receive it, and what does it cost?
-The pattern is $5.99 on Gumroad. With the code **FIRST5** you save 20% and pay $4.79, until 1 January 2027. Enter the code at Gumroad checkout; the PDF then downloads instantly to your phone, tablet or computer.
+The pattern is $5.99 on Gumroad. With the code **FIRST5** you save 20% and pay $4.79, until 31 January 2027. Enter the code at Gumroad checkout; the PDF then downloads instantly to your phone, tablet or computer.
 
 ## Keep exploring
 

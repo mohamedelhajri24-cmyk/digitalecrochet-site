@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';import {getCollection} from 'astro:content';import {u} from '../../data/site';
 import {benefitBySlug} from '../../data/benefits';
+import {supabaseConfig,supabaseEnabled} from '../../data/supabase';
 const products=(await getCollection('products')).sort((a,b)=>a.data.sort-b.data.sort);
 // Every live product shows in the live grid (no slicing, no category gate):
 // 6 individual patterns + the sports bundle. Coming-soon is status==='coming' only.
@@ -12,12 +13,12 @@ const cats=[...new Set(products.map(p=>p.data.category))].filter(c=>c!=='Pattern
 const filters=[['all','All patterns'],['live','Available now'],['bundle','Bundles'],['coming','Coming soon'],...cats.map(c=>[c,c])];
 const sale=p=>p.data.price?(p.data.price*0.8).toFixed(2):null;
 ---
-<Base title="Shop Crochet PDF Patterns — Keychains & Bag Charms | DigitalCrochet" description="Beginner-friendly crochet PDF patterns for instant download via Gumroad. Digital PDF patterns only, not finished items. 20% off with code FIRST5 until January 1, 2027." ogImage="/assets/strawberry-hero.jpg">
+<Base title="Shop Crochet PDF Patterns — Keychains & Bag Charms | DigitalCrochet" description="Beginner-friendly crochet PDF patterns for instant download via Gumroad. Digital PDF patterns only, not finished items. 20% off with code FIRST5 until January 31, 2027." ogImage="/assets/strawberry-hero.jpg">
 <section class="w-full max-w-6xl mx-auto px-4 pt-10 sm:pt-14 pb-4">
 <p class="uppercase tracking-[.25em] text-xs text-red font-bold">Instant-download PDF patterns</p>
 <h1 class="font-display text-4xl sm:text-5xl text-ink mt-2">Shop patterns</h1>
 <p class="mt-3 text-base sm:text-lg text-ink/80 max-w-2xl">These are <strong>PDF patterns — the step-by-step method to crochet each piece yourself</strong>, taught stitch by stitch. Not finished products: you make it with your own hands, and nothing physical ships. Checkout and instant download happen on Gumroad.</p>
-<p class="mt-3 text-sm font-semibold text-reddeep">Prices below show 20% off with code FIRST5, until January 1, 2027.</p>
+<p class="mt-3 text-sm font-semibold text-reddeep">Prices below show 20% off with code FIRST5, until January 31, 2027.</p>
 
 <div class="mt-7 flex flex-col gap-3">
 <label id="search" class="text-sm font-semibold scroll-mt-24">Search patterns
@@ -89,7 +90,7 @@ const sale=p=>p.data.price?(p.data.price*0.8).toFixed(2):null;
 <script>
 const q=document.getElementById('q') as HTMLInputElement;
 const btns=[...document.querySelectorAll('.filter-btn,.filter-chip')] as HTMLButtonElement[];
-const cards=[...document.querySelectorAll('article[data-search]')] as HTMLElement[];
+const getCards=()=>[...document.querySelectorAll('article[data-search]')] as HTMLElement[];
 const count=document.getElementById('count');const empty=document.getElementById('empty');
 const liveSection=document.getElementById('live-section');
 const comingSection=document.getElementById('coming-section');
@@ -98,7 +99,7 @@ const priceSel=document.getElementById('price-filter') as HTMLSelectElement;
 const sortSel=document.getElementById('sort') as HTMLSelectElement;
 function apply(){
   const v=q.value.trim().toLowerCase();let shown=0,shownLive=0,shownComing=0;
-  cards.forEach(c=>{
+  getCards().forEach(c=>{
     const okSearch=!v||(c.dataset.search||'').includes(v);
     const pr=c.dataset.price?parseFloat(c.dataset.price):null;
     const okPrice=priceFilter==='all'||(priceFilter==='under5'&&pr!==null&&pr<5)||(priceFilter==='5to10'&&pr!==null&&pr>=5&&pr<=10)||(priceFilter==='coming'&&pr===null);
@@ -142,5 +143,57 @@ document.getElementById('reset')?.addEventListener('click',()=>{
   sortGrids();apply();q.focus();
 });
 apply();
+(window as any).__dcShopApply=apply;
+</script>
+
+{supabaseEnabled && <script define:vars={{cfg:supabaseConfig,base:u(''),staticSlugs:products.map(p=>p.id),benefits:benefitBySlug}}>
+window.__DC_SHOP__={cfg,base,staticSlugs,benefits};
+</script>}
+<script>
+/* Dynamic catalog: when Supabase is configured and returns products, the DB is
+   the source of truth (admin edits appear instantly). Any failure or empty
+   result leaves the static catalog untouched, so the shop never breaks. */
+(async function(){
+  const ctx=window.__DC_SHOP__; if(!ctx) return;
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const img=p=>!p?'':(p.startsWith('http')?p:ctx.base+(p.startsWith('/')?p:'/'+p));
+  const href=p=>ctx.staticSlugs.includes(p.slug)?ctx.base+'/shop/'+p.slug+'/':ctx.base+'/shop/view/?slug='+encodeURIComponent(p.slug);
+  try{
+    const r=await fetch(ctx.cfg.url+'/rest/v1/products?select=*&status=in.(live,coming)&order=sort.asc',
+      {headers:{apikey:ctx.cfg.anonKey,Authorization:'Bearer '+ctx.cfg.anonKey}});
+    if(!r.ok) return;
+    const rows=await r.json();
+    if(!Array.isArray(rows)||!rows.length) return;
+    const live=rows.filter(p=>p.status==='live'), coming=rows.filter(p=>p.status==='coming');
+    const benefit=p=>ctx.benefits[p.slug]||((p.level||'Beginner')+(p.pages?' · '+p.pages:''));
+    const search=p=>(p.title+' '+p.category+' '+p.description+' '+p.level).toLowerCase();
+    document.getElementById('grid-live').innerHTML=live.map(p=>{
+      const sale=(p.price*0.8).toFixed(2), bundle=p.category==='Pattern Bundles';
+      return `<article data-search="${esc(search(p))}" data-status="live" data-bundle="${bundle?1:0}" data-cat="${esc(p.category)}" data-price="${sale}" data-name="${esc(p.title.toLowerCase())}" data-sort="${p.sort}" data-featured="${p.featured?1:0}" data-slug="${esc(p.slug)}" class="shop-card bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
+<a href="${href(p)}" class="block" aria-label="View ${esc(p.title)} PDF pattern"><img src="${esc(img(p.image))}" alt="${esc(p.title)} — finished make" width="1200" height="900" class="w-full whole-img" loading="lazy" decoding="async"/></a>
+<div class="p-3.5 sm:p-4 flex flex-col flex-1">
+<p class="text-[10px] uppercase tracking-widest text-brown font-bold">${esc(p.category)}</p>
+<h3 class="font-display text-sm sm:text-lg mt-1 leading-snug"><a class="hover:text-red" href="${href(p)}">${esc(p.title)}</a></h3>
+${bundle?'<p class="text-[11px] mt-1 font-bold text-reddeep">4 PDFs · 72 pages</p>':''}
+<p class="mt-2 mb-3 flex flex-wrap items-center gap-x-2 gap-y-1"><span class="font-bold text-reddeep">$${sale}</span> <span class="line-through text-ink/60 text-sm">$${Number(p.price).toFixed(2)}</span></p>
+<p class="card-benefit">${esc(benefit(p))}</p>
+<div class="flex gap-2 mt-auto pt-3"><a href="${href(p)}" class="btn btn-primary flex-1 !min-h-11 !px-2 !text-xs">View</a><button type="button" class="btn btn-outline add-cart-btn flex-1 !min-h-11 !px-2 !text-xs" data-add-cart data-id="${esc(p.slug)}" data-title="${esc(p.title)}" data-price="${Number(p.price).toFixed(2)}" data-sale="${sale}" data-image="${esc(img(p.image))}" data-gumroad="${esc(p.gumroad)}">Add to cart</button></div>
+</div></article>`;}).join('');
+    document.getElementById('grid-coming').innerHTML=coming.map(p=>
+`<article data-search="${esc(search(p))}" data-status="coming" data-bundle="0" data-cat="${esc(p.category)}" data-price="" data-name="${esc(p.title.toLowerCase())}" data-sort="${p.sort}" data-featured="${p.featured?1:0}" data-slug="${esc(p.slug)}" class="shop-card bg-white/80 rounded-3xl overflow-hidden border border-sand">
+<a href="${href(p)}" class="block" aria-label="Preview ${esc(p.title)} (coming soon)"><img src="${esc(img(p.image))}" alt="${esc(p.title)} — finished make" width="1200" height="900" class="w-full whole-img" loading="lazy" decoding="async"/></a>
+<div class="p-3.5 flex flex-col flex-1">
+<p class="text-[10px] uppercase tracking-widest text-brown font-bold">${esc(p.category)}</p>
+<h3 class="font-display text-sm sm:text-base mt-1 leading-snug"><a class="hover:text-red" href="${href(p)}">${esc(p.title)}</a></h3>
+<p class="mt-2 mb-3"><span class="badge bg-ink text-cream !text-[10px]">COMING SOON</span></p>
+<p class="card-benefit">${esc(benefit(p))}</p>
+<a href="${href(p)}" class="btn btn-outline w-full !min-h-11 !px-3.5 !text-xs mt-auto">Preview</a>
+</div></article>`).join('');
+    const lh=document.getElementById('live-heading'),ch=document.getElementById('coming-heading');
+    if(lh)lh.innerHTML='Available now <span class="text-base text-brown font-sans font-semibold">('+live.length+')</span>';
+    if(ch)ch.innerHTML='Coming soon <span class="text-base text-brown font-sans font-semibold">('+coming.length+')</span>';
+    if(window.__dcShopApply)window.__dcShopApply();
+  }catch(e){/* static catalog stays */}
+})();
 </script>
 </Base>

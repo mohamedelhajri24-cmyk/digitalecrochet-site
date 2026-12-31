@@ -1,10 +1,11 @@
 ---
 import '../styles/global.css';
 import {u} from '../data/site';
+import Analytics from '../components/Analytics.astro';
 /* Props: title, description, canonical, ogImage (path or absolute URL),
    ogImageAlt, ogType, schema (extra JSON-LD), preloadImages
    (array of paths or {href, fetchpriority} — e.g. the homepage hero). */
-const {title,description,canonical,ogImage='/assets/strawberry-hero.jpg',ogImageAlt='DigitalCrochet beginner crochet PDF patterns',schema,ogType='website',preloadImages=[]}=Astro.props;
+const {title,description,noindex=false,canonical,ogImage='/assets/strawberry-hero.jpg',ogImageAlt='DigitalCrochet beginner crochet PDF patterns',schema,ogType='website',preloadImages=[]}=Astro.props;
 const SITE_BASE='https://mohamedelhajri24-cmyk.github.io/digitalecrochet-site';
 const origin=(Astro.site?.toString().replace(/\/$/,''))||'https://mohamedelhajri24-cmyk.github.io';
 const abs=(p:string)=>/^https?:\/\//.test(p)?p:origin+u(p.startsWith('/')?p:'/'+p);
@@ -26,6 +27,7 @@ const schemas=[org,website,...extra];
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{title}</title>
 <meta name="description" content={description}/>
+{noindex&&<meta name="robots" content="noindex,nofollow"/>}
 <link rel="canonical" href={pageUrl}/>
 <meta name="theme-color" content="#d90429"/>
 <meta property="og:site_name" content="DigitalCrochet"/>
@@ -50,7 +52,7 @@ const schemas=[org,website,...extra];
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="promo-strip text-center text-[13px] leading-relaxed py-2.5 px-3 font-bold">20% off with code <strong class="bg-white text-reddeep px-2.5 py-0.5 rounded-full font-extrabold">FIRST5</strong> until January 1, 2027</div>
+<div class="promo-strip text-center text-[13px] leading-relaxed py-2.5 px-3 font-bold">20% off with code <strong class="bg-white text-reddeep px-2.5 py-0.5 rounded-full font-extrabold">FIRST5</strong> until January 31, 2027</div>
 <header class="glass-header">
 <nav class="max-w-6xl mx-auto flex items-center justify-between gap-2 px-4 py-2" aria-label="Main">
 {/* Logo: full lockup enlarged on sm+ (descriptor legible); on phones the
@@ -104,6 +106,7 @@ const schemas=[org,website,...extra];
 <a class="footer-link" href={u('/privacy-policy/')}>Privacy policy</a>
 <a class="footer-link" href={u('/terms/')}>Terms</a>
 <a class="footer-link" href={u('/cookie-policy/')}>Cookie policy</a>
+<a class="footer-link" href={u('/admin/')}>Admin</a>
 </nav>
 <div class="text-sm">
 <p class="font-semibold mb-3">Follow the makes</p>
@@ -132,9 +135,10 @@ Pinterest · @digitalecroche</a>
 <a class="drawer-link" href={u('/contact/')}>Contact <span aria-hidden="true">→</span></a>
 <a class="drawer-link" href={u('/faq/')}>FAQ <span aria-hidden="true">→</span></a>
 <a class="drawer-link" href="https://www.pinterest.com/digitalecroche/" rel="me noopener">Pinterest <span aria-hidden="true">→</span></a>
+<a class="drawer-link" href={u('/admin/')}>Admin <span aria-hidden="true">→</span></a>
 </nav>
 <button type="button" id="menu-cart-open" class="btn btn-primary w-full mt-5">Open cart</button>
-<p class="text-xs font-bold text-center mt-3 text-reddeep">FIRST5 · 20% off until Jan 1, 2027</p>
+<p class="text-xs font-bold text-center mt-3 text-reddeep">FIRST5 · 20% off until Jan 31, 2027</p>
 </aside>
 <aside id="cart-drawer" class="glass-drawer cart-drawer" aria-label="Cart" aria-hidden="true">
 <div class="flex items-center justify-between gap-3">
@@ -144,7 +148,7 @@ Pinterest · @digitalecroche</a>
 <p class="text-sm mt-2 text-ink/80">Digital PDF patterns. Checkout is completed on Gumroad for each pattern — no payment is taken on this site.</p>
 <div id="cart-items"></div>
 <p id="cart-empty" class="text-sm mt-5">Your cart is empty. <a class="font-bold text-reddeep underline underline-offset-4" href={u('/shop/')}>Browse patterns</a></p>
-<p class="text-xs font-bold text-center mt-4 text-reddeep">FIRST5 · 20% off until Jan 1, 2027 · enter the code on Gumroad</p>
+<p class="text-xs font-bold text-center mt-4 text-reddeep">FIRST5 · 20% off until Jan 31, 2027 · enter the code on Gumroad</p>
 </aside>
 <script>
 (function(){var open=document.getElementById('menu-open'),close=document.getElementById('menu-close'),drawer=document.getElementById('side-menu'),overlay=document.getElementById('drawer-overlay');if(!open||!drawer)return;var last=null;
@@ -206,5 +210,6 @@ document.addEventListener('click',function(e){
 render();
 })();
 </script>
+<Analytics/>
 </body>
 </html>

@@ -43,4 +43,4 @@ Stuff the ball firmly before closing, weave ends invisibly on the jersey, and an
 
 ## Make it
 
-The full pattern is [Football Crochet Keychains](../../shop/football-crochet-keychains/) — a 25-page beginner PDF covering both charms, $5.99 on Gumroad, or $4.79 with the code FIRST5 (20% off) until 1 January 2027, as an instant download. It is also in the [Sports Crochet Bundle](../../shop/sports-crochet-bundle/) with basketball, tennis and volleyball. Browse the [shop](../../shop/) for more, and read next about the [crochet tennis ball keychain](../crochet-tennis-ball-keychain-pattern/).
+The full pattern is [Football Crochet Keychains](../../shop/football-crochet-keychains/) — a 25-page beginner PDF covering both charms, $5.99 on Gumroad, or $4.79 with the code FIRST5 (20% off) until 31 January 2027, as an instant download. It is also in the [Sports Crochet Bundle](../../shop/sports-crochet-bundle/) with basketball, tennis and volleyball. Browse the [shop](../../shop/) for more, and read next about the [crochet tennis ball keychain](../crochet-tennis-ball-keychain-pattern/).

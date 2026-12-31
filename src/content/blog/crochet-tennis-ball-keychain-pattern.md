@@ -45,4 +45,4 @@ Because the make is compact, it is realistic to crochet several in an evening on
 
 ## Make it
 
-The full pattern is the [Crochet Tennis Ball Keychain](../../shop/crochet-tennis-ball-keychain/) — a 12-page beginner PDF, $5.99 on Gumroad, or $4.79 with the code FIRST5 (20% off) until 1 January 2027, as an instant download. It is also one of the four in the [Sports Crochet Bundle](../../shop/sports-crochet-bundle/). Browse the [shop](../../shop/) for the other sports, and read next about the [crochet basketball keychain](../crochet-basketball-keychain-pattern/) and its longer seam lesson.
+The full pattern is the [Crochet Tennis Ball Keychain](../../shop/crochet-tennis-ball-keychain/) — a 12-page beginner PDF, $5.99 on Gumroad, or $4.79 with the code FIRST5 (20% off) until 31 January 2027, as an instant download. It is also one of the four in the [Sports Crochet Bundle](../../shop/sports-crochet-bundle/). Browse the [shop](../../shop/) for the other sports, and read next about the [crochet basketball keychain](../crochet-basketball-keychain-pattern/) and its longer seam lesson.

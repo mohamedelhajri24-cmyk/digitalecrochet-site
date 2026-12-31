@@ -49,7 +49,7 @@ The pattern is checked by stitch-count maths and specialist sources. It has not 
 Because the seam work gets its own slow, photographed stages. A plain sphere is quick to explain; curved lines that must meet neatly on a stuffed ball are not, so the 23 pages spend their length where a beginner actually needs reassurance.
 
 ### How do I receive it, and what does it cost?
-The pattern is $5.99 on Gumroad. With the code **FIRST5** you save 20% and pay $4.79, until 1 January 2027. Enter the code at Gumroad checkout; the PDF then downloads instantly to your phone, tablet or computer.
+The pattern is $5.99 on Gumroad. With the code **FIRST5** you save 20% and pay $4.79, until 31 January 2027. Enter the code at Gumroad checkout; the PDF then downloads instantly to your phone, tablet or computer.
 
 ## Keep exploring
 

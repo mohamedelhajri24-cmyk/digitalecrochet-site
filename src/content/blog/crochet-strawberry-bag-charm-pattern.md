@@ -43,4 +43,4 @@ The green top is made separately and sewn on, and the clasp is anchored through 
 
 ## Make it
 
-The full pattern is the [Crochet Strawberry Bag Charm](../../shop/crochet-strawberry-bag-charm/) — a 12-page beginner PDF, $5.99 on Gumroad, or $4.79 with the code FIRST5 (20% off) until 1 January 2027, delivered as an instant download. Browse the [shop](../../shop/) for more beginner charms, and if you enjoy surface detail, read next about the [crochet baseball keychain seams](../crochet-baseball-keychain-pattern/).
+The full pattern is the [Crochet Strawberry Bag Charm](../../shop/crochet-strawberry-bag-charm/) — a 12-page beginner PDF, $5.99 on Gumroad, or $4.79 with the code FIRST5 (20% off) until 31 January 2027, delivered as an instant download. Browse the [shop](../../shop/) for more beginner charms, and if you enjoy surface detail, read next about the [crochet baseball keychain seams](../crochet-baseball-keychain-pattern/).
