@@ -34,4 +34,4 @@ Cotton yarn in pink and cream, a crochet hook matched to your yarn, a button, an
 
 ## While you wait
 
-Follow DigitalCrochet on Pinterest — [@digitalecroche](https://www.pinterest.com/digitalecroche/) — to see it when it launches. If you like small carry-with-you projects, the [mini backpack pouch](../crochet-mini-backpack-pouch/) is also in review, and the [crochet strawberry bag charm](../crochet-strawberry-bag-charm/) is available in the [shop](../) today.
+Follow DigitalCrochet on Pinterest — [@digitalecroche](https://www.pinterest.com/digitalecroche/) — to see it when it launches. If you like small carry-with-you projects, the [mini backpack pouch](../crochet-mini-backpack-pouch/) and the [crochet strawberry bag charm](../crochet-strawberry-bag-charm/) are available in the [shop](../) today.
