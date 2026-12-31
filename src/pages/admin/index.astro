@@ -1,0 +1,281 @@
+---
+import Base from '../../layouts/Base.astro';
+import {supabaseConfig, supabaseEnabled} from '../../data/supabase';
+---
+<Base title="Admin — DigitalCrochet" description="DigitalCrochet store admin dashboard." noindex={true}>
+<section class="w-full max-w-6xl mx-auto px-4 pt-10 pb-4" dir="rtl" lang="ar">
+<p class="uppercase tracking-[.25em] text-xs text-red font-bold">DigitalCrochet</p>
+<h1 class="font-display text-4xl text-ink mt-2">لوحة التحكم — Admin Dashboard</h1>
+<p class="mt-2 text-ink/80">الدخول برابط آمن كيتصيفط لـGmail ديالك فقط. ما كاين حتى كلمة سر هنا وما كنطلبو حتى وحدة.</p>
+
+{!supabaseEnabled && (
+<div class="mt-8 bg-cream border-2 border-sand rounded-3xl p-6">
+<h2 class="font-display text-2xl">⚙️ باقي خطوة وحدة: ربط Supabase (مجاني)</h2>
+<ol class="list-decimal ms-6 mt-3 space-y-2 text-ink/90">
+<li>افتح <a class="font-bold text-reddeep underline" href="https://supabase.com/dashboard" rel="noopener">supabase.com/dashboard</a> وسجّل بـGoogle، واعمل مشروع مجاني جديد.</li>
+<li>من SQL Editor شغّل ملف <code>supabase/schema.sql</code> ثم <code>supabase/seed.sql</code> (المنتجات الحالية)، وفعّل سطر الإيميل ديالك في آخر schema.</li>
+<li>من Authentication ← Providers فعّل Email (رابط الدخول Magic Link)، وزيد رابط هاد الصفحة في Redirect URLs.</li>
+<li>حط <code>PUBLIC_SUPABASE_ANON_KEY</code> (المفتاح العلني publishable) في متغيرات بيئة Cloudflare Pages وعاود النشر. رابط المشروع والإيميل المسموح مضبوطين في الكود.</li>
+</ol>
+<p class="mt-3 text-sm">التفاصيل الكاملة في وثيقة الإعداد عند المسؤول. المتجر خدام عادي بالكتالوج الحالي حتى تكمل هاد الخطوة.</p>
+</div>
+)}
+
+{supabaseEnabled && (
+<div id="admin-app">
+<div id="login-box" class="mt-8 bg-white border border-sand rounded-3xl p-6 shadow-sm max-w-lg">
+<p class="font-bold">سجّل الدخول باش تدير المنتجات وتشوف الإحصائيات:</p>
+<p class="text-sm mt-2 text-ink/80">غادي نصيفطو رابط دخول آمن (Magic Link) لإيميل المدير الوحيد المسموح. افتح الرابط من نفس الإيميل وغادي تدخل مباشرة — بلا كلمة سر.</p>
+<form id="login-form" class="mt-4">
+<label class="text-sm font-semibold">الإيميل (Gmail ديال المتجر)
+<input id="login-email" type="email" required autocomplete="email" dir="ltr" class="admin-input" value="mohamedelhajri00000@gmail.com"/></label>
+<button id="login-btn" type="submit" class="btn btn-primary mt-4 !min-h-12 !px-6">صيفط رابط الدخول للإيميل</button>
+</form>
+<p id="login-msg" class="text-sm mt-3 font-semibold" role="alert"></p>
+</div>
+
+<div id="dash" hidden>
+<div class="flex flex-wrap items-center gap-3 mt-6">
+<p class="text-sm">مرحبًا <strong id="who"></strong></p>
+<button id="logout-btn" type="button" class="btn btn-outline !min-h-11 !px-4 !text-xs">تسجيل الخروج</button>
+<button id="refresh-btn" type="button" class="btn btn-outline !min-h-11 !px-4 !text-xs">تحديث الأرقام</button>
+</div>
+<p id="dash-msg" class="text-sm mt-3 font-semibold" role="status"></p>
+
+<h2 class="font-display text-2xl mt-10">📊 الإحصائيات الحقيقية</h2>
+<p class="text-sm text-ink/70">الزيارات ونقرات الشراء نحو Gumroad، كتبدا من الصفر وكتتزاد غير من زيارات حقيقية. بلا كوكيز وبلا بيانات شخصية.</p>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-4" id="stat-cards"></div>
+<div class="grid md:grid-cols-2 gap-6 mt-6">
+<div class="bg-white border border-sand rounded-3xl p-5">
+<h3 class="font-display text-lg">نقرات Gumroad حسب المنتج (آخر 30 يوم)</h3>
+<div id="clicks-by-product" class="mt-3 text-sm"></div>
+</div>
+<div class="bg-white border border-sand rounded-3xl p-5">
+<h3 class="font-display text-lg">أكثر الصفحات زيارة (آخر 30 يوم)</h3>
+<div id="visits-by-page" class="mt-3 text-sm"></div>
+</div>
+</div>
+
+<h2 class="font-display text-2xl mt-12">🛍️ المنتجات</h2>
+<button id="new-btn" type="button" class="btn btn-primary mt-3 !min-h-11 !px-5 !text-sm">+ منتج جديد</button>
+<div id="product-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5"></div>
+
+<form id="product-form" class="mt-10 bg-cream border-2 border-sand rounded-3xl p-6" hidden>
+<h3 id="form-title" class="font-display text-xl">منتج جديد</h3>
+<input type="hidden" id="f-id"/>
+<div class="grid sm:grid-cols-2 gap-4 mt-4 text-sm font-semibold">
+<label>العنوان (Title) *<input id="f-title" required class="admin-input" placeholder="Crochet … Pattern"/></label>
+<label>الرابط (slug) *<input id="f-slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" class="admin-input" dir="ltr" placeholder="crochet-example"/></label>
+<label class="sm:col-span-2">الوصف القصير<textarea id="f-description" rows="2" class="admin-input"></textarea></label>
+<label>الثمن بالدولار (Price $)<input id="f-price" type="number" step="0.01" min="0" class="admin-input" dir="ltr" placeholder="5.99"/></label>
+<label>الحالة (Status)
+<select id="f-status" class="admin-input">
+<option value="draft">مسودة — مخفي (Draft)</option>
+<option value="coming">قريبًا — Coming soon</option>
+<option value="live">منشور للبيع — Published</option>
+</select></label>
+<label>الصنف (Category)<input id="f-category" class="admin-input" placeholder="Home & Kitchen"/></label>
+<label>رابط Gumroad<input id="f-gumroad" type="url" class="admin-input" dir="ltr" placeholder="https://digitalecrochet.gumroad.com/l/…?wanted=true"/></label>
+<label>الصورة الرئيسية (رابط أو ارفع تحت)<input id="f-image" class="admin-input" dir="ltr" placeholder="/assets/… أو https://…"/></label>
+<label>رفع صورة جديدة<input id="f-upload" type="file" accept="image/*" class="admin-input"/></label>
+<label class="sm:col-span-2">صور إضافية — رابط في كل سطر<textarea id="f-gallery" rows="3" class="admin-input" dir="ltr"></textarea></label>
+<label>المستوى<input id="f-level" class="admin-input" value="Beginner"/></label>
+<label>الصفحات<input id="f-pages" class="admin-input" placeholder="12 pages"/></label>
+<label>المواد<input id="f-materials" class="admin-input"/></label>
+<label>الترتيب (الأصغر يظهر أولًا)<input id="f-sort" type="number" class="admin-input" value="99"/></label>
+<label class="flex items-center gap-2 pt-6"><input id="f-featured" type="checkbox" class="w-5 h-5"/> مميّز (Featured)</label>
+</div>
+<img id="f-preview" alt="" class="mt-4 max-h-48 rounded-2xl border border-sand" hidden/>
+<div class="flex flex-wrap gap-3 mt-5">
+<button type="submit" class="btn btn-primary !min-h-12 !px-6">حفظ المنتج</button>
+<button type="button" id="cancel-btn" class="btn btn-outline !min-h-12 !px-6">إلغاء</button>
+<button type="button" id="delete-btn" class="btn !min-h-12 !px-6 bg-ink text-cream" hidden>حذف المنتج نهائيًا</button>
+</div>
+<p class="text-xs mt-3 text-ink/70">المنشور (Published) خاصّو ثمن + رابط Gumroad. التغيير كيبان في المتجر مباشرة بلا إعادة نشر.</p>
+</form>
+</div>
+</div>
+)}
+</section>
+<style>
+.admin-input{display:block;width:100%;margin-top:.35rem;min-height:2.75rem;border:2px solid var(--color-sand,#e7d8c9);border-radius:.9rem;padding:.55rem .8rem;background:#fff;font-weight:400}
+.admin-input:focus{outline:3px solid var(--color-redbright,#ff3355);outline-offset:1px}
+.stat-card{background:#fff;border:1px solid var(--color-sand,#e7d8c9);border-radius:1.5rem;padding:1.1rem}
+.stat-num{font-size:2rem;font-weight:800;color:var(--color-reddeep,#b3001b);line-height:1.1}
+</style>
+{supabaseEnabled && (
+<script define:vars={{cfg: supabaseConfig}}>
+window.__DC_SUPABASE__ = cfg;
+</script>
+)}
+{supabaseEnabled && (
+<script>
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const cfg = window.__DC_SUPABASE__;
+const sb = createClient(cfg.url, cfg.anonKey);
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg = (t, ok=true) => { const el=$('dash-msg'); el.textContent=t; el.style.color=ok?'#137333':'#b3001b'; };
+let products = [];
+
+const loginMsg = (t, ok=false) => { const el=$('login-msg'); el.textContent=t; el.style.color=ok?'#137333':'#b3001b'; };
+$('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = $('login-email').value.trim().toLowerCase();
+  // UI gate: only the owner's Gmail may request a link. Real protection is
+  // the RLS admin_allowlist in Supabase — any other account sees nothing.
+  if (email !== cfg.adminEmail) {
+    loginMsg('هاد الإيميل ماشي هو إيميل المدير المسموح. الدخول مسموح غير لـGmail ديال المتجر.');
+    return;
+  }
+  const btn = $('login-btn'); btn.disabled = true; btn.textContent = 'كنصيفطو الرابط…';
+  const {error} = await sb.auth.signInWithOtp({email,
+    options:{emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true}});
+  btn.disabled = false; btn.textContent = 'صيفط رابط الدخول للإيميل';
+  if (error) { loginMsg('ما تصيفطش الرابط: ' + error.message); return; }
+  loginMsg('تصيفط رابط الدخول الآمن لـ' + email + ' ✓ افتح الإيميل واضغط الرابط، وغادي ترجع لهاد الصفحة داخل مباشرة. إلا ما وصلكش، شوف مجلد Spam.', true);
+});
+$('logout-btn').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+$('refresh-btn').addEventListener('click', () => { loadStats(); loadProducts(); });
+
+async function init() {
+  const {data:{session}} = await sb.auth.getSession();
+  if (!session) return;
+  const email = (session.user.email || '').toLowerCase();
+  if (cfg.adminEmail && email !== cfg.adminEmail) {
+    await sb.auth.signOut();
+    loginMsg('هاد الحساب ماشي هو حساب المدير المسموح. الدخول مسموح غير برابط كيتصيفط لـGmail ديال المتجر.');
+    return;
+  }
+  $('login-box').hidden = true; $('dash').hidden = false; $('who').textContent = email;
+  loadStats(); loadProducts();
+}
+sb.auth.onAuthStateChange(() => init());
+init();
+
+async function countEvents(type, sinceDays) {
+  let q = sb.from('events').select('id', {count:'exact', head:true}).eq('type', type);
+  if (sinceDays) q = q.gte('created_at', new Date(Date.now() - sinceDays*864e5).toISOString());
+  const {count, error} = await q;
+  if (error) throw error;
+  return count ?? 0;
+}
+async function loadStats() {
+  try {
+    const [vAll, v7, v30, cAll, c30] = await Promise.all([
+      countEvents('visit'), countEvents('visit',7), countEvents('visit',30),
+      countEvents('gumroad_click'), countEvents('gumroad_click',30)]);
+    const cards = [['زيارات — الكل', vAll], ['زيارات — 7 أيام', v7],
+      ['زيارات — 30 يوم', v30], ['نقرات نحو Gumroad — الكل', cAll],
+      ['نقرات Gumroad — 30 يوم', c30],
+      ['نسبة النقر للشراء (30 يوم)', v30 ? (100*c30/v30).toFixed(1)+'%' : '—']];
+    $('stat-cards').innerHTML = cards.map(([l,n]) =>
+      `<div class="stat-card"><p class="stat-num">${esc(n)}</p><p class="text-sm font-semibold mt-1">${esc(l)}</p></div>`).join('');
+    const since = new Date(Date.now() - 30*864e5).toISOString();
+    const {data: clicks} = await sb.from('events').select('product_slug')
+      .eq('type','gumroad_click').gte('created_at', since).limit(5000);
+    const bySlug = {};
+    (clicks||[]).forEach(r => { const k=r.product_slug||'(غير معروف)'; bySlug[k]=(bySlug[k]||0)+1; });
+    const rows = Object.entries(bySlug).sort((a,b)=>b[1]-a[1]);
+    $('clicks-by-product').innerHTML = rows.length
+      ? rows.map(([k,n])=>`<p class="flex justify-between border-b border-sand py-1.5"><span dir="ltr">${esc(k)}</span><strong>${n}</strong></p>`).join('')
+      : '<p class="text-ink/70">لا نقرات بعد — الرقم الحقيقي دابا هو 0، وغادي يتزاد مع أول نقرة شراء.</p>';
+    const {data: visits} = await sb.from('events').select('path')
+      .eq('type','visit').gte('created_at', since).limit(5000);
+    const byPath = {};
+    (visits||[]).forEach(r => { byPath[r.path]=(byPath[r.path]||0)+1; });
+    const prows = Object.entries(byPath).sort((a,b)=>b[1]-a[1]).slice(0,10);
+    $('visits-by-page').innerHTML = prows.length
+      ? prows.map(([k,n])=>`<p class="flex justify-between border-b border-sand py-1.5"><span dir="ltr">${esc(k)}</span><strong>${n}</strong></p>`).join('')
+      : '<p class="text-ink/70">لا زيارات مسجلة بعد — الرقم الحقيقي دابا هو 0.</p>';
+  } catch (e) { msg('ما قدرناش نقراو الإحصائيات: ' + e.message + ' (تأكد أن الإيميل ديالك في admin_allowlist)', false); }
+}
+
+const statusLabel = {live:'🟢 منشور', coming:'🟡 قريبًا', draft:'⚪ مسودة'};
+async function loadProducts() {
+  const {data, error} = await sb.from('products').select('*').order('sort');
+  if (error) { msg('خطأ في قراءة المنتجات: ' + error.message, false); return; }
+  products = data || [];
+  $('product-list').innerHTML = products.length ? products.map(p => `
+    <article class="bg-white border border-sand rounded-3xl overflow-hidden">
+      ${p.image ? `<img src="${esc(p.image.startsWith('http') ? p.image : location.pathname.replace(/admin\/?$/,'') + p.image.replace(/^\//,''))}" alt="" class="w-full aspect-[4/3] object-cover"/>` : ''}
+      <div class="p-4">
+        <p class="text-xs font-bold">${statusLabel[p.status] || esc(p.status)} · ${esc(p.category)}</p>
+        <h3 class="font-display font-bold mt-1">${esc(p.title)}</h3>
+        <p class="text-sm mt-1">${p.price != null ? '$' + Number(p.price).toFixed(2) : 'بلا ثمن بعد'}</p>
+        <button type="button" class="btn btn-primary !min-h-11 !px-4 !text-xs mt-3" data-edit="${esc(p.id)}">تعديل</button>
+      </div>
+    </article>`).join('')
+    : '<p class="text-ink/70">لا منتجات في قاعدة البيانات بعد — شغّل seed.sql أو زيد منتج جديد.</p>';
+  document.querySelectorAll('[data-edit]').forEach(b =>
+    b.addEventListener('click', () => fillForm(products.find(p => p.id === b.dataset.edit))));
+}
+function fillForm(p) {
+  $('product-form').hidden = false;
+  $('form-title').textContent = p ? 'تعديل: ' + p.title : 'منتج جديد';
+  $('f-id').value = p?.id || ''; $('f-title').value = p?.title || '';
+  $('f-slug').value = p?.slug || ''; $('f-description').value = p?.description || '';
+  $('f-price').value = p?.price ?? ''; $('f-status').value = p?.status || 'draft';
+  $('f-category').value = p?.category || ''; $('f-gumroad').value = p?.gumroad || '';
+  $('f-image').value = p?.image || ''; $('f-gallery').value = (p?.gallery || []).join('\n');
+  $('f-level').value = p?.level || 'Beginner'; $('f-pages').value = p?.pages || '';
+  $('f-materials').value = p?.materials || ''; $('f-sort').value = p?.sort ?? 99;
+  $('f-featured').checked = Boolean(p?.featured);
+  $('delete-btn').hidden = !p; preview();
+  $('product-form').scrollIntoView({behavior:'smooth'});
+}
+function preview() {
+  const v = $('f-image').value.trim(), img = $('f-preview');
+  img.hidden = !v;
+  if (v) img.src = v.startsWith('http') ? v : location.pathname.replace(/admin\/?$/,'') + v.replace(/^\//,'');
+}
+$('f-image').addEventListener('input', preview);
+$('f-title').addEventListener('input', () => {
+  if (!$('f-id').value) $('f-slug').value = $('f-title').value.toLowerCase()
+    .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,90);
+});
+$('new-btn').addEventListener('click', () => fillForm(null));
+$('cancel-btn').addEventListener('click', () => { $('product-form').hidden = true; });
+
+$('f-upload').addEventListener('change', async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  const path = Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
+  const {error} = await sb.storage.from('product-images').upload(path, file);
+  if (error) { msg('فشل رفع الصورة: ' + error.message, false); return; }
+  $('f-image').value = sb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+  preview(); msg('ترفعت الصورة ✓');
+});
+
+$('product-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const row = {
+    title: $('f-title').value.trim(), slug: $('f-slug').value.trim(),
+    description: $('f-description').value.trim(),
+    price: $('f-price').value === '' ? null : Number($('f-price').value),
+    status: $('f-status').value, category: $('f-category').value.trim() || 'Crochet Patterns',
+    gumroad: $('f-gumroad').value.trim() || null, image: $('f-image').value.trim(),
+    gallery: $('f-gallery').value.split('\n').map(s=>s.trim()).filter(Boolean),
+    level: $('f-level').value.trim() || 'Beginner', pages: $('f-pages').value.trim(),
+    materials: $('f-materials').value.trim(), sort: Number($('f-sort').value || 99),
+    featured: $('f-featured').checked,
+  };
+  if (row.status === 'live' && (row.price == null || !row.gumroad)) {
+    msg('المنتج المنشور خاصّو ثمن + رابط Gumroad قبل الحفظ.', false); return;
+  }
+  const id = $('f-id').value;
+  const {error} = id ? await sb.from('products').update(row).eq('id', id)
+                     : await sb.from('products').insert(row);
+  if (error) { msg('ما تحفظش: ' + error.message, false); return; }
+  msg('تحفظ المنتج ✓ وغادي يبان في المتجر مباشرة حسب الحالة ديالو.');
+  $('product-form').hidden = true; loadProducts();
+});
+$('delete-btn').addEventListener('click', async () => {
+  const id = $('f-id').value; if (!id) return;
+  if (!confirm('حذف هاد المنتج نهائيًا من قاعدة البيانات؟ الصور والملفات ما غاديش تتمسح.')) return;
+  const {error} = await sb.from('products').delete().eq('id', id);
+  if (error) { msg('ما تمسحش: ' + error.message, false); return; }
+  msg('تمسح المنتج من المتجر ✓'); $('product-form').hidden = true; loadProducts();
+});
+</script>
+)}
+</Base>
