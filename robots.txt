@@ -2,4 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://mohamedelhajri24-cmyk.github.io/digitalecrochet-site/sitemap-index.xml
+Sitemap: https://www.digitalecrochet.dpdns.org/sitemap-index.xml
+
+
+
