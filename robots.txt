@@ -1,8 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /shop/view/
 
 Sitemap: https://www.digitalecrochet.dpdns.org/sitemap-index.xml
-
-
-

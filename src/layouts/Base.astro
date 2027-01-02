@@ -6,8 +6,8 @@ import Analytics from '../components/Analytics.astro';
    ogImageAlt, ogType, schema (extra JSON-LD), preloadImages
    (array of paths or {href, fetchpriority} — e.g. the homepage hero). */
 const {title,description,noindex=false,canonical,ogImage='/assets/strawberry-hero.jpg',ogImageAlt='DigitalCrochet beginner crochet PDF patterns',schema,ogType='website',preloadImages=[]}=Astro.props;
-const SITE_BASE='https://mohamedelhajri24-cmyk.github.io/digitalecrochet-site';
-const origin=(Astro.site?.toString().replace(/\/$/,''))||'https://mohamedelhajri24-cmyk.github.io';
+const origin=(Astro.site?.toString().replace(/\/$/,''))||'https://www.digitalecrochet.dpdns.org';
+const SITE_BASE=origin+(import.meta.env.BASE_URL.replace(/\/$/,''));
 const abs=(p:string)=>/^https?:\/\//.test(p)?p:origin+u(p.startsWith('/')?p:'/'+p);
 const pageUrl=canonical||Astro.url.href;
 const ogUrl=ogImage?abs(ogImage):'';

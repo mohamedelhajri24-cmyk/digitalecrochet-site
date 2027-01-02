@@ -3,6 +3,6 @@ import Base from '../../../layouts/Base.astro';import {getCollection} from 'astr
 export function getStaticPaths(){return categories.map(c=>({params:{category:c.toLowerCase().replaceAll(' ','-')},props:{name:c}}))}
 const {name}=Astro.props;const posts=(await getCollection('blog')).filter(p=>p.data.category===name);
 ---
-<Base title={`${name} — DigitalCrochet Blog`} description={`Articles in ${name} from DigitalCrochet.`}>
+<Base title={`${name} — DigitalCrochet Blog`} description={`Articles in ${name} from DigitalCrochet.`} noindex={posts.length===0}>
 <section class="max-w-6xl mx-auto px-4 pt-10"><h1 class="font-display text-4xl text-burgundy">{name}</h1>{posts.length===0?<p class="mt-6">New articles in this category are in preparation. Browse the <a class="underline" href={u('/blog/')}>latest articles</a> meanwhile.</p>:<div class="grid sm:grid-cols-2 gap-8 mt-8">{posts.map(p=><article class="border-t-2 border-gold pt-4"><h2 class="font-display text-2xl"><a href={u(`/blog/${p.id}/`)}>{p.data.title}</a></h2><p class="text-sm mt-2">{p.data.description}</p></article>)}</div>}</section>
 </Base>

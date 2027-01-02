@@ -6,8 +6,8 @@ import tailwindcss from '@tailwindcss/vite';
 // even SVG wrappers with an embedded JPEG. Use /assets/og-2026-12-30/og-*.jpg in meta tags
 // (see docs/SEO-PERFORMANCE-2026-12-30.md). The .svg twins exist only as a text-push fallback.
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://mohamedelhajri24-cmyk.github.io',
-  base: process.env.BASE_PATH || '/digitalecrochet-site',
+  site: process.env.SITE_URL || 'https://www.digitalecrochet.dpdns.org',
+  base: process.env.BASE_PATH || '/',
   trailingSlash: 'always',
   compressHTML: true,
   // Hover prefetch of internal links: faster shop/product navigation, no extra deps.
@@ -15,7 +15,12 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Keep the CMS admin shell out of the sitemap (also Disallowed in robots.txt).
-      filter: (page) => !page.includes('/admin/'),
+      // Exclude admin, the dynamic product view, and blog categories with no
+      // posts yet (thin pages that waste crawl budget). Keep this list in
+      // sync with src/content/blog categories.
+      filter: (page) => !page.includes('/admin/') && !page.includes('/shop/view/')
+        && !['crochet-for-beginners','crochet-techniques','crochet-home-decor','seasonal-crochet-projects','crochet-tools-and-tips']
+          .some((c) => page.includes(`/blog/category/${c}/`)),
     }),
   ],
   build: {

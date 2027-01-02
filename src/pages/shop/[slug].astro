@@ -59,12 +59,12 @@ const productFaqs=[
  {q:'Can I sell the finished items I make?',a:'Yes — you may sell finished items you crochet yourself from the pattern in small handmade quantities with credit to DigitalCrochet. The PDF file itself must not be shared, resold or redistributed.'}];
 // JSON-LD: only correct data. Offers (price/availability) only for live products.
 const schema={'@context':'https://schema.org','@type':'Product',name:p.data.title,description:p.data.description,
- image:gallery.map(g=>'https://mohamedelhajri24-cmyk.github.io'+u(g)),
+ image:[`${(Astro.site?.toString().replace(/\/$/,''))||'https://www.digitalecrochet.dpdns.org'}${u(`/assets/og-2026-12-30/og-${p.id}.jpg`)}`,...gallery.map(g=>`${(Astro.site?.toString().replace(/\/$/,''))||'https://www.digitalecrochet.dpdns.org'}${u(g)}`)],
  brand:{'@type':'Brand',name:'DigitalCrochet'},category:p.data.category,sku:p.id,
  ...(live?{offers:{'@type':'Offer',price:p.data.price.toFixed(2),priceCurrency:'USD',availability:'https://schema.org/InStock',url:p.data.gumroad,itemCondition:'https://schema.org/NewCondition'}}:{})};
 const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:productFaqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))};
 ---
-<Base title={`${p.data.title} PDF Pattern — DigitalCrochet`} description={p.data.description} ogImage={({'crochet-baseball-keychain':'/assets/baseball-hero.jpg','crochet-basketball-keychain':'/assets/basketball-hero.jpg','football-crochet-keychains':'/assets/football-hero.jpg','crochet-strawberry-bag-charm':'/assets/strawberry-hero.jpg','crochet-tennis-ball-keychain':'/assets/tennis-hero.jpg','crochet-volleyball-keychain':'/assets/volleyball-hero.jpg'} as any)[p.id]||`/assets/og-2026-12-30/og-${p.id}.svg`} ogType="product" schema={[schema,faqSchema]}>
+<Base title={`${p.data.title} PDF Pattern — DigitalCrochet`} description={p.data.description} ogImage={`/assets/og-2026-12-30/og-${p.id}.jpg`} ogType="product" schema={[schema,faqSchema]}>
 <section class="w-full max-w-6xl mx-auto px-4 pt-4 sm:pt-8">
 <nav class="text-xs text-brown" aria-label="Breadcrumb"><a class="hover:text-red" href={u('/')}>Home</a> / <a class="hover:text-red" href={u('/shop/')}>Shop</a></nav>
 <div class="landing-grid grid gap-6 mt-3 items-start">
