@@ -3,8 +3,8 @@ title: "Coquette Heart Pocket Treat Bag + Heart Charm"
 description: "Crochet heart pocket pattern PDF: a fillable heart treat bag plus a matching heart bag charm, in two sizes, in a 17-page beginner PDF with photo steps."
 price: 5.99
 category: "Bag Charms & Keychains"
-image: "/assets/heart-pocket-2027/hero.svg"
-gallery: ["/assets/heart-pocket-2027/hero.svg", "/assets/heart-pocket-2027/lifestyle.svg", "/assets/heart-pocket-2027/detail.svg"]
+image: "/assets/gumroad-match-2027-01-02/crochet-heart-pocket-treat-bag.jpg"
+gallery: ["/assets/gumroad-match-2027-01-02/crochet-heart-pocket-treat-bag.jpg", "/assets/heart-pocket-2027/lifestyle.svg", "/assets/heart-pocket-2027/detail.svg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/wejmpm?wanted=true"
 level: "Beginner"
 pages: "17 pages"

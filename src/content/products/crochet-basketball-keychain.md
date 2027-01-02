@@ -3,8 +3,8 @@ title: "Crochet Basketball Keychain"
 description: "Crochet basketball keychain pattern: a 23-page beginner PDF for a stuffed mini basketball charm for players, coaches and fans."
 price: 5.99
 category: "Sports Gifts"
-image: "/assets/vibrant-frame-2026-12-30/crochet-basketball-keychain/hero.svg"
-gallery: ["/assets/vibrant-frame-2026-12-30/crochet-basketball-keychain/hero.svg", "/assets/vibrant-frame-2026-12-30/crochet-basketball-keychain/detail.svg", "/assets/vibrant-frame-2026-12-30/crochet-basketball-keychain/lifestyle.svg"]
+image: "/assets/gumroad-match-2027-01-02/crochet-basketball-keychain.jpg"
+gallery: ["/assets/gumroad-match-2027-01-02/crochet-basketball-keychain.jpg", "/assets/vibrant-frame-2026-12-30/crochet-basketball-keychain/detail.svg", "/assets/vibrant-frame-2026-12-30/crochet-basketball-keychain/lifestyle.svg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/qnyfpw?wanted=true"
 level: "Beginner"
 pages: "23 pages"

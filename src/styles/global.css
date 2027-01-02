@@ -301,3 +301,9 @@ img.whole-img.rounded-3xl{aspect-ratio:720/1024;object-fit:cover;width:100%;disp
    circular logo/icon buttons intentionally kept. */
 .arch,.category-card,.category-card>span:first-child{border-radius:0!important}
 .category-card>span:first-child{border:1.5px solid var(--glass-border)!important;box-shadow:0 10px 26px rgba(56,34,15,.16)}
+
+/* 2027-01-02 owner correction: store main image = Gumroad cover image, square frame exact fill */
+.product-card>a:has(>img.whole-img),.shop-card>a:has(>img.whole-img){aspect-ratio:1/1}
+.product-card img.whole-img,.shop-card img.whole-img{width:100%;height:100%;object-fit:cover;object-position:center}
+.gallery-slide{aspect-ratio:1/1}
+.gallery-slide img{width:100%;height:100%!important;object-fit:cover;object-position:center}

@@ -3,8 +3,8 @@ title: "Crochet Mini Backpack Earbud & Lip Balm Pouch"
 description: "Crochet mini backpack pouch pattern: a bow mini-backpack for earbuds and lip balm that clips to your bag, in a 15-page beginner PDF."
 price: 5.99
 category: "Cozy Reading & Bags"
-image: "/assets/vibrant-frame-2026-12-30/crochet-mini-backpack-pouch/hero.svg"
-gallery: ["/assets/vibrant-frame-2026-12-30/crochet-mini-backpack-pouch/hero.svg", "/assets/vibrant-frame-2026-12-30/crochet-mini-backpack-pouch/detail.svg", "/assets/vibrant-frame-2026-12-30/crochet-mini-backpack-pouch/lifestyle.svg"]
+image: "/assets/gumroad-match-2027-01-02/crochet-mini-backpack-pouch.jpg"
+gallery: ["/assets/gumroad-match-2027-01-02/crochet-mini-backpack-pouch.jpg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/nhbglq?wanted=true"
 level: "Beginner"
 pages: "15 pages"

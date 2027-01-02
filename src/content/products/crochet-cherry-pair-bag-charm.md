@@ -3,8 +3,8 @@ title: "Crochet Cherry Pair Bag Charm"
 description: "Crochet cherry pair bag charm pattern: two faceless cherries on one stem for bags and keys, in a 12-page beginner PDF with photo steps."
 price: 5.99
 category: "Bag Charms & Keychains"
-image: "/assets/vibrant-frame-2026-12-30/crochet-cherry-pair-bag-charm/hero.svg"
-gallery: ["/assets/vibrant-frame-2026-12-30/crochet-cherry-pair-bag-charm/hero.svg", "/assets/vibrant-frame-2026-12-30/crochet-cherry-pair-bag-charm/detail.svg", "/assets/vibrant-frame-2026-12-30/crochet-cherry-pair-bag-charm/lifestyle.svg"]
+image: "/assets/gumroad-match-2027-01-02/crochet-cherry-pair-bag-charm.jpg"
+gallery: ["/assets/gumroad-match-2027-01-02/crochet-cherry-pair-bag-charm.jpg", "/assets/vibrant-frame-2026-12-30/crochet-cherry-pair-bag-charm/detail.svg", "/assets/vibrant-frame-2026-12-30/crochet-cherry-pair-bag-charm/lifestyle.svg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/lkcdgf?wanted=true"
 level: "Beginner"
 pages: "12 pages"

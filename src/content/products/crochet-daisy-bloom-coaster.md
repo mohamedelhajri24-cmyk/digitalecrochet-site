@@ -3,8 +3,8 @@ title: "Crochet Daisy Bloom Coaster"
 description: "Crochet daisy bloom coaster pattern: a flat flower coaster that protects your table, in a 23-page beginner PDF with photo steps."
 price: 5.99
 category: "Home & Kitchen"
-image: "/assets/vibrant-frame-2026-12-30/crochet-daisy-bloom-coaster/hero.svg"
-gallery: ["/assets/vibrant-frame-2026-12-30/crochet-daisy-bloom-coaster/hero.svg", "/assets/vibrant-frame-2026-12-30/crochet-daisy-bloom-coaster/detail.svg", "/assets/vibrant-frame-2026-12-30/crochet-daisy-bloom-coaster/lifestyle.svg"]
+image: "/assets/gumroad-match-2027-01-02/crochet-daisy-bloom-coaster.jpg"
+gallery: ["/assets/gumroad-match-2027-01-02/crochet-daisy-bloom-coaster.jpg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/caagfv?wanted=true"
 level: "Beginner"
 pages: "23 pages"

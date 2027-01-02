@@ -1,7 +1,7 @@
 import {defineConfig} from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import {readdirSync, readFileSync, writeFileSync, existsSync} from 'node:fs';
+import {readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 // og:image must be raster (Pinterest/Facebook/X ignore SVG). OG images are
 // stored as SVG wrappers with an embedded 1200x630 JPEG (text-only pushes);
@@ -14,6 +14,18 @@ const ogJpg={name:'og-jpg',hooks:{'astro:build:done':({dir})=>{
     if(!f.endsWith('.svg'))continue;
     const m=readFileSync(join(d,f),'utf8').match(/data:image\/jpeg;base64,([A-Za-z0-9+/=]+)/);
     if(m)writeFileSync(join(d,f.replace(/\.svg$/,'.jpg')),Buffer.from(m[1],'base64'));
+  }
+}}};
+// Store main images matching Gumroad covers are stored as base64 text
+// (text-only pushes); decode them into dist on every build.
+const gumroadMatch={name:'gumroad-match-images',hooks:{'astro:build:done':({dir})=>{
+  const src=join(process.cwd(),'assets-src','gumroad-match-2027-01-02');
+  if(!existsSync(src))return;
+  const out=join(dir.pathname,'assets','gumroad-match-2027-01-02');
+  mkdirSync(out,{recursive:true});
+  for(const f of readdirSync(src)){
+    if(!f.endsWith('.jpg.b64'))continue;
+    writeFileSync(join(out,f.replace(/\.b64$/,'')),Buffer.from(readFileSync(join(src,f),'utf8').trim(),'base64'));
   }
 }}};
 
@@ -30,6 +42,7 @@ export default defineConfig({
   prefetch: {prefetchAll: false, defaultStrategy: 'hover'},
   integrations: [
     ogJpg,
+    gumroadMatch,
     sitemap({
       // Keep the CMS admin shell out of the sitemap (also Disallowed in robots.txt).
       // Exclude admin, the dynamic product view, and blog categories with no

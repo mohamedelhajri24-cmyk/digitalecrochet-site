@@ -3,8 +3,8 @@ title: "Sports Crochet Keychain Patterns Bundle"
 description: "Sports crochet keychain bundle: four beginner PDF patterns — football (ball and clean jersey), tennis, volleyball and basketball — 72 pages in total."
 price: 9.99
 category: "Pattern Bundles"
-image: "/assets/vibrant-frame-2026-12-30/sports-crochet-bundle/hero.svg"
-gallery: ["/assets/vibrant-frame-2026-12-30/sports-crochet-bundle/hero.svg", "/assets/vibrant-frame-2026-12-30/sports-crochet-bundle/detail.svg", "/assets/vibrant-frame-2026-12-30/sports-crochet-bundle/lifestyle.svg"]
+image: "/assets/gumroad-match-2027-01-02/sports-crochet-bundle.jpg"
+gallery: ["/assets/gumroad-match-2027-01-02/sports-crochet-bundle.jpg", "/assets/vibrant-frame-2026-12-30/sports-crochet-bundle/detail.svg", "/assets/vibrant-frame-2026-12-30/sports-crochet-bundle/lifestyle.svg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/vcktop?wanted=true"
 level: "Beginner"
 pages: "72 pages · 4 PDFs"
