@@ -3,8 +3,8 @@ title: "Crochet Baseball Keychain"
 description: "Crochet baseball keychain pattern: a 12-page beginner PDF for a white baseball charm with red stitched seams, for fans and players."
 price: 5.99
 category: "Sports Gifts"
-image: "/assets/gumroad-match-2027-01-02/crochet-baseball-keychain.jpg"
-gallery: ["/assets/gumroad-match-2027-01-02/crochet-baseball-keychain.jpg", "/assets/vibrant-frame-2026-12-30/crochet-baseball-keychain/detail.svg", "/assets/vibrant-frame-2026-12-30/crochet-baseball-keychain/lifestyle.svg"]
+image: "/assets/store-2027-01-02/crochet-baseball-keychain-1.jpg"
+gallery: ["/assets/store-2027-01-02/crochet-baseball-keychain-1.jpg", "/assets/store-2027-01-02/crochet-baseball-keychain-2.jpg", "/assets/store-2027-01-02/crochet-baseball-keychain-3.jpg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/fjcvtf?wanted=true"
 level: "Beginner"
 pages: "12 pages"

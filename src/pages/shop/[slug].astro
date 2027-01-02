@@ -17,14 +17,9 @@ const totalPages=memberPages.reduce((a,b)=>a+b,0); // 25+12+12+23 = 72
 const individualTotal=members.reduce((a,m)=>a+(m.data.price||0),0); // 4 x $5.99 = $23.96
 const individualSaleTotal=members.reduce((a,m)=>a+Math.round((m.data.price||0)*0.8*100)/100,0).toFixed(2); // 4 x $4.79 = $19.16 with FIRST5
 const pagesLabel=isBundle?`4 PDFs · ${totalPages} pages total`:p.data.pages;
-// Bundle gallery: studio + volleyball detail + football detail (existing assets
-// only) so slides 1 and 3 are no longer near-duplicates. No strawberry image.
-const gallery=isBundle
-  ?['/assets/frame-fit-2026-12-30/sports-bundle-frame.svg','/assets/site-2026-12-30/volleyball-detail.svg','/assets/site-2026-12-30/football-detail.svg']
-  :(p.data.gallery?.length?p.data.gallery:[p.data.image]).slice(0,3);
-const captions=isBundle
-  ?['The four sports patterns together','Volleyball panel detail, up close','Football and clean mini jersey detail']
-  :['Studio view — the finished make','Stitch detail, up close','In use, ready to gift or keep'];
+// Gallery = frontmatter [hero, use, detail] (store-2027-01-02) for every product.
+const gallery=(p.data.gallery?.length?p.data.gallery:[p.data.image]).slice(0,3);
+const captions=['Studio view — the finished make','In use, ready to gift or keep','Stitch detail, up close'];
 // Related: same-category live first, then other live, then coming-soon (2x2 on mobile).
 // For the bundle its members already have their own section above, so related
 // shows the remaining patterns instead of repeating the four members.
@@ -85,7 +80,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
 </div></div>
 <div class="grid grid-cols-3 gap-2.5 mt-1">
 {gallery.map((g,i)=><button type="button" class="gallery-thumb" data-gallery-thumb data-index={i} aria-current={i===0?'true':'false'} aria-label={`Show photo ${i+1}`}>
-<img src={u(g)} alt="" width="300" height="200" loading="lazy" decoding="async"/></button>)}
+<img src={u(g)} alt="" width="300" height="300" loading="lazy" decoding="async"/></button>)}
 </div>
 </div>
 <div class="landing-copy">
@@ -159,7 +154,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:pr
   [data-gallery] .gallery-dot[aria-current="true"]{background:transparent}
   [data-gallery] .gallery-dot[aria-current="true"]::after{background:var(--color-reddeep);width:.8rem;height:.8rem}
   [data-gallery] .gallery-thumb{min-height:2.75rem}
-  [data-gallery] .gallery-thumb img{aspect-ratio:3/2;height:auto;min-height:2.75rem}
+  [data-gallery] .gallery-thumb img{aspect-ratio:1/1;width:100%;height:auto;object-fit:cover;object-position:center;display:block}
   [data-gallery] .gallery-track:focus-visible{outline:3px solid var(--color-redbright);outline-offset:-3px}
   details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
 </style>

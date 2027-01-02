@@ -16,16 +16,18 @@ const ogJpg={name:'og-jpg',hooks:{'astro:build:done':({dir})=>{
     if(m)writeFileSync(join(d,f.replace(/\.svg$/,'.jpg')),Buffer.from(m[1],'base64'));
   }
 }}};
-// Store main images matching Gumroad covers are stored as base64 text
+// Store images (gumroad-match + store-2027-01-02 hero/use/detail) are stored as base64 text
 // (text-only pushes); decode them into dist on every build.
 const gumroadMatch={name:'gumroad-match-images',hooks:{'astro:build:done':({dir})=>{
-  const src=join(process.cwd(),'assets-src','gumroad-match-2027-01-02');
-  if(!existsSync(src))return;
-  const out=join(dir.pathname,'assets','gumroad-match-2027-01-02');
-  mkdirSync(out,{recursive:true});
-  for(const f of readdirSync(src)){
-    if(!f.endsWith('.jpg.b64'))continue;
-    writeFileSync(join(out,f.replace(/\.b64$/,'')),Buffer.from(readFileSync(join(src,f),'utf8').trim(),'base64'));
+  for(const name of ['gumroad-match-2027-01-02','store-2027-01-02']){
+    const src=join(process.cwd(),'assets-src',name);
+    if(!existsSync(src))continue;
+    const out=join(dir.pathname,'assets',name);
+    mkdirSync(out,{recursive:true});
+    for(const f of readdirSync(src)){
+      if(!f.endsWith('.jpg.b64'))continue;
+      writeFileSync(join(out,f.replace(/\.b64$/,'')),Buffer.from(readFileSync(join(src,f),'utf8').trim(),'base64'));
+    }
   }
 }}};
 

@@ -3,8 +3,8 @@ title: "Crochet Flower Coaster Basket Set"
 description: "Crochet flower coaster basket set pattern: flower coasters that store in a matching emerald basket, in a 20-page beginner PDF with photo steps."
 price: 5.99
 category: "Home & Kitchen"
-image: "/assets/gumroad-match-2027-01-02/crochet-flower-coaster-basket.jpg"
-gallery: ["/assets/gumroad-match-2027-01-02/crochet-flower-coaster-basket.jpg", "/assets/vibrant-frame-2026-12-30/crochet-flower-coaster-basket/detail.svg", "/assets/vibrant-frame-2026-12-30/crochet-flower-coaster-basket/lifestyle.svg"]
+image: "/assets/store-2027-01-02/crochet-flower-coaster-basket-1.jpg"
+gallery: ["/assets/store-2027-01-02/crochet-flower-coaster-basket-1.jpg", "/assets/store-2027-01-02/crochet-flower-coaster-basket-2.jpg", "/assets/store-2027-01-02/crochet-flower-coaster-basket-3.jpg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/oarssm?wanted=true"
 level: "Beginner"
 pages: "20 pages"

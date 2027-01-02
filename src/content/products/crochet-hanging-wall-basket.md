@@ -3,8 +3,8 @@ title: "Crochet Hanging Wall Basket"
 description: "Crochet hanging wall basket pattern: a rose-filled wall basket on a wooden ring, in a 14-page beginner PDF with photo steps."
 price: 5.99
 category: "Home & Kitchen"
-image: "/assets/gumroad-match-2027-01-02/crochet-hanging-wall-basket.jpg"
-gallery: ["/assets/gumroad-match-2027-01-02/crochet-hanging-wall-basket.jpg"]
+image: "/assets/store-2027-01-02/crochet-hanging-wall-basket-1.jpg"
+gallery: ["/assets/store-2027-01-02/crochet-hanging-wall-basket-1.jpg", "/assets/store-2027-01-02/crochet-hanging-wall-basket-2.jpg", "/assets/store-2027-01-02/crochet-hanging-wall-basket-3.jpg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/hlcsv?wanted=true"
 level: "Beginner"
 pages: "14 pages"

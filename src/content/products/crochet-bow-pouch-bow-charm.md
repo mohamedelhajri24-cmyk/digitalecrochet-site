@@ -3,8 +3,8 @@ title: "Coquette Crochet Bow Pouch + Bow Charm"
 description: "Crochet bow pouch pattern PDF: a coquette earbud pouch with a big bow plus a matching bow bag charm, in a 17-page beginner PDF with photo steps."
 price: 5.99
 category: "Bag Charms & Keychains"
-image: "/assets/gumroad-match-2027-01-02/crochet-bow-pouch-bow-charm.jpg"
-gallery: ["/assets/gumroad-match-2027-01-02/crochet-bow-pouch-bow-charm.jpg", "/assets/bow-pouch-2027/lifestyle.svg", "/assets/bow-pouch-2027/detail.svg"]
+image: "/assets/store-2027-01-02/crochet-bow-pouch-bow-charm-1.jpg"
+gallery: ["/assets/store-2027-01-02/crochet-bow-pouch-bow-charm-1.jpg", "/assets/store-2027-01-02/crochet-bow-pouch-bow-charm-2.jpg", "/assets/store-2027-01-02/crochet-bow-pouch-bow-charm-3.jpg"]
 gumroad: "https://digitalecrochet.gumroad.com/l/pdrra?wanted=true"
 level: "Beginner"
 pages: "17 pages"

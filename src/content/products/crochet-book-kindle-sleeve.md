@@ -2,8 +2,8 @@
 title: "Coquette Crochet Book & Kindle Sleeve"
 description: "Coquette crochet book and Kindle sleeve pattern (coming soon): a bow sleeve in three sizes in an 18-page beginner PDF, currently in review."
 category: "Cozy Reading & Bags"
-image: "/assets/gumroad-match-2027-01-02/crochet-book-kindle-sleeve.jpg"
-gallery: ["/assets/gumroad-match-2027-01-02/crochet-book-kindle-sleeve.jpg", "/assets/vibrant-frame-2026-12-30/crochet-book-kindle-sleeve/detail.svg", "/assets/vibrant-frame-2026-12-30/crochet-book-kindle-sleeve/lifestyle.svg"]
+image: "/assets/store-2027-01-02/crochet-book-kindle-sleeve-1.jpg"
+gallery: ["/assets/store-2027-01-02/crochet-book-kindle-sleeve-1.jpg", "/assets/store-2027-01-02/crochet-book-kindle-sleeve-2.jpg", "/assets/store-2027-01-02/crochet-book-kindle-sleeve-3.jpg"]
 level: "Beginner"
 pages: "18 pages"
 materials: "Cotton yarn in pink and cream, crochet hook, button, yarn needle"
