@@ -1,6 +1,22 @@
 import {defineConfig} from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import {readdirSync, readFileSync, writeFileSync, existsSync} from 'node:fs';
+import {join} from 'node:path';
+// og:image must be raster (Pinterest/Facebook/X ignore SVG). OG images are
+// stored as SVG wrappers with an embedded 1200x630 JPEG (text-only pushes);
+// this hook extracts a real .jpg next to each .svg in dist on every build,
+// whichever build command the host runs. Nothing is deleted.
+const ogJpg={name:'og-jpg',hooks:{'astro:build:done':({dir})=>{
+  const d=join(dir.pathname,'assets','og-2026-12-30');
+  if(!existsSync(d))return;
+  for(const f of readdirSync(d)){
+    if(!f.endsWith('.svg'))continue;
+    const m=readFileSync(join(d,f),'utf8').match(/data:image\/jpeg;base64,([A-Za-z0-9+/=]+)/);
+    if(m)writeFileSync(join(d,f.replace(/\.svg$/,'.jpg')),Buffer.from(m[1],'base64'));
+  }
+}}};
+
 // GitHub Pages project site; set SITE_URL/BASE_PATH env for a future custom domain (base '/').
 // NOTE: og:image must be raster (JPG/PNG) — Facebook/Pinterest/X ignore SVG og:images,
 // even SVG wrappers with an embedded JPEG. Use /assets/og-2026-12-30/og-*.jpg in meta tags
@@ -13,6 +29,7 @@ export default defineConfig({
   // Hover prefetch of internal links: faster shop/product navigation, no extra deps.
   prefetch: {prefetchAll: false, defaultStrategy: 'hover'},
   integrations: [
+    ogJpg,
     sitemap({
       // Keep the CMS admin shell out of the sitemap (also Disallowed in robots.txt).
       // Exclude admin, the dynamic product view, and blog categories with no
